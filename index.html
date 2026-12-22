@@ -74,12 +74,7 @@
 .wb-sum3 { display: flex; align-items: center; gap: 8px; margin: 10px 4px 0; } .wb-sum3 .wb-sum2 { flex: 1; min-width: 0; margin: 0; }
 .wb-tpb { flex: none; height: 24px; padding: 0 9px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
 .wb-tpb.on { border-color: transparent; background: rgba(var(--gold-rgb), .22); color: var(--ink); }
-.wb-px { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; height: 58vh; min-height: 300px; margin-top: 10px; }
-.wb-px .lx-rail { padding-bottom: 16px; } .wb-px .lx-tab { font-size: 12.5px; padding: 0 6px; }
-.wb-px .lx-card { font-size: 11px; } .wb-px .lx-th { position: relative; }
 .wb-pcn { position: absolute; top: 5px; left: 5px; z-index: 1; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: var(--gold); color: #14284b; font-style: normal; font-size: 11.5px; font-weight: 700; line-height: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
-.wb-px .lx-nm .wb-new { margin-left: 2px; padding: 0 4px; font-size: 9.5px; }
-.wb-px .wb-none { grid-column: 1 / -1; margin: 10px 4px; }
 
 /* Ver 0.3w.18: day sheet exercise rows = number, picture, name, grip; every row the same height, long names get two smaller lines */
 .wb-in.wb-ex { height: 56px; min-height: 0; padding: 0 14px 0 10px; gap: 10px; box-sizing: border-box; }
@@ -180,6 +175,8 @@ html.smp-on #sync { display: none; } html.smp-on header.top .hrow { position: re
 .smp-flag > span { display: grid; line-height: 1.05; } .smp-flag > span small { opacity: .8; }
 .lt.smp .lt-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .smp-card { display: grid; gap: 8px; padding: 16px 16px 14px; border: 1.5px dashed rgba(var(--gold-rgb), .75); } .smp-card b { font-size: 17px; } .smp-card span { font-size: 14px; opacity: .8; } .smp-card .btn { justify-self: start; margin-top: 4px; }
+#verNote { align-items: center; padding: 24px; } .vn { display: grid; gap: 12px; width: min(350px, 100%); max-height: 100%; overflow: auto; background: var(--surface); border-radius: 14px; padding: 20px 20px 16px; box-shadow: 0 12px 36px rgba(0,0,0,.35); } #vnT { font: 700 18px/1.3 var(--font-display); }
+html[lang="ar"] .vn { direction: rtl; } html[lang="ar"] body .vn li { unicode-bidi: normal; } .vn ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 12px; } .vn li::marker { font-weight: 700; } .vn p { margin: 2px 0 0; font-size: 14px; color: var(--muted); } .vn .btn { justify-self: end; min-width: 72px; }
 .smp-tip { display: grid; gap: 10px; } .smp-tip-t { font-size: 19px; } .smp-tip p { margin: 0; }
 html[lang="ar"] body :is(p, span, b, small, div, button, label, h1, h2, h3, h4, li, td, th, i, em, strong, a, option, input, textarea, text, tspan) { unicode-bidi: plaintext; }
 </style>
@@ -512,7 +509,6 @@ details.wk summary { cursor: pointer; font-size: 12px; color: var(--muted); padd
 .fday-t:active { background: rgba(var(--gold-rgb), .2); }
 .fday b { font-family: var(--font-display); font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
 .seg .btn { flex: 1; }
-#foodText { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; resize: vertical; }
 .fitems { display: grid; gap: 10px; }
 .fitem { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-items: center; }
 .fitem .fname { grid-column: 1 / -1; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); min-width: 0; }
@@ -675,7 +671,7 @@ body.lib main .wrap { padding-bottom: calc(var(--tabbar-h) + 96px); }
 .qft { display: grid; grid-template-columns: minmax(0, 1fr) auto 46px; grid-template-rows: auto auto; column-gap: 6px; row-gap: 5px; align-content: center; align-items: center; min-width: 0; padding: 7px 8px;     border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 12px; background: var(--bg); color: var(--ink); text-align: left; font: inherit;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; transition: transform .12s, background .12s, border-color .12s; }
 .qft-n { grid-column: 1 / 3; grid-row: 1; align-self: end; font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: .01em; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.qft-n.fit { font-size: 13px; } .qft-n.fit2 { font-size: 11px; }
+.qft-n.fit { font-size: 13px; }
 /* Ver 0.3v.2: food tile names wrap onto two lines (12 / 11 / 10 px) instead of being cut; the tile height stays the same */
 .qft-n.two { white-space: normal; overflow-wrap: break-word; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1; letter-spacing: 0; }
 .qft-n.two.s12 { font-size: 12px; } .qft-n.two.s11 { font-size: 11px; } .qft-n.two.s10 { font-size: 10px; }
@@ -684,24 +680,18 @@ body.lib main .wrap { padding-bottom: calc(var(--tabbar-h) + 96px); }
 .qft-k { grid-column: 2; grid-row: 2; align-self: center; justify-self: end;
   font-size: 11px; color: var(--muted); white-space: nowrap; }
 .qft-k b { font-size: 15px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.qfg + .qfg { margin-top: 8px; }
 .qft-m { grid-column: 3; grid-row: 1 / 3; align-self: center; display: grid; gap: 0; justify-items: end; font-size: 11px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 7px; border-left: 1px solid var(--line); }
 .qft-m b { font-size: 13px; font-weight: 700; }
 .qft-a { grid-column: 1; grid-row: 2; align-self: center; justify-self: start; font-size: 11px; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .qft { position: relative; isolation: isolate; }
 .qft.pressing { transform: scale(.96); }
-.qft.on { background: var(--gold) !important; border-color: var(--gold); }
 .qft-r { grid-column: 1 / 3; grid-row: 2; display: flex; align-items: center; gap: 6px; min-width: 0; }
 .qft-r .qft-a { flex: none; max-width: none; overflow: visible; }
 .qft-r .qft-k { flex: 0 1 auto; min-width: 0; margin-left: auto; overflow: hidden; }
 .qft-k small { font-size: inherit; }
 .qft-r.t1 { gap: 4px; } .qft-r.t1 .qft-a { padding: 1px 6px; } .qft-r.t1 .qft-k b { font-size: 13px; }
 .qft-r.t2 .qft-k small { display: none; }
-.qft.on, .qft.on :is(.qft-n, .qft-k, .qft-k b, .qft-k small, .qft-a, .qft-m, .qft-m b, .qft-m span) { color: var(--gold-ink) !important; }
-.qft.on .qft-a { background: transparent; border-color: currentColor; }
 .sugt { border-style: solid; }
-.qfg { display: grid; gap: 6px; margin-top: 8px; }
-.qfg:first-child { margin-top: 8px; }
 .qtsheet { max-height: 88vh; grid-template-rows: auto 1fr auto; }
 .qtwrap { overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 10px; }
 .qtab { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -756,7 +746,6 @@ body.food.no-timer main .wrap { padding-bottom: calc(var(--tabbar-h) + 24px); }
 @property --glowA { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 @keyframes glowSpin { to { --glowA: 360deg; } }
 .btn.glowbtn { position: relative; border-color: var(--gold); }
-.row-acts.dfacts > .btn:not(.glowbtn) { overflow: hidden; text-overflow: ellipsis; }
 .btn.glowbtn::before, .btn.glowbtn::after { content: ""; position: absolute; inset: -3px; border-radius: 11px; padding: 2px; pointer-events: none;
   background: conic-gradient(from var(--glowA), transparent 0deg, transparent 240deg, rgba(var(--gold-rgb),.5) 290deg, var(--gold) 335deg, var(--gold-hi) 352deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -1320,50 +1309,53 @@ button:active:not(:disabled):not(:is(.sheet-it, .tm-it, .qft, .tidy-it, .th, .lx
 html.sheet-kb .sheet-bg { align-items: flex-start; top: var(--vv-t, 0px); bottom: auto; height: var(--vv-h, 100%); }
 html.sheet-kb .sheet-bg > .sheet { border-radius: 0 0 18px 18px; max-height: calc(var(--vv-h, 100dvh) - 6px); overflow-y: auto; padding-bottom: 12px; }
 html.sheet-kb .sheet-bg > .fadd-sheet { max-height: min(88vh, calc(var(--vv-h, 100dvh) - 6px)); overflow-y: visible; }
-.fadd-sheet { max-height: 88vh; grid-template-rows: auto minmax(0, 1fr) auto; }
+.fadd-sheet { max-height: 88vh; }
 /* Ver 0.3v.3: Add food preview tray */
-/* Ver 0.3v.5: search always on top; My foods keeps room for 4 rows of tiles; the tray shrinks and scrolls first */
 .fadd-sheet { display: flex; flex-direction: column; }
 .fadd-sheet > * { flex: none; }
 .fadd-sheet > .fadd-tray { flex: 0 1 auto; min-height: 40px; }
-.fadd-sheet > .fadd-body { flex: 1 1 0; min-height: 56px; }
-/* Ver 0.3v.7: food tiles in their own scroll box (4 rows = 8 tiles), Protein / Carbs / Fat chips under it */
-.fadd-pick { height: calc(4 * 61px + 3 * 6px + 10px); max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border-radius: 12px; padding: 0 1px; }
-html.sheet-kb .fadd-pick { max-height: none; height: auto; flex: 1 1 0; min-height: 70px; }
-/* Ver 0.3v.7: softer chosen chip = its own colour, see-through (all styles) */
-
 .fdesc-b { font-weight: 600; }
 .fadd-hb { display: flex; align-items: center; gap: 8px; }
 .fadd-hb .danger-soft { color: var(--bad, #c0392b); border-color: color-mix(in srgb, var(--bad, #c0392b) 45%, transparent); background: transparent; }
 html.sheet-kb .fadd-sheet > .fadd-tray { max-height: 40px; }
-html.sheet-kb .fadd-sheet > .fadd-body { min-height: 0; }
-/* Ver 0.3v.19: with the keyboard up, searching gives the food box all the room under the search bar (Describe food and Review
-   come back when the keyboard closes); typing in Describe food hides the food box instead. The box sizes to its content up to
-   the space above the keyboard (before, both boxes started from 0 height and the food box was squeezed to 70 px). */
-html.sheet-kb .fadd-sheet:has(#qfQ:focus) > .fadd-body { display: none; }
-html.sheet-kb .fadd-sheet:has(#qfQ:focus) > .fadd-pick { flex: 0 1 auto; }
-html.sheet-kb .fadd-sheet:has(#foodText:focus) > :is(.fadd-tray, .fadd-pick) { display: none; }
-html.sheet-kb .fadd-sheet:has(#foodText:focus) > .fadd-body { flex: 0 1 auto; }
-/* Ver 0.3v.26/27: Describe food (text box + Photo / Estimate calories / Enter myself) always in view. The food tiles box gives
-   up height first (down to 2 rows of tiles), the Add food body keeps its full height, and the Describe food panel sticks to the
-   bottom of its scroll box. Once the food box has text (or focus) the tiles may shrink further. */
-.fadd-sheet > .fadd-pick { flex: 0 100 auto; min-height: calc(2 * 61px + 6px + 10px); }
-.fadd-sheet > .fadd-body { flex: 1 1 auto; min-height: 0; }
-.fadd-body > .panel:last-child { position: sticky; bottom: 0; z-index: 2; background: var(--surface); padding-top: 4px; }
-.fadd-sheet:has(#foodText:focus, #foodText:not(:placeholder-shown)) > .fadd-pick { min-height: 70px; }
 .fadd-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 2px 2px 8px; margin-bottom: 2px; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--ink) 12%, transparent)); scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 /* Ver 0.4a.13: Add food with tabs on the left */
 .fadd-sheet { height: min(88vh, calc(var(--vv-h, 100dvh) - 6px)); }
 /* Ver 0.4b.9: never taller than the space under the status bar, so the Add food title row and buttons always show */
-html:not(.sheet-kb) .sheet-bg > .fadd-sheet { max-height: min(88vh, calc(100% - env(safe-area-inset-top, 0px) - 18px - max(34px, calc(env(safe-area-inset-bottom, 0px) + 20px)))); } /* 18 = 8 px gap + the 10 px top padding; the max() is the sheet's bottom padding */
+html:not(.sheet-kb) .sheet-bg > :is(.fadd-sheet, .qtsheet, .gd-sheet, .ob-sheet, .ms-sheet) { max-height: min(88vh, calc(100% - env(safe-area-inset-top, 0px) - 18px - max(34px, calc(env(safe-area-inset-bottom, 0px) + 20px)))); } /* 18 = 8 px gap + the 10 px top padding; the max() is the sheet's bottom padding */
+html:not(.sheet-kb) .sheet-bg > .wb-sheet { max-height: min(86vh, calc(100% - env(safe-area-inset-top, 0px) - 18px - max(34px, calc(env(safe-area-inset-bottom, 0px) + 20px)))); }
+html:not(.sheet-kb) .sheet-bg > .ad-sheet { max-height: calc(100% - env(safe-area-inset-top, 0px) - 18px); }
+/* Ver 0.5: Pick exercises (a week plan day) in the look of Add an exercise; the day on top, the picked ones in a strip at the bottom */
+.sheet.pk { display: flex; flex-direction: column; }
+.pk > * { flex: none; } .pk > .ad-bd { flex: 1 1 0; }
+.pk .sheet-h { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; }
+.pk .sheet-h .btn { justify-self: start; } .pk .sheet-h .btn:last-child { justify-self: end; }
+.pk .sheet-h .btn.primary:disabled { opacity: .4; }
+.pk .wb-back { display: inline-block; width: 7px; height: 7px; border-width: 0 0 2px 2px; margin: 0 5px 1px 1px; }
+.pk-top { padding: 0 14px 10px; border-bottom: 1px solid var(--line); }
+.pk-top .wb-dn { min-height: 42px; background: var(--bg); }
+.pk .ad-bd, .pk .ad-pane { min-width: 0; }
+.pk .ad-rail { padding-bottom: 8px; } .pk .ad-pane { padding-bottom: 12px; }
+.pk .ad-tab { padding-block: 10px; }
+.pk .ad-tab.mv { color: color-mix(in srgb, var(--pal-g, var(--gold)) 55%, var(--ink)); }
+.pk .ad-tab.mv + .ad-tab:not(.mv) { border-top: 1px solid var(--line); }
+.pk .ad-row { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pk .ad-add i { font-style: normal; font-size: 15px; font-weight: 700; }
+.pk-tray { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 10px 14px max(12px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--bg); }
+.pk-tray::-webkit-scrollbar { display: none; }
+.pk-tray:empty { display: none; }
+.pk-tray .wb-pcn { top: 3px; left: 3px; }
+html.sheet-kb .sheet-bg > .sheet.pk { padding: max(10px, env(safe-area-inset-top, 0px)) 0 0; box-sizing: border-box; overflow: hidden; }
+html.sheet-kb .pk > .pk-tray, html.sheet-kb .pk:has(#wbQ:focus) > .pk-top { display: none; }
 .fadd-sheet > .fa-bd { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 84px 1fr; margin: 0 -12px -12px; border-top: 1px solid var(--line); }
-.fa-rail { overflow-y: auto; scrollbar-width: none; padding: 4px 0 calc(16px + env(safe-area-inset-bottom, 0px)); border-right: 1px solid var(--line); background: var(--bg); }
-.fa-rail::-webkit-scrollbar { display: none; }
+.fa-rail { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--bg); }
+.fa-tabs { flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 0 8px; }
+.fa-tabs::-webkit-scrollbar { display: none; }
 .fa-tab { position: relative; display: grid; justify-items: center; gap: 3px; width: 100%; border: 0; background: none; padding: 14px 4px 13px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.15; cursor: pointer; }
 .fa-tab.ic { border-bottom: 1px solid var(--line); }
 .fa-tab.ic.on { background: var(--surface); color: var(--ink); }
 .fa-tab.ic.on::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 0 3px 3px 0; background: var(--pal-g, var(--gold)); }
-.fa-tab.mc { margin: 6px 7px 0; width: calc(100% - 14px); border-radius: 12px; padding: 12px 2px; color: var(--ink); background: color-mix(in srgb, var(--cc) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cc) 35%, transparent); }
+.fa-tab.mc { margin: 6px 7px 0; width: calc(100% - 14px); border-radius: 12px; padding: 8px 2px; color: var(--ink); background: color-mix(in srgb, var(--cc) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cc) 35%, transparent); }
 .fa-tab.mc.on { background: color-mix(in srgb, var(--cc) 30%, var(--surface)); box-shadow: inset 0 0 0 2px var(--cc); }
 .fa-pane { overflow-y: auto; min-height: 0; padding: 8px 10px calc(24px + env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain; }
 .fa-t1 { font-size: 20px; font-weight: 700; margin: 4px 2px 8px; }
@@ -1388,15 +1380,19 @@ html:not(.sheet-kb) .sheet-bg > .fadd-sheet { max-height: min(88vh, calc(100% - 
 .fa-stp b { min-width: 18px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
 .qft.fa-t.got { border-color: #4f9e6c; box-shadow: inset 0 0 0 1px #4f9e6c; }
 .fa-desc { display: block; margin: 10px auto 0; }
-.fa-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 0 2px; }
+/* New food and Full list stay at the bottom of the left panel, also above the keyboard; they get smaller when the panel is short */
+.fa-tab.fa-act { border-top: 1px solid var(--line); color: var(--accent); padding: 10px 4px; }
+.fa-tab.mc svg { color: var(--cc); }
+html[lang=ar] .fa-tab.mc { font-size: 12px; }
+.fadd-sheet > .fa-bd { container: fabd / size; }
+@container fabd (max-height: 425px) { .fa-tab.ic { padding: 8px 4px 7px; } .fa-tab.mc { padding: 5px 2px; margin-top: 5px; gap: 1px; } .fa-tab.mc svg { width: 18px; height: 18px; } .fa-tab.fa-act { padding: 5px 4px; } }
+@container fabd (max-height: 350px) { .fa-tab.mc { padding: 9px 2px; } .fa-tab.mc svg { display: none; } }
+@container fabd (max-height: 215px) { .fa-acts { display: flex; border-top: 1px solid var(--line); } .fa-tab.fa-act { border-top: 0; padding: 10px 0; } .fa-act > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .fadd-tray .ftr-t { max-width: 100%; }
 .ftr-t { flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 220px; height: 28px; padding: 0 7px 0 10px; border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; }
 .ftr-n { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ftr-t i { font-style: normal; font-size: 14px; line-height: 1; color: var(--muted); }
 
-.fadd-body { overflow-y: auto; display: grid; gap: 10px; padding: 2px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-.fadd-body .section-h { margin-top: 4px; }
-.fadd-body > .panel { padding: 0 2px; background: none; border: 0; box-shadow: none; }
 .nbars { display: grid; gap: 7px; }
 .nbar { display: grid; grid-template-columns: 62px 1fr 62px; align-items: center; gap: 10px; font-size: 13px; }
 .nbar .nl { color: var(--ink); font-weight: 600; }
@@ -1758,7 +1754,7 @@ body.home header.top .sync { order: 4; flex: none; align-self: center; margin-to
 body.home .mx-card svg { max-width: min(330px, 40dvh); }
 body.home .mx-card { padding: 10px 10px 6px; gap: 0; margin-top: 0; }
 body.home main .wrap { gap: 12px; }
-body.home .mx-sum { font-size: 13px; }
+body.home .mx-sum { font-size: 13px; } .mx-h .mx-sum { text-align: start; }
 .nm-sheet .fld { display: grid; color: var(--muted); }
 .nm-sheet input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-family: inherit; }
 .nm-sheet .acts { display: flex; gap: 8px; } .nm-sheet .acts .btn { flex: 1; padding-block: 12px; }
@@ -1950,12 +1946,9 @@ body { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 1px); }
 .wb-th::before { content: ""; position: absolute; inset: 0; z-index: 1; border: 1px solid var(--line); border-radius: inherit; pointer-events: none; } /* 0.3w.20: a real border over the picture (the 1px outside shadow dropped out at the top and bottom) */
 .wb-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
 :root[data-theme="dark"] .wb-th:not(:has(img)) { background: var(--surface); }
-.wb-pk { display: flex; gap: 10px; overflow-x: auto; margin: 8px -18px 4px; padding: 6px 18px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.wb-pk::-webkit-scrollbar { display: none; }
-.wb-pk-i { position: relative; flex: none; width: 84px; display: grid; gap: 5px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.wb-pk-i .wb-th { width: 84px; height: 58px; border-radius: 10px; }
-.wb-pk-n { font-size: 13px; line-height: 1.25; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.wb-pk-n em { font-style: normal; color: var(--muted); font-weight: 600; margin-right: 4px; }
+.wb-pk-i { position: relative; flex: none; width: 84px; display: grid; align-content: start; gap: 4px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.wb-pk-i .wb-th { width: 84px; height: 50px; border-radius: 10px; }
+.wb-pk-n { font-size: 11.5px; line-height: 1.2; font-weight: 500; overflow-wrap: anywhere; }
 .wb-pk-x { position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0,0,0,.15); }
 .wb-pk-x::before, .wb-pk-x::after { content: ""; position: absolute; left: 6px; top: 9.25px; width: 8px; height: 1.5px; border-radius: 1px; background: var(--muted); transform: rotate(45deg); }
 .wb-pk-x::after { transform: rotate(-45deg); }
@@ -1977,8 +1970,6 @@ body { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 1px); }
 .wb-lift { opacity: .35; }
 body.wb-dragging { -webkit-user-select: none; user-select: none; }
 .wb-sheet { max-height: 86vh; overflow-y: auto; }
-.wb-q { display: block; width: 100%; box-sizing: border-box; height: 38px; margin: 8px 0 2px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(120,120,128,.16); color: var(--ink); font: inherit; font-size: 15px; }
-.wb-q:focus { outline: 2px solid rgba(var(--gold-rgb), .5); }
 .wb-title { display: flex; align-items: center; gap: 8px; margin: 6px 4px 10px; }
 .wb-title b { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
 .wb2 { display: grid; gap: 10px; }
@@ -3626,6 +3617,8 @@ I18N.load({"Remove *?": "去掉*？", "Remove exercise": "去掉动作", "Its re
 I18N.load({"Remove *?": "إزالة *؟", "Remove exercise": "إزالة التمرين", "Its recorded set is removed too.": "ستُزال مجموعته المسجلة أيضًا.", "Its # recorded sets are removed too.": "ستُزال مجموعاته المسجلة (#) أيضًا."}, 'ar');
 I18N.load({"# exercises": "# 个动作", "# exercise": "# 个动作", "Change rest time": "修改休息时间", "Rest time": "休息时间", "Start rest #": "开始休息 #", "My week overview. Opens the calendar, where this week's workouts can be moved": "我的一周概览。打开日历，可以移动本周的训练"});
 I18N.load({"Change rest time": "تغيير وقت الراحة", "Rest time": "وقت الراحة", "Start rest #": "ابدأ الراحة #", "My week overview. Opens the calendar, where this week's workouts can be moved": "نظرة عامة على أسبوعي. يفتح التقويم، حيث يمكن نقل تمارين هذا الأسبوع"}, 'ar');
+I18N.load({"Patch # is live": "补丁 # 已上线", "Offline use": "离线使用", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "无网络时可记录训练和饮食，恢复连接后同步至 Google 表格。", "Improved interface": "界面改进", "Updated Add food and exercise selection screens.": "更新了添加食物和选择动作页面。", "Bug fixes": "问题修复", "Improved loading and display.": "改进了加载和显示。", "OK": "确定"});
+I18N.load({"Patch # is live": "التحديث # متاح الآن", "Offline use": "الاستخدام دون إنترنت", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "يمكن تسجيل التمارين والطعام دون إنترنت، وتتم المزامنة مع جداول بيانات Google بعد عودة الاتصال.", "Improved interface": "تحسين الواجهة", "Updated Add food and exercise selection screens.": "تحديث شاشتي إضافة الطعام واختيار التمارين.", "Bug fixes": "إصلاح الأخطاء", "Improved loading and display.": "تحسين التحميل والعرض.", "OK": "موافق"}, 'ar');
 /* Ver 0.3v.21 (user 2026-11-30: right after opening the app, the food box in Add food ignored the first swipes for a couple of
    seconds): touch handlers that can block a scroll (passive: false) used to sit on the whole document, so on the iPhone EVERY
    scroll had to wait for the app to answer first, and while the app was busy loading the Sheet the swipe stalled or was lost.
@@ -3638,7 +3631,7 @@ function tmOn(f) { TM_FNS.push(f); }
 function tsOn(f) { TS_FNS.push(f); }
 function tmAll(e) { if (e.__tz) return; e.__tz = 1; for (const f of TM_FNS) f(e); }
 function tsAll(e) { if (e.__tz) return; e.__tz = 1; for (const f of TS_FNS) f(e); }
-const TZ_SEL = '.card[data-id], .td-grid > .tc, [data-rm], [data-drag], .wprow[data-wi], #plWheel, .uwheel, .cwheel, .az-idx, #bigPh, .sheet-bg:not(:has(> .fadd-sheet)), .fadd-sheet > :not(.fadd-pick, .fadd-tray, .fadd-body)';
+const TZ_SEL = '.card[data-id], .td-grid > .tc, [data-rm], [data-drag], .wprow[data-wi], #plWheel, .uwheel, .cwheel, .az-idx, #bigPh, .sheet-bg:not(:has(> .fadd-sheet)), .fadd-sheet > :not(.fadd-tray)';
 function tzBind() { let l; try { l = document.querySelectorAll(TZ_SEL); } catch (e) { l = document.querySelectorAll('.card[data-id], [data-rm], [data-drag], .wprow[data-wi], #plWheel, .uwheel, .cwheel, .az-idx, #bigPh, .sheet-bg'); }
   l.forEach(el => { if (el.__tz) return; el.__tz = 1; el.addEventListener('touchstart', tsAll, { passive: false }); el.addEventListener('touchmove', tmAll, { passive: false }); }); }
 { let r = 0; new MutationObserver(() => { if (!r) r = requestAnimationFrame(() => { r = 0; tzBind(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
@@ -4574,7 +4567,7 @@ function splashOff() {
   if (window.__away > Date.now()) { setTimeout(splashOff, 150); return; } /* on the way to Google and back: the loading screen stays */
   if (window.__boot && window.__boot.was != null && !store.get(K_THEME) && window.__boot.was !== sysDark() && Date.now() < (S.lookHeld = S.lookHeld || Date.now() + 600)) { setTimeout(splashOff, 100); return; } /* Auto: the phone can report light first and dark a moment later */
   if (!store.get(K_THEME) && !LOOK_PV && sysDark() !== (document.documentElement.getAttribute('data-theme') === 'dark')) { applyTheme(); render(); }
-  splashUp = false; setTimeout(() => { if (S.tab !== 'food') exPicsFetch(); }, 900); // Ver 0.3v.13: no picture download while on Food; Today / Library load them when shown
+  splashUp = false; setTimeout(verNote, 500); setTimeout(() => { if (S.tab !== 'food') exPicsFetch(); }, 900); // Ver 0.3v.13: no picture download while on Food; Today / Library load them when shown
   const d = document.getElementById('splash'); if (!d) { setTimeout(hmStart, 480); return; }
   const mk = d.querySelector('.sp-mark'), im = d.querySelector('#splashLogo'), lg = document.querySelector('img.logo'), lr = lg && lg.getBoundingClientRect();
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4971,7 +4964,7 @@ function qfTableSheet() {
    does not fit two lines even at 10 px ends with "...". */
 // Ver 0.3v.12: fitting results are cached by name and width. Measuring every tile after every render forced hundreds of
 // layouts (about 0.4 s twice per render with 46 foods on a slow phone), which froze touches and scrolling.
-const QF_FIT = new Map(), QF_ROW = new Map(), QF_NCLS = ['fit', 'fit2', 'two', 's12', 's11', 's10'];
+const QF_FIT = new Map(), QF_ROW = new Map(), QF_NCLS = ['fit', 'two', 's12', 's11', 's10'];
 function qfFitNames() {
   const els = [...document.querySelectorAll('#view .qft-n')], ws = els.map(e => e.clientWidth), todo = [];
   els.forEach((e, i) => { const k = e.textContent + '|' + ws[i], c = QF_FIT.get(k);
@@ -4993,19 +4986,8 @@ function qfFitRows() {
     if (c === undefined) { todo.push([r, k, ws[i]]); return; }
     r.classList.toggle('t1', c > 0); r.classList.toggle('t2', c > 1); });
   todo.forEach(([r, k, w]) => { r.classList.remove('t1', 't2'); if (!w) return;
-    const over = () => r.scrollWidth > r.clientWidth + 1 || [...r.children].some(c => c.scrollWidth > c.clientWidth + 1);
+    const rg = document.createRange(), over = () => r.scrollWidth > r.clientWidth || [...r.children].some(c => { rg.selectNodeContents(c); return c.scrollWidth > c.clientWidth + 1 || (c.matches('.qft-k') && rg.getBoundingClientRect().width > c.getBoundingClientRect().width + .1); }); /* to a tenth of a px: the l of kcal was cut */
     let c = 0; if (over()) { r.classList.add('t1'); c = 1; if (over()) { r.classList.add('t2'); c = 2; } } QF_ROW.set(k, c); }); }
-function qfFilter() {
-  const box = document.getElementById('qfList'); if (!box) return;
-  const q = String(S.qfQ || '').trim(); let any = false;
-  if (box._qq === q) return; // Ver 0.3w.38: same list, same search -> nothing to redo (keeps taps fast)
-  box._qq = q;
-  box.classList.toggle('srching', !!q);
-  box.querySelectorAll('.qfr').forEach(r => { const ok = qMatch(q, r.dataset.qn); r.classList.toggle('miss', !ok); if (ok) any = true; });
-  box.querySelectorAll('.qfg').forEach(g => { g.hidden = !g.querySelector('.qfr:not(.miss)'); });
-  const none = document.getElementById('qfNone'); if (none) none.hidden = any;
-  qfFitNames();
-}
 function qfBlank() { return { name: '', unit: 'g', per: 100, kcal: '', c: '', p: '', f: '', fib: '', usual: '', note: '', max: '' }; }
 function qfSheet() {
   const o = S.foodCard; if (!o) return '';
@@ -5431,6 +5413,9 @@ document.addEventListener('touchstart', e => { if (e.target.closest && e.target.
 /* Ver 0.3v.20: a redraw that does not come from your own tap or typing (a Sheet read finishing, a timer) waits while a finger is
    on the screen and runs once it lifts, so a swipe or tap is never cut off by a background update. window.event is only set
    while the app is handling an event, so taps, typing and swipes still redraw at once. */
+/* Ver 0.5 (user): the browser also sets window.event for a Sheet answer that arrives as a message and for coming back online or to the
+   app. Those are not taps: Home was then redrawn in the middle of its opening animation. */
+function uiEv() { const e = window.event; return !!e && /^(click|dblclick|touch|pointer|mouse|key|input|change|submit|drag|drop|paste|cut|toggle)/.test(e.type); }
 var tchDown = false, tchT = 0, bgPend = false;
 function tchUp() { clearTimeout(tchT); if (!tchDown) return; tchDown = false; if (bgPend) { bgPend = false; render(); } }
 document.addEventListener('touchstart', () => { tchDown = true; clearTimeout(tchT); tchT = setTimeout(tchUp, 4000); }, { passive: true, capture: true });
@@ -5454,18 +5439,18 @@ try { if (document.fonts && document.fonts.addEventListener) document.fonts.addE
 let hmT = 0;
 function hmKids(h) { const t = document.createElement('template'); t.innerHTML = h; return [...t.content.children]; }
 function hmPut(v) {
-  const p = viewHome(), bg = !window.event && v._vk === 'home' && !!v._vn && v.firstChild === v._vn; clearTimeout(hmT);
+  const p = viewHome(), bg = !uiEv() && v._vk === 'home' && !!v._vn && v.firstChild === v._vn; clearTimeout(hmT);
   if (bg && v._vh === p) return false;
   if (bg && !splashUp && S.loadedAt) {
     const t = performance.now(), rd = t < (S.hmReads || 0), w = Math.max((S.hmBusy || 0) - t, rd || document.getElementById('splash') ? 250 : 0);
     if (w > 0) { hmT = setTimeout(() => { if (S.tab === 'home' && !S.hmCal) render(); }, w + 20); return false; }
     if (S.hmAnim) { const o = hmKids(v._vh), n = hmKids(p), k = [...v.children];
       if (o.length === n.length && o.length === k.length) { v.classList.add('still'); o.forEach((x, i) => { if (x.outerHTML !== n[i].outerHTML) k[i].replaceWith(n[i]); }); v._vh = p; return true; } } }
-  v.classList.toggle('still', !S.hmAnim || (bg && !splashUp)); v._vk = ''; viewPut(v, 'home', p); S.hmJ = null;
+  v.classList.toggle('still', !S.hmAnim || (bg && !splashUp)); v._vk = ''; viewPut(v, 'home', p); S.hmJ = null; if (S.hmAnim) S.hmBusy = 0; /* drawn anew during the animation: it is over, so the chart is fitted now */
   return true;
 }
 function viewPut(v, key, html) {
-  if (!window.event && v._vk === key && v._vh === html && v._vn && v.firstChild === v._vn) return false;
+  if (!uiEv() && v._vk === key && v._vh === html && v._vn && v.firstChild === v._vn) return false;
   const a = document.activeElement;
   if (a && a !== v && v.contains(a) && a.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea')) {
     const tmp = document.createElement('div'); tmp.innerHTML = html;
@@ -5508,7 +5493,7 @@ function vpApply() {
   if (window.visualViewport) visualViewport.addEventListener('resize', () => dockCheck(300));
 }
 let holdRend = false;
-function render() { if (shTouch) { shPend = true; return; } shArrive(); if (tchDown && !window.event && !holdRend) { bgPend = true; return; } const rf = rtSpot(); EAT_IDX = null; EAT_ON = true; try { render0(); } finally { EAT_ON = false; EAT_IDX = null; renderTimer(); rtFly(rf); try { smpDeco(); } catch (x) {} } }
+function render() { if (shTouch) { shPend = true; return; } shArrive(); if (tchDown && !uiEv() && !holdRend) { bgPend = true; return; } const rf = rtSpot(); EAT_IDX = null; EAT_ON = true; try { render0(); } finally { EAT_ON = false; EAT_IDX = null; renderTimer(); rtFly(rf); try { smpDeco(); } catch (x) {} } }
 const DOCK_ADD = '<button class="dock-add" id="dockAdd" data-act="fadd-open" hidden><span class="da-c" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 11h18a9 9 0 0 1-18 0Z M8 7c0-2 2-2 2-4 M12 7c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="da-t">Add food</span></button>';
 let dayLockSig = '', hmAutoT = [0, 0];
 function render0() {
@@ -5561,11 +5546,11 @@ function render0() {
   else if (S.tab === 'today') { const ap = $('#adPane'), ay = ap && !S.adTop ? ap.scrollTop : 0; S.adTop = false;
     drew = viewPut(v, 'today', viewToday() + (S.newExToday ? addExSheet() : '') + wcSheet()); { const ap2 = $('#adPane'); if (ap2 && drew) { ap2.scrollTop = ay; adFilter(); } } renderTimer(); renderSetPick(); rcPopRender(); if (drew) { tdFit(); requestAnimationFrame(tdFit); } setPop(); if (drew) fxFit(); }
   else if (S.tab === 'progress') drew = viewPut(v, 'progress', viewProgress() + msSheet());
-  else if (S.tab === 'food') { v._vk = 'food'; drew = false; const keep = ['.fadd-pick', '.fadd-body', '.fa-pane'].map(q => { const b = document.querySelector(q); return b ? b.scrollTop : 0; }); if (S.faTop) { keep[2] = 0; S.faTop = false; } const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
+  else if (S.tab === 'food') { v._vk = 'food'; drew = false; const fp = $('#faPane'), fy = fp && !S.faTop ? fp.scrollTop : 0; S.faTop = false; const fh = viewFood() + dietSheets() + addFoodSheet() + qfSheet() + qfTableSheet();
     // Ver 0.3v.13: nothing changed (e.g. a background Sheet read that matches the saved copy) -> leave the page as it is
-    if (!(fh === v._fh && v._fhNode && v.firstElementChild === v._fhNode)) { drew = true; faddPut(v, fh); v._fh = fh; v._fhNode = v.firstElementChild; qfFilter(); ['.fadd-pick', '.fadd-body', '.fa-pane'].forEach((q, k) => { const b = document.querySelector(q); if (b && keep[k]) b.scrollTop = keep[k]; }); if (document.getElementById('faPane')) { faFilter(); faFitNames(); } if (v.querySelector('.sugl')) qfFitNames(); /* Ver 0.4b.12: suggestion cards too, "kcal" was cut */ } const fi = S.faFocus && document.getElementById(S.faFocus); if (fi) { fi.focus(); S.faFocus = null; } }
+    if (!(fh === v._fh && v._fhNode && v.firstElementChild === v._fhNode)) { drew = true; faddPut(v, fh); v._fh = fh; v._fhNode = v.firstElementChild; { const p = $('#faPane'); if (p) { if (fy) p.scrollTop = fy; faFilter(); faFitNames(); } } if (v.querySelector('.sugl')) qfFitNames(); /* Ver 0.4b.12: suggestion cards too, "kcal" was cut */ } const fi = S.faFocus && document.getElementById(S.faFocus); if (fi) { fi.focus(); S.faFocus = null; } }
   else if (S.tab === 'test') drew = viewPut(v, 'test', viewTest() + wcSheet());
-  else if (S.tab === 'plans') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'plans', viewPlans() + wcSheet()); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; pcSync(); }
+  else if (S.tab === 'plans') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0, pk = ['.pk .ad-pane', '.pk .ad-rail', '.pk-tray'].map(q => { const e = $(q); return e && [q, e.scrollTop, e.scrollLeft]; }).filter(Boolean); drew = viewPut(v, 'plans', viewPlans() + wcSheet()); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; if (drew) pk.forEach(([q, y, x]) => { const e = $(q); if (e) { e.scrollTop = y; e.scrollLeft = x; } }); pcSync(); }
   else if (S.tab === 'me') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'me', viewMe() + dietSheets() + wcSheet()); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; }
   else if (S.tab === 'settings') { const sb = $('#wpBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'settings', viewSettings() + wcSheet()); if (drew && !S.wpEdit) foldSettings(v); const nb = $('#wpBody'); if (drew && nb) nb.scrollTop = st; }
   else { const sb = $('#nxBody'), st = sb ? sb.scrollTop : 0; drew = viewPut(v, 'library', viewLibrary() + addExSheet()); const nb = $('#nxBody'); if (drew && nb) nb.scrollTop = st; }
@@ -7075,7 +7060,12 @@ function foodAddSheet() {
    Opens on Search if Search was used last (wlite.faddtab.v1), else Recent. */
 const K_FAT = 'wlite.faddtab.v1';
 const FA_TABS = [['search', 'Search'], ['recent', 'Recent'], ['p', 'Protein', 'var(--m-p)'], ['c', 'Carbs', 'var(--m-c)'], ['f', 'Fat', 'var(--m-f)']];
-const FA_IC = { search: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+const FA_IC = { p: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.3 14.7C6.8 12 7.6 7.4 10.9 4.9c3-2.3 7-2.2 8.6 0 1.7 2.4.9 6.3-1.9 8.4-2.6 2-5.9 2.7-8.3 1.4z"/><path d="M9.3 14.7l-2.8 2.8M6.5 17.5a1.7 1.7 0 1 0-2.4 1.6 1.7 1.7 0 1 0 2.9.5 1.7 1.7 0 0 0-.5-2.1z"/></svg>',
+  c: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5V12"/><path d="M12 12c-3 0-4.8-1.6-4.8-4.4 3 0 4.8 1.6 4.8 4.4zM12 12c3 0 4.8-1.6 4.8-4.4-3 0-4.8 1.6-4.8 4.4z"/><path d="M12 16.6c-3 0-4.8-1.6-4.8-4.4 3 0 4.8 1.6 4.8 4.4zM12 16.6c3 0 4.8-1.6 4.8-4.4-3 0-4.8 1.6-4.8 4.4z"/><path d="M12 7.8c-1.7-1.6-1.7-3.6 0-5.6 1.7 2 1.7 4 0 5.6z"/></svg>',
+  f: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.7 4 6.2 7.2 6.2 10.8a6.2 6.2 0 0 1-12.4 0C5.800 10.2 8.300 7 12 3z"/></svg>',
+  add: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  all: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  search: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   recent: '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' };
 function faUnit(q) { return q.unit === 'each' ? 1 : (+q.usual || (qfBulk(q) ? 100 : 1)); }
 function faPicked(q) { const xs = S.est && S.est.items ? S.est.items : []; return xs.findIndex(x => x.src === 'Quick foods' && x.qf === q.name); }
@@ -7098,8 +7088,7 @@ function faTile(i) {
     (n ? '<span class="fa-stp"><button data-act="fa-minus" data-i="' + i + '" aria-label="One less">−</button><b>' + fmt2(n) + '</b><button data-act="qf-pick" data-i="' + i + '" aria-label="One more">+</button></span>' : '<span class="fa-plus" aria-hidden="true">+</span>') + '</div>';
 }
 function faPane() {
-  const t = S.faTab || 'recent', foot = '<div class="fa-foot"><button class="lnk" data-act="qf-new">+ New food</button><button class="lnk" data-act="qf-table">Full list</button></div>' +
-    ((() => { const n = S.isOwner ? 0 : qfStarterMissing().length; return n ? '<div class="qfst"><button class="btn sm" data-act="qf-starter"' + (S.qfSaving || !S.mcp ? ' disabled' : '') + '>' + (S.qfSaving ? 'Adding…' : '+ Add ' + n + ' new starter food' + (n === 1 ? '' : 's')) + '</button></div>' : ''; })());
+  const t = S.faTab || 'recent', foot = ((() => { const n = S.isOwner ? 0 : qfStarterMissing().length; return n ? '<div class="qfst"><button class="btn sm" data-act="qf-starter"' + (S.qfSaving || !S.mcp ? ' disabled' : '') + '>' + (S.qfSaving ? 'Adding…' : '+ Add ' + n + ' new starter food' + (n === 1 ? '' : 's')) + '</button></div>' : ''; })());
   const byName = ids => ids.sort((a, b) => nmCmpT(nmZ(S.qf[a].name), nmZ(S.qf[b].name)));
   if (t === 'search') return '<div class="fa-sb">' + searchBox('faQ', S.faQ || '', 'Search ' + S.qf.length + ' foods') + '</div><p class="fa-hint">Type a food, in English or Chinese.</p>' +
     '<div class="fa-list" id="faList">' + byName(S.qf.map((q, i) => i)).map(faTile).join('') + '</div><p class="fa-none" hidden>No food matches.</p>' +
@@ -7110,8 +7099,8 @@ function faPane() {
 }
 function faBody() {
   const t = S.faTab || 'recent';
-  return '<div class="fa-bd"><div class="fa-rail" role="tablist">' + FA_TABS.map(([k, lab, col]) => '<button class="fa-tab' + (col ? ' mc' : ' ic') + (t === k ? ' on' : '') + '" role="tab" aria-selected="' + (t === k) + '" data-act="fa-tab" data-k="' + k + '"' + (col ? ' style="--cc:' + col + '"' : '') + '>' + (FA_IC[k] || '') + esc(lab) + '</button>').join('') +
-    '</div><div class="fa-pane" id="faPane">' + faPane() + '</div></div>';
+  return '<div class="fa-bd"><div class="fa-rail"><div class="fa-tabs" role="tablist">' + FA_TABS.map(([k, lab, col]) => '<button class="fa-tab' + (col ? ' mc' : ' ic') + (t === k ? ' on' : '') + '" role="tab" aria-selected="' + (t === k) + '" data-act="fa-tab" data-k="' + k + '"' + (col ? ' style="--cc:' + col + '"' : '') + '>' + (FA_IC[k] || '') + esc(lab) + '</button>').join('') +
+    '</div><div class="fa-acts"><button class="fa-tab fa-act" data-act="qf-new">' + FA_IC.add + '<span>New food</span></button><button class="fa-tab fa-act" data-act="qf-table">' + FA_IC.all + '<span>Full list</span></button></div></div><div class="fa-pane" id="faPane">' + faPane() + '</div></div>';
 }
 function faFilter() {
   const p = document.getElementById('faPane'); if (!p || S.faTab !== 'search') return;
@@ -7505,9 +7494,6 @@ function sugRows(els, lab, sub) { return els.map(el => ({ t: lab(el), s: sub ? s
 const SRCH_SUG = {
   libQ: q => lxSugList(q).map(e => ({ t: bareName(e.name), s: e.muscle || '', go: () => lxGo(e.name) })),
   azQ: () => sugRows([...document.querySelectorAll('#sheetList .sheet-it:not([hidden])')], el => (el.querySelector('.sh-nm') || el).textContent.trim()),
-  /* Ver 0.3w.38: in Add food a suggestion adds the food, the same as tapping its tile (was: scroll to it and flash) */
-  qfQ: () => [...document.querySelectorAll('#qfList .qfr:not(.miss)')].map(el => ({ t: (el.querySelector('.qft-n') || el).textContent.trim(), s: (el.querySelector('.qft-a') || {}).textContent || '', go: () => qfSugAdd(el) })),
-  wbQ: () => sugRows([...document.querySelectorAll('#wbList .lx-card')], el => ((el.querySelector('.lx-nm') || el).firstChild || {}).textContent || ''),
   wpQ: () => sugRows([...document.querySelectorAll('.lmap .lm-pill.hit')], el => (el.querySelector('.t') || el).textContent.replace(/^[★✓]\s*/, '').trim())
 };
 let sugBox = null, sugFor = null, sugList = [];
@@ -7517,17 +7503,13 @@ function sugFlash(el) {
   el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   el.classList.remove('sug-flash'); void el.offsetWidth; el.classList.add('sug-flash'); setTimeout(() => el.classList.remove('sug-flash'), 1600);
 }
-function qfSugAdd(el) {
-  const inp = document.getElementById('qfQ'); if (inp) { inp.value = ''; inp.blur(); } S.qfQ = '';
-  if (ACTIONS['qf-pick']) ACTIONS['qf-pick'](el);
-}
 function sugPick(i) { const x = sugList[i]; sugHide(); if (x) x.go(); }
 function sugShow(inp) {
   const f = SRCH_SUG[inp.id], q = inp.value.trim(); if (!f) return;
   if (!q) { sugHide(); return; }
   const ql = q.toLowerCase(), rank = t => { t = t.toLowerCase(); return t.startsWith(ql) ? 0 : t.split(/[\s-]+/).some(w => w.startsWith(ql)) ? 1 : t.includes(ql) ? 2 : 3; };
   const seen = new Set(); sugList = f(q).filter(x => x.t && !seen.has(x.t) && seen.add(x.t)).sort((a, b) => rank(a.t) - rank(b.t) || a.t.localeCompare(b.t)).slice(0, 6);
-  const exact = inp.id === 'qfQ' ? -1 : sugList.findIndex(x => x.t.toLowerCase() === ql || I18N.zh(x.t) === q || I18N.ar(x.t) === q); // a food is only added by a tap or Enter
+  const exact = sugList.findIndex(x => x.t.toLowerCase() === ql || I18N.zh(x.t) === q || I18N.ar(x.t) === q);
   if (exact >= 0) { sugPick(exact); return; }
   if (!sugBox) { sugBox = document.createElement('div'); sugBox.className = 'sug'; sugBox.setAttribute('role', 'listbox'); document.body.appendChild(sugBox);
     sugBox.addEventListener('pointerdown', e => e.preventDefault());
@@ -7641,7 +7623,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Removed: the sync status at the top; it now shows only when something needs you.'],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -8035,6 +8017,7 @@ function nuEnd() {
    typed weight if none is set. smpEnd() puts the real state back. Offered in Settings > Sample data (above About), on an empty
    Home (card), and once in a pop-up for someone with nothing logged. A small flag beside the page title (header on Home)
    shows it is on, with Back to my data; it never changes the page height. */
+const K_VERNOTE = 'wlite.vernote.v1';
 const K_SMPTIP = 'wlite.smptip.v1';
 function smpOn() { return !!(NU && NU.sample); }
 function netMsg() { return smpOn() ? 'Sample data: nothing is saved.' : 'Test: nothing is saved in the new-user walkthrough.'; }
@@ -8122,6 +8105,14 @@ function smpSection() {
     '<p>See the app filled with about six weeks of workouts, two weeks of food and a sample week plan, so you can see what every tab does.</p>' +
     '<p class="hint">It stays on this phone only: nothing goes to your Google Sheet, and nothing you do while it is on is saved.</p>' +
     '<div class="row-acts">' + (on ? '<button class="btn primary" data-act="smp-end">Back to my data</button>' : '<button class="btn primary" data-act="smp-start">Try with sample data</button>') + '</div></div>';
+}
+/* Ver 0.5: the short notes of the newest version that has them (4th part of its APP_VERSIONS entry). Once per version, only right after opening on Home; not for new users */
+function verNote() {
+  const n = APP_VERSIONS.find(x => x[3]); if (!n || store.get(K_VERNOTE) === n[0]) return;
+  if (!S.fastStart) { store.set(K_VERNOTE, n[0]); return; }
+  if (S.tab !== 'home' || S.hmCal || S.testMode || NU || S.ob || S.welcome || S.a2hs || draftHasWork(S.draft) || T.end > Date.now() || document.querySelector('.sheet-bg')) return;
+  document.body.insertAdjacentHTML('beforeend', '<div id="verNote" class="sheet-bg" data-act="vn-x"><div class="vn" role="dialog" aria-modal="true" aria-labelledby="vnT" data-act="noop"><b id="vnT">Patch ' + esc(n[0]) + ' is live</b><ol>' +
+    n[3].map(x => '<li><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></li>').join('') + '</ol><button class="btn primary" data-act="vn-x">OK</button></div></div>');
 }
 function smpDeco() {
   const on = smpOn(), v = document.getElementById('view');
@@ -8521,31 +8512,41 @@ function wbSheet(pool) {
     }
     return h + '</div></div>';
   }
-  const groups = lxGroups(pool); if (!groups.includes(b.filt)) b.filt = groups.includes('Chest') ? 'Chest' : groups.find(g => g !== 'Push' && g !== 'Pull') || groups[0];
-  const f = b.filt, tpOn = b.tpl === true, uses = b.editId ? Object.values(W.cal).filter(v => v === b.editId).length : 0;
-  let h = open(b.editId ? 'Edit workday' : 'Pick exercises', b.editId ? cancel : back(''), '<button class="wb-navb b" data-act="wb-done"' + (b.pick.length ? '' : ' disabled') + '>Done</button>') +
-    '<label class="wb-dn"><span>Name</span><input id="wbDayName" value="' + esc(b.name != null ? b.name : (b.editId ? (wbDay(b.editId) || {}).name || '' : '')) + '" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="' + esc(b.pick.length ? wbFocusName(b.pick, pool) : 'Workday name') + '" aria-label="Workday name"><i class="wb-dn-pen" aria-hidden="true"></i></label>' +
-    '<div class="wb-sum3"><p class="wb-sum2">' + (b.pick.length ? '<b>' + b.pick.length + ' picked</b> · about ' + wbTime(b.pick, pool) + ' min' : 'Tap exercises to add them') + (uses > 1 ? ' · changes all ' + uses + ' days that use it' : '') + '</p>' +
-    '<button class="wb-tpb' + (tpOn ? ' on' : '') + '" aria-pressed="' + tpOn + '" data-act="wb-tpl" title="Keep it as a card in My workouts">' + (tpOn ? '✓ Template' : '+ Save as template') + '</button></div>' +
-    (b.pick.length ? '<div class="wb-pk" aria-label="Picked exercises">' + b.pick.map((n, i) => '<button class="wb-pk-i" data-act="wb-tog" data-n="' + esc(n) + '" aria-label="Remove ' + esc(bareName(n)) + '">' + wbThumb(n) + '<span class="wb-pk-n"><em>' + (i + 1) + '</em>' + esc(bareName(n)) + '</span><i class="wb-pk-x" aria-hidden="true"></i></button>').join('') + '</div>' : '') +
-    '<input id="wbQ" class="wb-q" type="search" value="' + esc(b.q || '') + '" placeholder="Search exercises" autocomplete="off" enterkeyhint="search" aria-label="Search exercises">' +
-    '<div class="wb-px"><div class="lx-rail" role="group" aria-label="Exercise groups">' + groups.map((g, i) => (i && groups[i - 1] === 'Pull' ? '<i class="lx-div" aria-hidden="true"></i>' : '') +
-      '<button class="lx-tab' + (g === f && !b.q ? ' on' : '') + (g === 'Push' || g === 'Pull' ? ' mv' : '') + '" aria-pressed="' + (g === f && !b.q) + '" data-act="wb-filt" data-v="' + esc(g) + '">' + esc(lxLab(g)) + '</button>').join('') +
-      '</div><div id="wbList" class="lx-list">' + wbPickList(b, pool) + '</div></div>';
-  return h + '</div></div>';
+  const groups = pkGroups(pool); if (b.filt !== 'search' && !groups.includes(b.filt)) b.filt = groups.includes('Chest') ? 'Chest' : groups[0];
+  const tpOn = b.tpl === true, title = b.editId ? 'Edit workday' : 'Pick exercises';
+  const tab = (k, lab, ic) => '<button class="ad-tab' + (ic ? ' srch' : '') + (k === 'Push' || k === 'Pull' ? ' mv' : '') + (b.filt === k ? ' on' : '') + '" role="tab" aria-selected="' + (b.filt === k) + '" data-act="wb-filt" data-v="' + esc(k) + '">' + (ic || '') + esc(lab) + '</button>';
+  return '<div class="sheet-bg" data-act="wb-close"><div class="sheet ad-sheet pk" role="dialog" aria-label="' + title + '" data-act="noop"><div class="sheet-h">' +
+    (b.editId ? '<button class="btn sm" data-act="wb-close">Cancel</button>' : '<button class="btn sm" data-act="wb-mode" data-v=""><i class="wb-back" aria-hidden="true"></i>Back</button>') +
+    '<b>' + title + '</b><button class="btn sm primary" data-act="wb-done"' + (b.pick.length ? '' : ' disabled') + '>Done</button></div>' +
+    '<div class="pk-top"><label class="wb-dn"><span>Name</span><input id="wbDayName" value="' + esc(b.name != null ? b.name : (b.editId ? (wbDay(b.editId) || {}).name || '' : '')) + '" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="' + esc(pkHint(b, pool)) + '" aria-label="Workday name"><i class="wb-dn-pen" aria-hidden="true"></i></label>' +
+    '<div class="wb-sum3"><p class="wb-sum2">' + pkSum(b, pool) + '</p><button class="wb-tpb' + (tpOn ? ' on' : '') + '" aria-pressed="' + tpOn + '" data-act="wb-tpl" title="Keep it as a card in My workouts">' + (tpOn ? '✓ Template' : '+ Save as template') + '</button></div></div>' +
+    '<div class="ad-bd"><div class="ad-rail" role="tablist" aria-label="Exercise groups">' + tab('search', 'Search', AD_SRCH) + groups.map(g => tab(g, lxLab(g))).join('') + '</div><div class="ad-pane">' + pkPane(b, pool) + '</div></div>' +
+    '<div class="pk-tray" aria-label="Picked exercises">' + pkTray(b) + '</div></div></div>';
 }
-/* Ver 0.3v.58: the Edit workday list, by muscle key or, while there is a search, by name across all exercises */
-/* Ver 0.3w.15: the exercises of the picked tab (or of a search) as Library cards, two per row; a picked card has a gold edge and its number */
+/* Push and Pull first, then the muscles in the order of Add an exercise */
+function pkGroups(pool) { const o = AD_TABS.map(t => t[0]), all = lxGroups(pool), r = g => g === 'Push' ? -2 : g === 'Pull' ? -1 : o.includes(g) ? o.indexOf(g) : 99; return all.sort((x, y) => r(x) - r(y)); }
+function pkHint(b, pool) { return b.pick.length ? wbFocusName(b.pick, pool) : 'Workday name'; }
+function pkSum(b, pool) { const uses = b.editId ? Object.values(S.wb.cal).filter(v => v === b.editId).length : 0;
+  return (b.pick.length ? '<b>' + b.pick.length + ' picked</b> · about ' + wbTime(b.pick, pool) + ' min' : 'Tap exercises to add them') + (uses > 1 ? ' · changes all ' + uses + ' days that use it' : ''); }
+function pkTray(b) { return b.pick.map((n, i) => '<button class="wb-pk-i" data-act="wb-tog" data-n="' + esc(n) + '" aria-label="Remove ' + esc(bareName(n)) + '">' + wbThumb(n) + '<i class="wb-pcn">' + (i + 1) + '</i><span class="wb-pk-n">' + esc(bareName(n)) + '</span><i class="wb-pk-x" aria-hidden="true"></i></button>').join(''); }
+function pkPane(b, pool) { return (b.filt === 'search' ? '<div class="ad-sb">' + searchBox('wbQ', b.q || '', 'Search exercises') + '</div>' : '<div class="ad-t">' + esc(lxLab(b.filt)) + '</div>') + '<div id="wbList">' + wbPickList(b, pool) + '</div>'; }
+/* A tap changes only what it must, in place: no redraw of the page, the scroll positions and the keyboard stay */
+function pkPaint(b, tabbed) {
+  const el = document.querySelector('.sheet.pk'), pool = wbPool(), $q = x => el && el.querySelector(x); if (!el) { render(); return; }
+  if (tabbed) { el.querySelectorAll('.ad-tab').forEach(t => { const on = t.dataset.v === b.filt; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); }); const p = $q('.ad-pane'); p.innerHTML = pkPane(b, pool); p.scrollTop = 0; return; }
+  $q('#wbList').innerHTML = wbPickList(b, pool); $q('.wb-sum2').innerHTML = pkSum(b, pool); $q('#wbDayName').placeholder = pkHint(b, pool); $q('[data-act="wb-done"]').disabled = !b.pick.length;
+  const t = $q('.pk-tray'), more = b.pick.length > t.children.length; t.innerHTML = pkTray(b); if (more) t.scrollLeft = getComputedStyle(t).direction === 'rtl' ? -t.scrollWidth : t.scrollWidth;
+}
+/* The exercises of the picked tab, or of a search, as rows; a picked one shows its number in place of the + */
 function wbPickList(b, pool) {
-  const q = String(b.q || '').trim().toLowerCase(), f = b.filt;
-  const list = pool.filter(e => q ? qMatch(q, bothNames(e.name) + ' ' + wbMusTxt(e) + ' ' + groupsOf(e).join(' ')) : groupsOf(e).includes(f)).sort((x, y) => (y.mine - x.mine) || lxByName(x, y));
-  if (!list.length) return '<p class="wb-sub wb-none">' + (q ? 'No exercise matches "' + esc(b.q) + '".' : 'No exercises here.') + '</p>';
-  return list.map(e => { const i = b.pick.indexOf(e.name), u = exImg(e.name);
-    return '<button class="lx-card' + (i >= 0 ? ' on' : '') + '" data-act="wb-tog" data-n="' + esc(e.name) + '" aria-pressed="' + (i >= 0) + '"><span class="lx-th">' + (u ? '<img src="' + u + '" alt="" loading="lazy">' : '') + (i >= 0 ? '<i class="wb-pcn">' + (i + 1) + '</i>' : '') + '</span>' +
-      '<span class="lx-nm">' + esc(bareName(e.name)) + (e.mine ? '' : ' <em class="wb-new">New</em>') + '</span></button>'; }).join('');
+  const f = b.filt, srch = f === 'search', q = srch ? String(b.q || '').trim().toLowerCase() : '';
+  if (srch && !q) return '<p class="ad-hint">Type a name, in English or Chinese. Spaces and dashes don\'t matter.</p>';
+  const list = pool.filter(e => srch ? qMatch(q, bothNames(e.name) + ' ' + wbMusTxt(e) + ' ' + groupsOf(e).join(' ')) : groupsOf(e).includes(f)).sort((x, y) => (y.mine - x.mine) || lxByName(x, y));
+  if (!list.length) return '<p class="ad-none">No exercise matches.</p>';
+  return list.map(e => { const i = b.pick.indexOf(e.name), n = bareName(e.name);
+    return '<div class="ad-row" data-act="wb-tog" data-n="' + esc(e.name) + '"><span class="ad-th">' + tdImg(e.name, true) + '</span><span class="ad-nm"><b>' + esc(n) + '</b>' + (e.mine ? (e.muscle ? '<small>' + esc(e.muscle) + '</small>' : '') : '<em>Not in your list</em>') + '</span>' +
+      '<button class="ad-add' + (i >= 0 ? ' in' : e.mine ? '' : ' pls') + '" aria-pressed="' + (i >= 0) + '" aria-label="' + esc(i >= 0 ? 'Remove ' + n : T_('Add *').replace('*', n)) + '">' + (i >= 0 ? '<i>' + (i + 1) + '</i>' : '+') + '</button></div>'; }).join('');
 }
-function wbKeep(fn) { const g = sel => { const el = document.querySelector(sel); return el ? el.scrollTop : 0; }, y = [g('.wb-sheet'), g('#wbList'), g('.wb-px .lx-rail')];
-  fn(); const p = (sel, v) => { const el = document.querySelector(sel); if (el) el.scrollTop = v; }; p('.wb-sheet', y[0]); p('#wbList', y[1]); p('.wb-px .lx-rail', y[2]); }
 function wbThumb(name) { const u = exImg(name); return '<i class="wb-th' + (u && picReview(name) ? ' rv' : '') + '">' + (u ? '<img src="' + u + '" alt="" loading="lazy">' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' + WB_IC.gym + '</svg>') + '</i>'; }
 function wbMusTxt(e) { const m = String(e.muscle || '').trim(); return m ? m.charAt(0).toUpperCase() + m.slice(1) : e.mus.join(', '); }
 function wbName(base, skip) { const W = wbState(), have = new Set(W.days.filter(d => d.id !== skip).map(d => d.name)); if (!have.has(base)) return base; for (let i = 2; ; i++) if (!have.has(base + ' ' + 'ABCDEFGHIJ'[i - 1])) return base + ' ' + 'ABCDEFGHIJ'[i - 1]; }
@@ -8576,8 +8577,8 @@ const WB_ACTIONS = {
   'wb-shuffle'() { const B = S.wb.b; B.shuf = (B.shuf || 0) + 3; const all = wbOptions(B); B.opts = all.length ? all : B.opts; B.oi = 0; render(); },
   'wb-oi'(b) { S.wb.b.oi = +b.dataset.v; render(); },
   'wb-use'() { const B = S.wb.b, o = B.opts[B.oi]; if (!o) return; const d = wbAddDay(WB_FOCUS.find(f => f[0] === B.focus)[1], o.map(e => e.name)); d.tpl = B.tpl === true; render(); toast(d.name + ' built. ' + (S.wb.sel ? 'Drag it onto a date, or tap a date.' : 'Added to the calendar.')); },
-  'wb-filt'(b) { S.wb.b.filt = b.dataset.v; S.wb.b.q = ''; wbKeep(render); const L = document.getElementById('wbList'); if (L) L.scrollTop = 0; },
-  'wb-tog'(b) { const B = S.wb.b, n = b.dataset.n, i = B.pick.indexOf(n); if (i < 0) B.pick.push(n); else B.pick.splice(i, 1); wbKeep(render); },
+  'wb-filt'(b) { const B = S.wb.b, k = b.dataset.v; if (B.filt === k) return; B.filt = k; B.q = ''; pkPaint(B, true); if (k === 'search') { const i = $('#wbQ'); if (i) try { i.focus({ preventScroll: true }); } catch (x) {} } },
+  'wb-tog'(b) { const B = S.wb.b, n = b.dataset.n, i = B.pick.indexOf(n); if (i < 0) B.pick.push(n); else B.pick.splice(i, 1); pkPaint(B); },
   'wb-tpl'(b) { const B = S.wb.b; B.tpl = B.tpl !== true; b.classList.toggle('on', B.tpl); b.setAttribute('aria-pressed', String(B.tpl)); b.textContent = B.tpl ? '✓ Template' : '+ Save as template'; },
   'wb-done'() { const W = S.wb, B = W.b, pool = wbPool(); if (!B.pick.length) return;
     const nm = String(B.name || '').trim().replace(/\s+/g, ' ');
@@ -9497,6 +9498,7 @@ function mxFit() { if (S.hmJ || performance.now() < (S.hmBusy || 0)) return; /* 
 function hmFitScreen() {
   if (S.tab !== 'home') return;
   const root = document.documentElement, svg = document.querySelector('body.home .mx-card svg'), st = document.querySelector('body.home .hm-start'), dock = $('#dock');
+  const y = performance.now() < (S.mxKeep || 0) ? window.scrollY : 0;   /* Week/Month was just tapped: stay where the page was scrolled to */
   root.style.removeProperty('--hm-cut'); if (svg) svg.style.maxWidth = ''; window.scrollTo(0, 0);
   const over = () => { if (!st || !dock || !st.previousElementSibling) return root.scrollHeight - innerHeight;
     /* Ver 0.4b.7: count the real gap above Start and its sticky offset, so Start never sits on the workout card */
@@ -9509,6 +9511,7 @@ function hmFitScreen() {
     svg.style.maxWidth = w + 'px';
   }
   const cut = root.scrollHeight - innerHeight; if (cut > 0 && over() <= 1) root.style.setProperty('--hm-cut', cut + 'px');
+  if (y) window.scrollTo(0, y);
 }
 function hmFitLater() { requestAnimationFrame(hmFitScreen); clearTimeout(window.__hfl); window.__hfl = setTimeout(hmFitScreen, 500); }
 try { document.fonts && document.fonts.ready.then(() => hmFitLater()); } catch (x) {}
@@ -9576,21 +9579,25 @@ function muscleCard() {
     MX_AXES.forEach((m, i) => { if (v[m]) { const [x, y] = pt(i, R * sc(v[m])); svg += '<circle class="mx-dot mg-' + (MX_GRP[m] || 'core') + '" data-i="' + i + '" data-x="' + x.toFixed(1) + '" data-y="' + y.toFixed(1) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (3 + 7 * (max ? v[m] / max : 0)).toFixed(1) + '" style="--t:' + (max ? v[m] / max : 0).toFixed(2) + '"/>'; } });
   }
   /* Ver 0.4b.7: top and bottom labels (Chest, Legs, Core) carry their sets on the same line, so the chart needs less height */
-  MX_AXES.forEach((m, i) => {
+  const labs = (v, pv, total, pTot, max, seen) => MX_AXES.forEach((m, i) => {
     const c = Math.cos(ang(i)), sn = Math.sin(ang(i)), an = Math.abs(c) < .2 ? 'middle' : c > 0 ? 'start' : 'end', vert = Math.abs(sn) > .8 && I18N.lang !== 'ar';   /* Arabic reads right to left: keep the name over the sets there */
     const dl = total && pTot && v[m] !== pv[m] ? '<tspan class="mx-d ' + (v[m] > pv[m] ? 'up' : 'dn') + '"> ' + (v[m] > pv[m] ? '▲' : '▼') + Math.abs(v[m] - pv[m]) + '</tspan>' : '';
-    const num = '<tspan data-n="' + v[m] + '">' + v[m] + ' set' + (v[m] === 1 ? '' : 's') + '</tspan>' + dl, lc = 'mx-lab' + (total && v[m] === max ? ' top' : '');
+    const num = '<tspan' + (seen ? ' data-n="' + v[m] + '"' : '') + '>' + v[m] + ' set' + (v[m] === 1 ? '' : 's') + '</tspan>' + dl, lc = 'mx-lab' + (total && v[m] === max ? ' top' : '');
     if (vert) { const [x, y] = pt(i, R + 12), yy = sn < 0 ? y - 2 : y + 12;
       svg += '<text text-anchor="' + an + '" x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '"><tspan class="' + lc + '">' + m + '</tspan><tspan class="mx-num" dx="6">' + num + '</tspan></text>'; return; }
     const [x, y] = pt(i, R + 16);
     svg += '<text class="' + lc + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + an + '">' + m + '</text>' +
       '<text class="mx-num" x="' + x.toFixed(1) + '" y="' + (y + 17).toFixed(1) + '" text-anchor="' + an + '">' + num + '</text>';
   });
-  svg += '</svg>';
-  if (!total) svg = smpWrap(svg, '', 'Each saved set lights up the muscles it trains.');
-  return '<div class="mx-card" data-act="home-go" data-k="progress" role="link" aria-label="Muscles worked, open Progress"><div class="mx-h">' + (total && pTot ? '<button class="mx-cmp' + (S.mxCmp ? ' on' : '') + '" data-act="mx-cmp" aria-pressed="' + !!S.mxCmp + '">vs before</button>' : '<span></span>') + '<button class="mxd" data-act="mx-days" aria-label="' + (days === 30 ? 'Showing the last 28 days. Tap for the last 7 days.' : 'Showing the last 7 days. Tap for the last 28 days.') + '"><span class="mxd-st">' +
+  labs(v, pv, total, pTot, max, true);
+  /* Ver 0.5 (user): the other period's labels are in the chart too, unseen, so mxFit gives Week and Month the same size and place */
+  const sum = o => MX_AXES.reduce((a, m) => a + o[m], 0), od = days === 30 ? 7 : 30, ov = muscleSets(od), op = muscleSets(od, true), oTot = sum(ov);
+  svg += '<g opacity="0" aria-hidden="true">'; labs(ov, op, oTot, sum(op), Math.max.apply(null, MX_AXES.map(m => ov[m])), false); svg += '</g></svg>';
+  const none = total ? '' : '<p class="mx-sum">No saved sessions in the last ' + (days === 30 ? '28' : '7') + ' days</p>';   /* beside the switch when only this period is empty, so the chart stays put */
+  if (!total) svg = smpWrap(svg, '', oTot ? '' : 'Each saved set lights up the muscles it trains.');
+  return '<div class="mx-card" data-act="home-go" data-k="progress" role="link" aria-label="Muscles worked, open Progress"><div class="mx-h">' + (total && pTot ? '<button class="mx-cmp' + (S.mxCmp ? ' on' : '') + '" data-act="mx-cmp" aria-pressed="' + !!S.mxCmp + '">vs before</button>' : oTot && none || '<span></span>') + '<button class="mxd" data-act="mx-days" aria-label="' + (days === 30 ? 'Showing the last 28 days. Tap for the last 7 days.' : 'Showing the last 7 days. Tap for the last 28 days.') + '"><span class="mxd-st">' +
     [30, 7].map(d => '<span class="mxd-b d' + d + (d === days ? ' on' : '') + '" aria-hidden="true">' + (d === 30 ? 'Month' : 'Week') + '</span>').join('') + '</span></button></div>' + svg +
-    (total ? '' : '<p class="mx-sum">No saved sessions in the last ' + (days === 30 ? '28' : '7') + ' days</p>') + '</div>';
+    (oTot ? '' : none) + '</div>';
 }
 function hmRing(q, color, val, lab, k, o) {
   const C = 2 * Math.PI * 40, f = Math.max(0, Math.min(1, q || 0)), i = (o && o.i) || 0, base = i * 140, T = 38;
@@ -9804,6 +9811,7 @@ function itemOf(el) { const c = el.closest('[data-id]'); return c && S.draft ? S
 const ACTIONS = {
   'smp-start'(b, it, e, act) { S.smpTip = false; const t = document.getElementById('smpTip'); if (t) t.remove(); if (smpOn()) return; if (NU) { toast('Test: in the app this turns on sample data.'); nuA2hs(); return; } if (S.testMode) { toast('Leave test mode first.'); return; } smpStart(); },
   'smp-end'(b, it, e, act) { smpEnd(); },
+  'vn-x'() { store.set(K_VERNOTE, APP_VERSIONS.find(x => x[3])[0]); const w = document.getElementById('verNote'); if (w) w.remove(); },
   'smp-tip-x'(b, it, e, act) { S.smpTip = false; const t = document.getElementById('smpTip'); if (t) t.remove(); nuA2hs(); },
   ...WB_ACTIONS,
   ...WK_ACTIONS,
@@ -9981,7 +9989,7 @@ const ACTIONS = {
   'fd-today'(b, it, e, act) { S.foodDay = todayIso(); render(); },
   'flog-open'(b, it, e, act) { S.flogPage = true; render(); window.scrollTo(0, 0); pageAnim('in'); },
   'flog-close'(b, it, e, act) { S.flogPage = false; S.clearArmed = false; render(); window.scrollTo(0, 0); pageAnim('back'); },
-  'fadd-open'(b, it, e, act) { S.fAddOpen = true; S.qfGrp = ''; S.faQ = ''; S.faTab = store.get(K_FAT) === 'search' ? 'search' : 'recent'; S.faTop = true; render(); }, // Ver 0.3v.23: no Protein / Carbs / Fat chip remembered
+  'fadd-open'(b, it, e, act) { S.fAddOpen = true; S.faQ = ''; S.faTab = store.get(K_FAT) === 'search' ? 'search' : 'recent'; S.faTop = true; render(); },
   'fadd-close'(b, it, e, act) { const t = $('#foodText'); if (t) S.foodText = t.value; S.fAddOpen = false; render(); },
   'fd-step'(b, it, e, act) { { const d = new Date(S.foodDay + 'T12:00:00'); d.setDate(d.getDate() + +b.dataset.d); S.foodDay = isoOf(d); render(); return; } },
   'fs-open'(b, it, e, act) { S.foodSetOpen = b.dataset.k; S.fkgDraft = ''; S.dpOpen = false; if (b.dataset.k === 'w') mhInit(); render(); },
@@ -10067,10 +10075,11 @@ const ACTIONS = {
   'mx-cmp'(b, it, e, act) { S.mxCmp = !S.mxCmp; const card = b.closest('.mx-card'); if (card) { const p = card.querySelector('.mx-prev'); if (p) p.classList.toggle('on', S.mxCmp); } b.classList.toggle('on', S.mxCmp); b.setAttribute('aria-pressed', String(S.mxCmp)); },
   'mx-days'(btn, it, e, act) { const d = S.mxDays === 30 ? 7 : 30; S.mxDays = d; store.set('wlite.mxdays.v1', d);
     const st = btn.querySelector('.mxd-st'), reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!st || reduce) { render(); return; }
+    const go = () => { S.mxKeep = performance.now() + 900; render(); };
+    if (!st || reduce) { go(); return; }
     st.querySelectorAll('.mxd-b').forEach(x => { x.classList.toggle('on', x.classList.contains('d' + d)); });
     btn.setAttribute('aria-label', 'Showing ' + d + ' days. Tap for ' + (d === 7 ? 30 : 7) + ' days.');
-    setTimeout(render, 460); },
+    setTimeout(go, 460); },
   'dock-home'(b, it, e, act) { if (S.tab === 'home' && S.hmCal) { S.hmCal = null; S.hmCalSel = null; S.mxCmp = true; render(); window.scrollTo(0, 0); pageAnim('back'); return; } goTab('home', b); },
   'soma'(b, it, e, act) { store.set(K_SOMA, b.dataset.k); render(); saveFoodSet();     toast('Body type: ' + SOMA[b.dataset.k].en + '. Targets updated.'); },
   'fu'(b, it, e, act) { { const i = $('#fkg'); S.fkgDraft = i ? i.value : ''; store.set(K_WUNIT, b.dataset.k); render(); saveFoodSet(); return; } },
@@ -10201,7 +10210,6 @@ const ACTIONS = {
       S.est.items = S.est.items.filter(x => x.name.trim() || x.kcal || x.c || x.p || x.f);
       { const k = faPicked(q), u = faUnit(q); if (k >= 0) S.est.items[k] = qfCalc(q, (+S.est.items[k].amt || 0) + u); else S.est.items.push(qfCalc(q, u)); } /* Ver 0.4a.13: one item per food, + one unit */
       if (b.dataset.close) S.foodCard = null; render();
-      { const chip = document.querySelector('#qfList .qft[data-i="' + b.dataset.i + '"]'); if (chip) { chip.classList.add('on'); setTimeout(() => chip.classList.remove('on'), 350); } }
       { const tr = $('#faddTray'); if (tr) { tr.scrollTop = tr.scrollHeight; const last = tr.querySelector('.ftr-t:last-child'); if (last && !matchMedia('(prefers-reduced-motion: reduce)').matches && last.animate) last.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.22,.61,.12,1)' }); } }
       return; }
   },
@@ -10297,7 +10305,7 @@ document.addEventListener('input', e => {
   if (el.id === 'adQ') { S.adQ = el.value; adFilter(); return; }
   if (el.id === 'wbName') { if (S.wb) S.wb.pname = el.value; return; }
   if (el.id === 'shIn') { if (S.shIn) { S.shIn.txt = el.value; const pv = $('#shPrev'); if (pv) pv.innerHTML = shPrev(planFromLink(el.value)); } return; }
-  if (el.id === 'wbQ') { if (S.wb && S.wb.b) { S.wb.b.q = el.value; const L = $('#wbList'); if (L) L.innerHTML = wbPickList(S.wb.b, wbPool()); document.querySelectorAll('.wb-px .lx-tab').forEach(c => c.classList.toggle('on', !el.value.trim() && c.dataset.v === S.wb.b.filt)); } return; }
+  if (el.id === 'wbQ') { if (S.wb && S.wb.b) { S.wb.b.q = el.value; const L = $('#wbList'); if (L) L.innerHTML = wbPickList(S.wb.b, wbPool()); } return; }
   if (el.id === 'wbDayName') { if (S.wb && S.wb.b) S.wb.b.name = el.value; return; }
   if (el.id === 'wpQ') { S.wpQ = el.value; if (S.wpGrp) { S.wpGrp = ''; document.querySelectorAll('.lib-find .wp-grp.on').forEach(x => x.classList.remove('on')); } libFilter(); } else if (el.id === 'libQ') { S.libQ = el.value; }
 });
@@ -10322,7 +10330,6 @@ document.addEventListener('input', e => {
   if (el.id === 'foodText') { S.foodText = el.value; return; }
   if (el.id === 'fwKg') { S.fwKg = el.value; return; }
   if (el.id === 'foodLink') { S.foodSetup = Object.assign(S.foodSetup || {}, { link: el.value }); return; }
-  if (el.id === 'qfQ') { S.qfQ = el.value; qfFilter(); return; }
   if (el.id === 'faQ') { S.faQ = el.value; faFilter(); return; }
   if (el.dataset && el.dataset.qo && S.foodCard && S.foodCard.d) { S.foodCard.d[el.dataset.qo] = el.value; if (S.foodCard.msg) { S.foodCard.msg = ''; const nt = document.querySelector('.qfsheet .notice'); if (nt) nt.remove(); } return; }
   if (el.dataset && el.dataset.qi != null && S.qfEdit) { const q = S.qfEdit[+el.dataset.qi], k = el.dataset.qk; q[k] = (k === 'name' || k === 'unit') ? el.value : el.value; if (k === 'unit' && !q.per) q.per = el.value === 'each' ? 1 : 100; return; }
@@ -10939,7 +10946,7 @@ function a2hsStandalone() { try { return navigator.standalone === true || matchM
 function a2hsAuto() {
   let framed = true; try { framed = window.top !== window.self; } catch (e) {}
   const E = a2hsEnv();
-  if (framed || a2hsStandalone() || store.get(K_A2HS) || S.a2hs || S.ob) return;
+  if (framed || a2hsStandalone() || store.get(K_A2HS) || S.a2hs || S.ob || document.getElementById('verNote')) return;
   S.a2hs = { test: false, desk: !(E.ios || E.android) }; renderA2hs();
 }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.a2hsPrompt = e; if (S.a2hs) renderA2hs(); });
