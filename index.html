@@ -126,7 +126,9 @@ button.me-psel.go { height: 28px; padding: 0 10px; border: 1px solid var(--line)
 .pc-hint { margin: 6px 0 10px; text-align: center; font-size: 12px; color: var(--muted); }
 
 /* Ver 0.3w.36: exercise detail sheet (hold a Library card) */
-.lx-card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* Holding a finger selects nothing and opens no menu, except in text fields and in text to copy */
+body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+input, textarea, .share-msg, .prob-txt, .notice.err { -webkit-touch-callout: default; -webkit-user-select: text !important; user-select: text !important; }
 .lxd-hb { display: flex; align-items: center; gap: 8px; }
 .lxd-pic { display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; margin: 4px 0 10px; border: 0; border-radius: 16px; overflow: hidden; background: #fff; cursor: zoom-in; } .lxd-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
 :root[data-theme="dark"] .lxd-pic { background: #3d3d42; }
@@ -465,7 +467,6 @@ html:has(.lx-split.fit), .lx-split.fit .noscr { touch-action: pinch-zoom; }
 .card.done { opacity: .72; }
 .card.open { border-color: var(--accent); }
 #view .card[data-id] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-#view .card[data-id] input { -webkit-user-select: text; user-select: text; }
 .room { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; }
 .room .over { color: var(--bad, #c0392b); }
 .section-sub { font-size: 13px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
@@ -651,7 +652,6 @@ header.top .sync.saved { color: #8fe0ad; border-color: #8fe0ad; font-weight: 600
 .nxbody { max-height: calc(50vh - 110px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: grid; gap: 10px; padding: 2px 4px 6px; }
 .nxsheet .fld { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
 .nxsheet .fld input, .nxsheet .fld textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-family: inherit; }
-.nxseg { flex-wrap: wrap; }
 .tidy-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px dashed var(--gold); border-radius: var(--r); background: rgba(var(--gold-rgb), .1); }
 .tidy-card div { display: grid; gap: 2px; min-width: 0; } .tidy-card b { font-size: 15px; } .tidy-card span { font-size: 13px; color: var(--muted); }
 .tidy-it { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; text-align: left; padding: 11px 12px; border: 0; border-radius: 10px; background: var(--bg); color: var(--muted); font: inherit; }
@@ -661,13 +661,37 @@ header.top .sync.saved { color: #8fe0ad; border-color: #8fe0ad; font-weight: 600
 .tidy-it:not(.on) span { text-decoration: none; } .tidy-it b { font-weight: 700; white-space: nowrap; }
 .tidy-acts { justify-content: flex-end; }
 .tidy-card .tidy-b { display: flex; gap: 6px; flex: none; }
-.nxmus, .nxsug { display: flex; flex-wrap: wrap; gap: 6px; }
-.nxmus .qchip, .nxsug .qchip { padding: 6px 11px; font-size: 15px; }
+.nxsug { display: flex; flex-wrap: wrap; gap: 6px; }
+.nxsug .qchip { padding: 6px 11px; font-size: 15px; }
 .nxsugbox:empty { display: none; }
+/* New exercise: same chips and labels as before, each body part with a plus that turns into a check, a picked one filled like the unit; the animation request is its own window */
+.nx-ex .nxbody.nxbody { max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 146px); gap: 11px; }
+.nx-ex .fld small { font-size: inherit; margin: 0 6px; opacity: .8; }
+.nx-nm { display: flex; align-items: center; gap: 4px; }
+.nx-nm input { flex: 1; min-width: 0; }
+.nx-nm .star { width: 44px; height: 44px; font-size: 26px; }
+.nx-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.nx-g.u { grid-template-columns: repeat(4, auto); gap: 5px; }
+.nx-g.m { grid-template-columns: 1fr 1fr; }
+.nx-g .btn { min-height: 42px; padding: 4px 6px; font-size: 15px; white-space: nowrap; }
+.nx-g .btn.on { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.nx-g .qchip { min-height: 42px; min-width: 0; padding: 4px 9px 4px 11px; display: flex; align-items: center; justify-content: space-between; gap: 3px; font-size: 14px; white-space: nowrap; }
+html[dir="rtl"] .nx-g .qchip { padding: 4px 11px 4px 9px; }
+.nx-g .qchip.on { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+.nx-g.m .qchip.on { background: color-mix(in srgb, var(--gold) 55%, #fff); }
+.nx-mk { flex: none; width: 13px; display: grid; place-items: center; font: 500 18px/1 var(--font-body); color: var(--pal-g, var(--gold)); }
+.nx-g .on .nx-mk { color: inherit; }
+.nx-rb { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+@media (max-width: 359px) { .nx-g { grid-template-columns: 1fr 1fr; } .nx-g.u { grid-template-columns: 1fr 1fr; } }
+html:not(.sheet-kb) .sheet-bg.nx-pop { align-items: center; padding: 20px; }
+html:not(.sheet-kb) .nx-pop > .nx-card { border-radius: 20px; padding: 16px; }
+.nx-card { display: grid; gap: 12px; max-width: 400px; }
+html.sheet-kb .nx-pop > .nx-card { padding-top: max(12px, env(safe-area-inset-top, 0px)); }
+.nx-card .sheet-h, .nx-card .hint { margin: 0; }
+.nx-card textarea { min-height: 84px; resize: none; }
 .nxsugbox { display: grid; gap: 6px; margin-top: -4px; }
 .nxwarn { margin: 0; font-size: 13px; color: var(--muted); }
 .nxwarn b { color: var(--ink); }
-.nxseg .btn { flex: 1 1 auto; padding: 8px 6px; font-size: 15px; }
 .nxfoot { display: flex; gap: 8px; padding: 8px 4px 0; border-top: 1px solid var(--line); }
 .nxfoot .btn { flex: 1; padding-block: 12px; }
 @keyframes fabHalo { to { transform: rotate(360deg); } }
@@ -780,7 +804,6 @@ body.no-timer main .wrap { padding-bottom: calc(var(--tabbar-h) + 24px); }
 .panel .tin { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-weight: 600; }
 .wpask .wpq { margin: 4px 4px 0; font-size: 17px; font-weight: 600; color: var(--ink); }
 .wpask .hint { margin: 0 4px 4px; }
-.nxseg .btn.on { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
 .wp-sel { display: grid; gap: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 .wprow { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--line); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-y; transition: transform .15s ease; }
 .wprow.fixed { background: var(--bg); color: var(--muted); }
@@ -926,7 +949,6 @@ html.vpcut:not(.sheet-kb) .sheet-bg { bottom: var(--vp-cut, 0px); }
 .wp-grps::-webkit-scrollbar { display: none; }
 .wp-grp { flex: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
 .wp-grp.on { background: var(--brand); border-color: var(--brand); color: var(--gold); }
-.nxfav { padding: 2px 0; }
 .planpill { justify-self: start; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid var(--gold); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px 4px 14px; font-size: 15px; }
 .planpill b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
 .planpill .pp-go { color: var(--muted); font-size: 13px; }
@@ -1184,7 +1206,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-block; }
   --bg: #0b0b0c; --surface: #17181a; --ink: #eceef1; --muted: #a2a7ae; --line: #2c2e32;
   --accent: #c3c7cd; --accent-ink: #111214; --accent-soft: #26282c; --lighter: #6e737a; }
 :root[data-pal="steel"] .btn.primary, :root[data-pal="steel"] .run-btn.fin,
-:root[data-pal="steel"] .sheet-it.on, :root[data-pal="steel"] .nxseg .btn.on, :root[data-pal="steel"] .switch input:checked + i,
+:root[data-pal="steel"] .sheet-it.on, :root[data-pal="steel"] .switch input:checked + i,
 :root[data-pal="steel"] .wh-band, :root[data-pal="steel"] .lmap .lm-pill.sel.sel {
   background: var(--metal); text-shadow: 0 1px 0 rgba(255,255,255,.45); }
 :root[data-pal="steel"] .switch input:checked + i, :root[data-pal="steel"] .wh-band { text-shadow: none; }
@@ -1500,7 +1522,7 @@ body.setup .top-fb, html.sheetpin .top-fb { display: none; }
 .lt { padding-right: 100px; } html body.home #dayName { max-width: calc(100% - 112px); } /* only the name makes room: the date and sync pill sit below the label */
 html.smp-on .top-fb { width: 30px; padding: 0; justify-content: center; } html.smp-on .top-fb span { display: none; }
 html.smp-on .lt { padding-right: 34px; } html.smp-on body.home #dayName { max-width: 100%; } html.smp-on body.home header.top .wrap { padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 34px); }
-.fb-sheet { display: grid; gap: 10px; } .fb-sheet .fb-t { font-size: 19px; } .fb-sheet textarea { width: 100%; min-height: 110px; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; } .fb-sheet .hint { margin: 0; }
+.fb-sheet { display: grid; gap: 10px; } .fb-sheet .fb-t { font-size: 19px; } :is(.fb-sheet, .nx-card) textarea { width: 100%; min-height: 110px; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; } .fb-sheet .hint { margin: 0; }
 .fb-add { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1.5px dashed var(--muted); border-radius: 12px; cursor: pointer; } .fb-add svg { flex: none; } .fb-add b { display: block; font-size: 16px; } .fb-add small { font-size: 13.5px; color: var(--muted); }
 .fb-pic { display: flex; align-items: center; gap: 12px; } .fb-pic img { max-height: 120px; max-width: 50%; border-radius: 10px; }
 .dock-back:active { background: rgba(var(--brand-rgb), .08); color: var(--ink); }
@@ -3089,7 +3111,7 @@ async function api_addExercise(row, full) {
   if (!Array.isArray(row) || row.length < 6) throw new Error('Bad exercise data.');
   full = String(full || '').trim();
   const cat = String(row[1]), unit = String(row[5]);
-  if (!full || CATS.indexOf(cat) < 0 || UNITS.indexOf(unit) < 0) throw new Error('Name, category and unit are needed.');
+  if (!full || (cat && CATS.indexOf(cat) < 0) || UNITS.indexOf(unit) < 0) throw new Error('Name and unit are needed.');
   const L = await openLogW(), id = L.id, exSid = L.tabs[EX_TAB];
   const rows = await readExW(id);
   const bare = full.replace(/^\d+ /, '').toLowerCase();
@@ -3601,7 +3623,9 @@ I18N.load({"Not here? Enter it myself": "找不到？自己输入"});
 I18N.load({"Not here? Enter it myself": "ليس هنا؟ أدخله بنفسي"}, 'ar');
 I18N.load({"Recent": "الأخيرة", "Type a food, in English or Chinese.": "اكتب اسم طعام بالإنجليزية أو الصينية.", "No food matches.": "لا يوجد طعام مطابق.", "Not here? Describe it": "ليس هنا؟ صِفه", "Foods you add from your list show up here.": "تظهر هنا الأطعمة التي تضيفها من قائمتك.", "No foods here yet.": "لا توجد أطعمة هنا بعد.", "One less": "حصة أقل", "One more": "حصة أكثر", "1 piece": "قطعة واحدة"}, 'ar');
 I18N.load({"New exercise": "新动作", "Your exercises": "我的动作", "Not in your list": "不在你的列表里", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "输入名字，中英文都可以。空格和连字符不影响。", "No exercise matches.": "没有匹配的动作。", "None of your exercises work this muscle yet.": "你的动作里还没有练这块肌肉的。", "* is in today": "*已在今天", "Add *": "添加*", "* is already in today.": "*已经在今天的训练里了。", "* added to your list and to today.": "*已加入你的列表和今天的训练。", "Forearms": "前臂"});
+I18N.load({"What to record": "记录什么", "weight + reps": "重量 + 次数", "bands + reps": "弹力带 + 次数", "min": "分钟", "sec": "秒", "Body part": "身体部位", "(optional)": "（可不选）", "Request an animation": "申请动画", "Animation request added": "已添加动画申请", "Add a screenshot or picture": "添加截图或图片", "How is it done? A link also works.": "这个动作怎么做？也可以贴链接。", "Sent with your Gmail and name when the exercise is added.": "添加动作时，会连同 Gmail 和名字一起发送。", "Add request": "添加申请", "Remove request": "取消申请"});
 I18N.load({"New exercise": "تمرين جديد", "Your exercises": "تماريني", "Not in your list": "ليس في قائمتك", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "اكتب اسمًا بالإنجليزية أو الصينية. المسافات والشرطات لا تهم.", "No exercise matches.": "لا يوجد تمرين مطابق.", "None of your exercises work this muscle yet.": "لا يوجد بعد في تمارينك ما يمرّن هذه العضلة.", "* is in today": "* موجود في تمرين اليوم", "Add *": "أضف *", "* is already in today.": "* موجود بالفعل في تمرين اليوم.", "* added to your list and to today.": "أُضيف * إلى قائمتك وإلى تمرين اليوم.", "Forearms": "الساعدان"}, 'ar');
+I18N.load({"What to record": "ماذا تسجل", "weight + reps": "وزن + تكرار", "bands + reps": "مطاط + تكرار", "min": "دقيقة", "sec": "ثانية", "Body part": "جزء الجسم", "(optional)": "(اختياري)", "Request an animation": "اطلب رسمًا متحركًا", "Animation request added": "أُضيف طلب الرسم المتحرك", "Add a screenshot or picture": "أضف لقطة شاشة أو صورة", "How is it done? A link also works.": "كيف يؤدى؟ يمكن وضع رابط أيضًا.", "Sent with your Gmail and name when the exercise is added.": "يُرسل مع بريد Gmail واسمك عند إضافة التمرين.", "Add request": "أضف الطلب", "Remove request": "إلغاء الطلب"}, 'ar');
 I18N.load({"Remove *?": "去掉*？", "Remove exercise": "去掉动作", "Its recorded set is removed too.": "它已记录的 1 组也会一起去掉。", "Its # recorded sets are removed too.": "它已记录的 # 组也会一起去掉。"});
 I18N.load({"Remove *?": "إزالة *؟", "Remove exercise": "إزالة التمرين", "Its recorded set is removed too.": "ستُزال مجموعته المسجلة أيضًا.", "Its # recorded sets are removed too.": "ستُزال مجموعاته المسجلة (#) أيضًا."}, 'ar');
 I18N.load({"# exercises": "# 个动作", "# exercise": "# 个动作", "Change rest time": "修改休息时间", "Rest time": "休息时间", "Start rest #": "开始休息 #", "My week overview. Opens the calendar, where this week's workouts can be moved": "我的一周概览。打开日历，可以移动本周的训练"});
@@ -3824,7 +3848,7 @@ function isFarmer(name) { return !!exRule(name, 'farmer'); }
 function isBench(name) { return !!exRule(name, 'bench'); }
 const BENCH_WARMUP_MAX = 10;
 function isWarmupSet(name, w) { return isBench(name) && w != null && !isNaN(w) && +w <= BENCH_WARMUP_MAX; }
-function catClass(cat) { cat = String(cat).toLowerCase(); if (cat.includes('push')) return 'push'; if (cat.includes('pull')) return 'pull'; if (cat.includes('legs')) return 'legs'; return 'core'; }
+function catClass(cat) { cat = String(cat || '').trim().toLowerCase(); if (!cat) return ''; if (cat.includes('push')) return 'push'; if (cat.includes('pull')) return 'pull'; if (cat.includes('legs')) return 'legs'; return 'core'; }
 function catLabel(cat) { const c = catClass(cat); return c === 'core' ? 'core' : c; }
 function splitReps(s, farmer) {
   s = String(s == null ? '' : s).trim();
@@ -4262,7 +4286,7 @@ async function outLeave(kinds) {
 function outHere(x, sheet) { return !!sheet && (x.sheet === sheet || x.sheet === '*'); }
 function outOver(kind, since) { const sh = OUT[kind].sheet(), f = x => x.kind === kind && outHere(x, sh);
   return outSent.filter(x => f(x) && since != null && x.at >= since).concat(outList().filter(f)).map(x => x.data); }
-window.addEventListener('online', () => { connect(); outFlush(); });
+window.addEventListener('online', () => { connect(); outFlush(); animFlush(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { connect(); outFlush(); } });
 setInterval(() => { if (document.visibilityState === 'visible') { connect(); if (outList().length) outFlush(); } }, 60000);
 /* workouts: sets already in the Sheet for that day are skipped, so sending twice adds nothing */
@@ -5980,6 +6004,7 @@ function viewToday() {
    prefilled; once added to the list it also goes into today). Opens on Search if Search was used last (wlite.addtab.v1),
    otherwise on the muscle today's exercises work most. Replaces the A-Z list. */
 const AD_TABS = [['Chest', 'Chest'], ['Back', 'Back'], ['Shoulders', 'Shoulders'], ['Biceps', 'Biceps'], ['Triceps', 'Triceps'], ['Forearms & grip', 'Forearms'], ['Core', 'Core'], ['Legs', 'Legs'], ['Cardio', 'Cardio']];
+function adTabs() { return adOwn().some(e => groupsOf(e).includes('Other')) ? AD_TABS.concat([['Other', 'Other']]) : AD_TABS; }
 const K_ADT = 'wlite.addtab.v1';
 const AD_SRCH = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function adStart() {
@@ -6002,13 +6027,13 @@ function adPane() {
       '<div class="ad-sec" data-sec="own">Your exercises</div>' + own.map(e => adRow(e.name, e.muscle || '', false, true)).join('') +
       (com.length ? '<div class="ad-sec" data-sec="com">Not in your list</div>' : '') + com.map(c => adRow(c[0], c[2], true, true)).join('') + '<p class="ad-none" hidden>No exercise matches.</p>';
   }
-  const t = AD_TABS.find(x => x[0] === S.adTab) || AD_TABS[0], L = adOwn().filter(e => groupsOf(e).includes(t[0]));
+  const tabs = adTabs(), t = tabs.find(x => x[0] === S.adTab) || tabs[0], L = adOwn().filter(e => groupsOf(e).includes(t[0]));
   return '<div class="ad-t">' + esc(t[1]) + '</div>' + (L.length ? L.map(e => adRow(e.name, e.muscle || '', false, false)).join('') : '<p class="ad-none">None of your exercises work this muscle yet.</p>');
 }
 function adSheet() {
   const tab = (k, lab, ic) => '<button class="ad-tab' + (ic ? ' srch' : '') + (S.adTab === k ? ' on' : '') + '" role="tab" aria-selected="' + (S.adTab === k) + '" data-act="ad-tab" data-k="' + esc(k) + '">' + (ic || '') + esc(lab) + '</button>';
   return '<div class="sheet-bg" data-act="add-close"><div class="sheet ad-sheet" role="dialog" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><button class="btn sm" data-act="add-close">Close</button></div>' +
-    '<div class="ad-bd"><div class="ad-rail" role="tablist">' + tab('search', 'Search', AD_SRCH) + AD_TABS.map(([k, l]) => tab(k, l)).join('') + '</div><div class="ad-pane" id="adPane">' + adPane() + '</div></div></div></div>';
+    '<div class="ad-bd"><div class="ad-rail" role="tablist">' + tab('search', 'Search', AD_SRCH) + adTabs().map(([k, l]) => tab(k, l)).join('') + '</div><div class="ad-pane" id="adPane">' + adPane() + '</div></div></div></div>';
 }
 function adFilter() {
   const p = document.getElementById('adPane'); if (!p || S.adTab !== 'search') return;
@@ -7235,7 +7260,8 @@ const LM_ANCHOR = { head: 45, shoulders: 62, chest: 96, arms: 130, waist: 190, l
 function libRegion(e) {
   const c = catClass(e.cat), g = groupsOf(e);
   if (c === 'legs') return 'legs';
-  if (c === 'core') return 'waist';
+  if (c === 'core' || (!c && g.includes('Core'))) return 'waist';
+  if (!c && g.includes('Legs')) return 'legs';
   if (g.includes('Back')) return 'head';
   if (g.includes('Biceps') || g.includes('Triceps') || g.includes('Forearms & grip')) return 'arms';
   if (g.includes('Shoulders')) return 'shoulders';
@@ -7284,7 +7310,8 @@ function lmMuscles(e) {
   const t = String(e.muscle || '').replace(/lower back/ig, 'LOWB'), s = new Set();
   LM_MUSC.forEach(([re, ms]) => { if (re.test(t)) ms.forEach(m => s.add(m)); });
   if (/rear delt/i.test(t) && !/shoulder|delt/i.test(t.replace(/rear delt\w*/ig, ''))) s.delete('front-deltoids');
-  if (!s.size) LM_REG_M[libRegion(e)].forEach(m => s.add(m));
+  if (/\blegs\b/i.test(t)) LM_REG_M.legs.forEach(m => s.add(m));
+  if (!s.size && catClass(e.cat)) LM_REG_M[libRegion(e)].forEach(m => s.add(m));
   return [...s];
 }
 function bodyFig() {
@@ -7365,7 +7392,7 @@ function lxLab(g) { return g === 'Forearms & grip' ? 'Forearms' : g; }
 function lxAll() { return pickable().filter((e, i, a) => a.findIndex(x => x.name === e.name) === i && !/warm.?up/i.test(e.name)); }
 function lxGroups(list) {
   const all = new Set([].concat(...list.map(groupsOf)));
-  return ['Push', 'Pull'].filter(g => all.has(g)).concat([...all].filter(g => g !== 'Push' && g !== 'Pull').sort((a, b) => nmCmpT(nmZ(lxLab(a)), nmZ(lxLab(b)))));
+  return ['Push', 'Pull'].filter(g => all.has(g)).concat([...all].filter(g => g !== 'Push' && g !== 'Pull').sort((a, b) => (a === 'Other') - (b === 'Other') || nmCmpT(nmZ(lxLab(a)), nmZ(lxLab(b)))));
 }
 function lxByName(a, b) { return nmCmp(a.name, b.name); }
 function lxItems(g, list) { return list.filter(e => groupsOf(e).includes(g)).sort(lxByName); }
@@ -7512,27 +7539,64 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => { if (sugBox && !sugBox.hidden && !sugBox.contains(e.target) && e.target !== sugFor) sugHide(); }, true);
 addEventListener('scroll', e => { if (sugBox && !sugBox.hidden && !sugBox.contains(e.target)) sugHide(); }, true);
 addEventListener('resize', () => { if (sugBox && !sugBox.hidden) sugHide(); });
-const CATS = ['push', 'pull', 'legs', 'core & cardio'];
-function nxBlank() { return { name: '', cat: 'push', unit: 'lbs', fav: false, muscle: '', notes: '' }; }
+const NX_PARTS = ['Back', 'Biceps', 'Cardio', 'Chest', 'Core', 'Forearms', 'Legs', 'Shoulders', 'Triceps'];
+const NX_MV = { Chest: 'Push', Shoulders: 'Push', Triceps: 'Push', Back: 'Pull', Biceps: 'Pull', Forearms: 'Pull' };
+/* mv = Push or Pull, mvBy = tapped by hand (then a body part no longer changes it), src = the exact muscles of a suggested name, until a body part is changed */
+function nxBlank() { return { name: '', unit: 'lbs', fav: false, mv: '', mvBy: false, parts: [], src: '', req: null }; }
+function nxFrom(c) { const p = bpOfText(c[2]).concat(/cardio/i.test(c[2] + ' ' + c[1]) && !/core|abs|abdom|oblique/i.test(c[2]) ? ['Cardio'] : []);
+  return Object.assign(nxBlank(), { name: c[0], unit: c[3] || 'lbs', mv: { push: 'Push', pull: 'Pull' }[c[1]] || '', mvBy: true, parts: p, src: c[2] }); }
+/* Exercises column B, as before: push, pull, legs, core & cardio. Blank when none of them was chosen */
+function nxCat(f) { return f.mv ? f.mv.toLowerCase() : f.parts.includes('Legs') ? 'legs' : f.parts.includes('Core') ? 'core & cardio' : ''; }
+const NX_CK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function addExSheet() {
   if (!S.newEx || !S.newExOpen) return '';
-  const f = S.newEx, busy = !!S.newExBusy;
-  const chips = (act, list, cur) => '<div class="seg nxseg">' + list.map(([v, lab]) => '<button class="btn' + (cur(v) ? ' on' : '') + '" data-act="' + act + '" data-v="' + esc(v) + '" aria-pressed="' + cur(v) + '">' + esc(lab) + '</button>').join('') + '</div>';
-  return '<div class="sheet-bg" data-act="nx-hide"><div class="sheet nxsheet" role="dialog" aria-label="Add an exercise" data-act="noop">' +
-    '<div class="sheet-h"><b>Add an exercise</b><button class="btn sm" data-act="nx-hide">Close</button></div>' +
+  const f = S.newEx, busy = !!S.newExBusy, r = f.req || {}, added = !!r.on;
+  const mark = on => '<i class="nx-mk" aria-hidden="true">' + (on ? NX_CK : '+') + '</i>';
+  const chip = (act, v, on) => '<button class="qchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + on + '"><span>' + v + '</span>' + mark(on) + '</button>';
+  return '<div class="sheet-bg" data-act="nx-hide"><div class="sheet nxsheet nx-ex" role="dialog" aria-label="New exercise" data-act="noop">' +
+    '<div class="sheet-h"><b>New exercise</b><button class="btn sm" data-act="nx-hide">Close</button></div>' +
     '<div class="nxbody" id="nxBody">' +
     (S.newExMsg ? '<div class="notice err" role="alert"><div>' + esc(S.newExMsg) + '</div></div>' : '') +
-    '<label class="fld"><span>Exercise name</span><input id="nx-name" data-nx="name" autocomplete="off" autocapitalize="words" value="' + esc(f.name) + '" placeholder="e.g. Cable Crunch"></label><div id="nxSug" class="nxsugbox">' + nxSugHtml() + '</div>' +
-    '<div class="fld"><span>Category</span>' + chips('nx-cat', CATS.map(c => [c, c]), v => v === f.cat) + '</div>' +
-    '<div class="fld"><span>Muscle worked (tap all that apply)</span><div class="nxmus">' + NX_MUS.map(m => { const on = nxMusOn(f, m); return '<button class="qchip' + (on ? ' on' : '') + '" data-act="nx-mus" data-v="' + m + '" aria-pressed="' + on + '">' + m + '</button>'; }).join('') + '</div></div>' +
-    '<div class="fld"><span>Unit</span>' + chips('nx-unit', UNITS.map(u => [u, u]), v => v === f.unit) + '</div>' +
-    '<label class="switch nxfav"><span>★ Favourite</span><input type="checkbox" role="switch" id="nxFav"' + (f.fav ? ' checked' : '') + '><i aria-hidden="true"></i></label>' +
-    '<p class="hint">lbs = weight and reps; mins or seconds = one time entry (like Warm-up or Battle Ropes); reps = count only (like Pull Up), the chart adds up the day. Category decides Upper or Lower Body Day when saving. Put it on a day in Settings › Week plan.</p>' +
+    '<div class="fld"><span>Exercise name</span><div class="nx-nm"><input id="nx-name" data-nx="name" aria-label="Exercise name" autocomplete="off" autocapitalize="words" value="' + esc(f.name) + '" placeholder="e.g. Cable Crunch">' +
+    '<button class="star' + (f.fav ? ' on' : '') + '" data-act="nx-fav" aria-label="Favourite" aria-pressed="' + !!f.fav + '">' + (f.fav ? '★' : '☆') + '</button></div></div><div id="nxSug" class="nxsugbox">' + nxSugHtml() + '</div>' +
+    '<div class="fld"><span>What to record</span><div class="nx-g u">' + [['lbs', 'weight + reps'], ['reps', 'bands + reps'], ['mins', 'min'], ['seconds', 'sec']].map(([v, l]) => '<button class="btn' + (f.unit === v ? ' on' : '') + '" data-act="nx-unit" data-v="' + v + '" aria-pressed="' + (f.unit === v) + '">' + l + '</button>').join('') + '</div></div>' +
+    '<div class="fld"><span>Body part<small>(optional)</small></span><div class="nx-g m">' + ['Push', 'Pull'].map(m => chip('nx-mv', m, f.mv === m)).join('') + '</div>' +
+    '<div class="nx-g">' + NX_PARTS.map(m => chip('nx-part', m, f.parts.includes(m))).join('') + '</div></div>' +
+    '<button class="btn nx-rb" data-act="nx-req"' + (busy ? ' disabled' : '') + '>' + (added ? mark(true) + '<span>Animation request added</span>' : 'Request an animation') + '</button>' +
     '</div>' +
-    '<div class="nxfoot"><button class="btn primary" data-act="nx-save"' + (busy || !S.mcp ? ' disabled' : '') + '>' + (busy ? 'Adding…' : 'Add to the list') + '</button>' +
-    '<button class="btn" data-act="nx-cancel"' + (busy ? ' disabled' : '') + '>Cancel</button></div></div></div>';
+    '<div class="nxfoot"><button class="btn primary" data-act="nx-save"' + (busy || !S.mcp ? ' disabled' : '') + '>' + (busy ? 'Adding…' : 'Add to the list') + '</button></div></div></div>' +
+    (S.nxReq ? '<div class="sheet-bg nx-pop" data-act="nx-req-x"><div class="sheet nx-card" role="dialog" aria-label="Request an animation" data-act="noop">' +
+      '<div class="sheet-h"><b>Request an animation</b><button class="btn sm" data-act="nx-req-x">Close</button></div>' +
+      (r.img ? '<div class="fb-pic"><img src="' + r.img + '" alt="Your picture"><button class="btn sm" data-act="nx-pic-x">Remove picture</button></div>'
+        : '<label class="fb-add"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4"/></svg><b>Add a screenshot or picture</b><input type="file" id="nxPic" accept="image/*" hidden></label>') +
+      (r.msg ? '<p class="hint" role="alert">' + esc(r.msg) + '</p>' : '') +
+      '<textarea id="nxReqTxt" maxlength="2000" aria-label="How is it done? A link also works." placeholder="How is it done? A link also works.">' + esc(r.text || '') + '</textarea>' +
+      '<p class="hint">Sent with your Gmail and name when the exercise is added.</p>' +
+      (added ? '<button class="btn" data-act="nx-req-off">Remove request</button>' : '<button class="btn primary" data-act="nx-req-on">Add request</button>') + '</div></div>' : '');
 }
-const NX_MUS = ['Chest', 'Shoulders', 'Back', 'Biceps', 'Triceps', 'Forearms', 'Quads', 'Glutes', 'Hamstrings', 'Calves', 'Core', 'Cardio'];
+/* The animation request leaves after the exercise is saved, the same way as Feedback. It waits on this phone (K_AREQ), is tried right after saving and when the app opens or is online again, 5 times at most, and says nothing */
+const K_AREQ = 'wlite.animreq.v1';
+let animRun = false;
+function animPut(name, r) {
+  if (!r || !r.on || !USAGE_URL) return;
+  const text = 'Animation request: ' + name + (String(r.text || '').trim() ? '\n\n' + String(r.text).trim() : '');
+  store.set(K_AREQ, (store.get(K_AREQ) || []).concat({ kind: 'feedback', text, img: r.img || '', email: S.email || '', name: userName() || S.defName || '', v: APP_VERSIONS[0][0], id: (store.get(K_PING) || {}).id || '', lang: I18N.lang }));
+  animFlush();
+}
+async function animFlush() {
+  if (animRun || NU || !USAGE_URL || !(store.get(K_AREQ) || []).length) return;
+  animRun = true;
+  for (let k = store.get(K_AREQ).length; k > 0; k--) { // each one once; one that fails goes to the end, with its saved picture, and does not hold up the others
+    const x = (store.get(K_AREQ) || [])[0]; if (!x) break;
+    let ok = false; try { await fetch(USAGE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({}, x, { n: undefined })) }); ok = true; } catch (e) { if (navigator.onLine !== false) x.n = (x.n || 0) + 1; }
+    const rest = (store.get(K_AREQ) || []).slice(1).concat(ok || x.n >= 5 ? [] : [x]); if (rest.length) store.set(K_AREQ, rest); else store.del(K_AREQ);
+  }
+  animRun = false;
+}
+setTimeout(animFlush, 5000);
+document.addEventListener('change', e => { const el = e.target, f = S.newEx; if (el.id !== 'nxPic' || !f || !el.files || !el.files[0]) return;
+  const q = f.req = f.req || {}; q.msg = ''; fbShrink(el.files[0]).then(d => { q.img = d; render(); }).catch(err => { q.msg = err.message; render(); }); });
+document.addEventListener('input', e => { if (e.target.id === 'nxReqTxt' && S.newEx) (S.newEx.req = S.newEx.req || {}).text = e.target.value; });
 /* Ver 0.3x.8 (user 2026-12-14): the web version keeps only the two exercises of the full app's own list that a person may not
    have yet; the rest of the old common list (exercises the owner never reviewed) is gone. */
 const NX_COMMON = [
@@ -7550,8 +7614,6 @@ function nxTitle(s) {
 }
 function nxNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).map(w => w.replace(/(e?s)$/, '')).join(''); }
 function nxSame(name) { const k = nxNorm(name); return k ? (S.exercises || []).find(e => nxNorm(bareName(e.name)) === k) : null; }
-function nxMusList(f) { return String(f.muscle || '').split(/\s*,\s*/).filter(Boolean); }
-function nxMusOn(f, m) { const t = String(f.muscle || '').toLowerCase(); return new RegExp('\\b' + m.toLowerCase().replace(/s$/, '') + 's?\\b').test(t); }
 function nxSugHtml() {
   const f = S.newEx; if (!f) return '';
   const q = String(f.name || '').trim(); if (q.length < 2) return '';
@@ -7574,8 +7636,7 @@ function nxCheck(f) {
   const clash = S.exercises.find(e => bareName(e.name).toLowerCase() === name.toLowerCase());
   if (clash) return { err: '"' + bareName(clash.name) + '" is already in the list' + (prefixOf(clash.name) ? ' (as ' + clash.name + ')' : '') + '.' };
   { const sm = nxSame(name); if (sm) return { err: 'This looks like "' + bareName(sm.name) + '", which is already in the list.' }; }
-  if (!CATS.includes(f.cat) || !UNITS.includes(f.unit)) return { err: 'Choose a category and a unit.' };
-  return { row: ['', f.cat, full, String(f.muscle || '').trim(), '', f.unit], full };
+  return { row: ['', nxCat(f), full, f.src || f.parts.join(', '), '', f.unit], full };
 }
 async function addExerciseRemote(row, full) {
   const res = await withTimeout(gs('api_addExercise', row, full), 60000);
@@ -7588,15 +7649,15 @@ async function addExercise() {
   if (c.err) { S.newExMsg = c.err; render(); return; }
   S.newExBusy = true; S.newExMsg = ''; render();
   try {
-    const r = await addExerciseRemote(c.row, c.full);
-    const starIt = !!S.newEx.fav;
+    let r = 0; try { r = await addExerciseRemote(c.row, c.full); } catch (e) { if (S.newEx.tried !== c.full || !/already in the Exercises tab/.test(e && e.message)) throw e; } // saved by the try before, only its answer was lost
+    const starIt = !!S.newEx.fav; animPut(c.full, S.newEx.req);
     S.newEx = null; S.newExOpen = false; S.newExBusy = false;
     await readSheet();
     if (starIt) { S.wp.favs.add(c.full); savePlans(); }
     if (S.newExToday) { S.newExToday = false; adAdd(c.full); render(); toast(T_('* added to your list and to today.').replace('*', bareName(c.full))); return; }
     toast(c.full + ' added to the list' + (r ? ' (row ' + r + ' of the Exercises tab)' : '') + '.');
   } catch (err) {
-    S.newExBusy = false;
+    S.newExBusy = false; if (S.newEx && !/already in the Exercises tab/.test(err && err.message)) S.newEx.tried = c.full;
     S.newExMsg = err && err.code === 'check' ? err.message : 'Not added. ' + codeText(err).text;
     render();
   }
@@ -7605,7 +7666,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -9500,7 +9561,7 @@ try { document.fonts && document.fonts.ready.then(() => hmFitLater()); } catch (
 window.addEventListener('resize', () => { clearTimeout(window.__hfs); window.__hfs = setTimeout(hmFitScreen, 150); });
 function tabFresh() {
   ['lxDet', 'setPage', 'hmCal', 'hmCalSel', 'tidySel', 'foodSetOpen', 'meDay', 'wpDelAsk', 'phDelArm', 'iconSheet', 'wuPick', 'puEdit', 'qfEdit', 'wpEdit', 'wpDay', 'foodDay'].forEach(k => { S[k] = null; });
-  ['wkOpen', 'pickOpen', 'metricOpen', 'ppOpen', 'nameOpen', 'faOpen', 'addOpen', 'tidyOpen', 'probOpen', 'flogPage', 'fAddOpen', 'newExOpen', 'madjOpen', 'wpAsk', 'wbOpen', 'lxAllOpen'].forEach(k => { S[k] = false; });
+  ['wkOpen', 'pickOpen', 'metricOpen', 'ppOpen', 'nameOpen', 'faOpen', 'addOpen', 'tidyOpen', 'probOpen', 'flogPage', 'fAddOpen', 'newExOpen', 'madjOpen', 'wpAsk', 'wbOpen', 'lxAllOpen', 'nxReq'].forEach(k => { S[k] = false; });
   S.azQ = ''; S.libQ = ''; S.lxFind = false; if (S.wb && S.wb.real) S.wb = null;
   { const d = chDef(); if (d.pick) { S.pick = d.pick; S.pickMine = false; } if (d.metric) { S.metric = d.metric; S.metricMine = false; } }
   try { if (Object.keys(store.get(K_SETOPEN) || {}).length) store.set(K_SETOPEN, {}); } catch (e) {}
@@ -9844,7 +9905,7 @@ const ACTIONS = {
   'add-open'(b, it, e, act) { S.addOpen = true; S.azQ = ''; S.adQ = ''; S.adTab = adStart(); S.adTop = true; render(); },
   'ad-tab'(b) { const k = b.dataset.k; store.set(K_ADT, k === 'search' ? 'search' : ''); if (S.adTab === k) return; S.adTab = k; S.adTop = true; render(); if (k === 'search') { const i = $('#adQ'); if (i) try { i.focus({ preventScroll: true }); } catch (x) {} } },
   'ad-in'(b) { toast(T_('* is already in today.').replace('*', bareName(b.dataset.name))); },
-  'ad-common'(b) { const c = NX_COMMON.find(x => x[0] === b.dataset.name); if (!c) return; S.newEx = Object.assign(nxBlank(), { name: c[0], cat: c[1], muscle: c[2], unit: c[3] || 'lbs' }); S.newExOpen = true; S.newExMsg = ''; S.newExToday = true; render(); },
+  'ad-common'(b) { const c = NX_COMMON.find(x => x[0] === b.dataset.name); if (!c) return; S.newEx = nxFrom(c); S.newExOpen = true; S.newExMsg = ''; S.newExToday = true; render(); },
   'add-close'(b, it, e, act) { S.addOpen = false; render(); },
   'add-ex'(b, it, e, act) { const re = adAdd(b.dataset.name); render(); toast(re ? 'Your saved sets are open again. The next save replaces them.' : bareName(b.dataset.name) + ' added.'); },
   'save'(b, it, e, act) { S.confirm = true; render(); },
@@ -9856,21 +9917,26 @@ const ACTIONS = {
       return; } saveSession(); },
   'discard'(b, it, e, act) { store.set(K_CLEAR, Date.now()); S.draft = freshDraft(todayIso()); S.draftClearPend = true; saveDraft(true); if (S.mcp && !draftRemoteReady) pushDraft(); render(); },
   'bw-tog'() { S.showBW = !S.showBW; store.set(K_BW, S.showBW); render(); },
-  'nx-open'(b, it, e, act) { if (!S.newEx) S.newEx = nxBlank(); S.newExOpen = true; S.newExMsg = ''; render(); },
+  'nx-open'(b, it, e, act) { if (!S.newExBusy) { S.newEx = nxBlank(); S.nxReq = false; } S.newExOpen = true; S.newExMsg = ''; render(); },
   'nx-hide'(b, it, e, act) {
     if (!S.newExBusy) { S.newExOpen = false; if (S.newExToday) { S.newExToday = false; S.newEx = null; } render(); }
   },
-  'nx-cancel'(b, it, e, act) { S.newEx = null; S.newExOpen = false; S.newExMsg = ''; S.newExToday = false; render(); },
   'tidy-open'(b, it, e, act) { S.tidyOpen = true; S.tidySel = null; render(); },
   'tidy-close'(b, it, e, act) { if (S.tidyBusy) return; S.tidyOpen = false; S.tidySel = null; render(); },
   'tidy-tog'(b, it, e, act) { if (!S.tidySel || S.tidyBusy) return; const n = b.dataset.n; if (S.tidySel.has(n)) S.tidySel.delete(n); else S.tidySel.add(n); render(); },
   'tidy-run'(b, it, e, act) { tidyRun(); },
   'tidy-hide'(b, it, e, act) { const l = tidyList(); store.set(K_TIDYHIDE, [...new Set((store.get(K_TIDYHIDE) || []).concat(l.map(x => x[0])))]); S.tidyOpen = false; S.tidySel = null; render();
     toast('Names kept as they are. Library will not ask again about these.'); },
-  'nx-mus'(b, it, e, act) { if (!S.newEx) return; const l = nxMusList(S.newEx).filter(x => x.toLowerCase().replace(/s$/, '') !== b.dataset.v.toLowerCase().replace(/s$/, ''));
-    if (!nxMusOn(S.newEx, b.dataset.v)) l.push(b.dataset.v); S.newEx.muscle = NX_MUS.filter(m => l.some(x => x.toLowerCase() === m.toLowerCase())).concat(l.filter(x => !NX_MUS.some(m => m.toLowerCase() === x.toLowerCase()))).join(', '); render(); },
-  'nx-sug'(b, it, e, act) { const c = NX_COMMON.find(x => x[0] === b.dataset.n); if (!c || !S.newEx) return; Object.assign(S.newEx, { name: c[0], cat: c[1], muscle: c[2], unit: c[3] || 'lbs' }); render(); },
-  'nx-cat'(b, it, e, act) { if (S.newEx) { S.newEx.cat = b.dataset.v; render(); } },
+  'nx-sug'(b, it, e, act) { const c = NX_COMMON.find(x => x[0] === b.dataset.n); if (!c || !S.newEx) return; S.newEx = Object.assign(nxFrom(c), { fav: S.newEx.fav, req: S.newEx.req }); render(); },
+  'nx-fav'() { if (S.newEx) { S.newEx.fav = !S.newEx.fav; render(); } },
+  'nx-mv'(b) { const f = S.newEx; if (!f) return; f.mv = f.mv === b.dataset.v ? '' : b.dataset.v; f.mvBy = true; render(); },
+  'nx-part'(b) { const f = S.newEx, v = b.dataset.v; if (!f) return; f.src = ''; f.parts = NX_PARTS.filter(p => (p === v) !== f.parts.includes(p));
+    if (!f.mvBy) f.mv = f.parts.map(p => NX_MV[p]).find(Boolean) || ''; render(); },
+  'nx-req'() { S.nxReq = true; render(); },
+  'nx-req-x'() { S.nxReq = false; render(); },
+  'nx-req-on'() { const f = S.newEx; if (!f) return; f.req = Object.assign(f.req || {}, { on: true, msg: '' }); S.nxReq = false; render(); },
+  'nx-req-off'() { if (S.newEx) S.newEx.req = null; S.nxReq = false; render(); },
+  'nx-pic-x'() { if (S.newEx && S.newEx.req) S.newEx.req.img = ''; render(); },
   'nx-unit'(b, it, e, act) { if (S.newEx) { S.newEx.unit = b.dataset.v; render(); } },
   'nx-save'(b, it, e, act) { addExercise(); },
   'cfg-new'(b, it, e, act) { if (NU) { nuCreate(); return; } if (S.setupTest) { toast('Test: nothing is created.'); return; } setupRun('new', () => gs('api_create', (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '')); return; },
@@ -10363,7 +10429,6 @@ document.addEventListener('change', e => {
   if (el.id === 'planSw') { setPlanOn(el.checked); return; }
   if (el.id === 'wpName') { const p = planById(S.wpEdit); if (!p) return; const v = el.value.trim().replace(/\s+/g, ' ').slice(0, 40) || 'Untitled'; if (v === p.name) return; p.name = v; p.updated = stampNow(); render(); savePlans(); return; }
   if (el.id === 'wpWarm') { const p = planById(S.wpEdit); if (!p) return; p.warm = el.checked; Object.values(p.days).forEach(d => { if (d.type !== 'Rest') { d.wu = el.checked; d.cd = el.checked; } }); p.updated = stampNow(); if (p.active) todayFollowPlan(); render(); savePlans(); return; }
-  if (el.id === 'nxFav') { if (S.newEx) S.newEx.fav = el.checked; return; }
   if (el.id === 'iconIn' && el.files && el.files[0]) { uploadIcon(el.files[0]); return; }
   if (el.id === 'themeAutoSw') { const on = el.checked, cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; themeSwap(() => { if (on) store.del(K_THEME); else store.set(K_THEME, cur); applyTheme(); render(); }, swKnob(el)); return; }
   if (el.id === 'themeSw') { const t = el.checked ? 'dark' : 'light'; themeSwap(() => { store.set(K_THEME, t); applyTheme(); render(); }, swKnob(el)); return; }
