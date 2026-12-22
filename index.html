@@ -994,6 +994,20 @@ html.vpcut:not(.sheet-kb) .sheet-bg { bottom: var(--vp-cut, 0px); }
 .bp-ar { align-items: flex-end; height: 48px; } .bp-ar > [data-m] { justify-content: flex-end; }
 .bp-arw { display: block; line-height: 1.15; white-space: nowrap; transform-origin: 50% 100%; font-family: var(--font-display); }
 .td-hl .td-mus [data-m]:not(.lit) { opacity: .25; }
+/* Ver 0.5: the body part line as names (bpNames); Home, the calendar's day card and the after-workout summary share the look */
+.bp-nms { display: inline-grid; justify-items: center; margin: 0; white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: min(var(--fs, 21px), 100cqw / var(--em)); line-height: 1.25; }
+.bp-nms.two { --fs: 19px; }
+.bp-rw { display: flex; align-items: baseline; gap: .4em; }
+.bp-rw > [data-m] { color: var(--bc); }
+.bp-rw > i { font-style: normal; color: var(--muted); opacity: .7; }
+.td-sum .bp-nms { font-size: 16px; } .td-sum .bp-nms span { color: inherit; font-size: inherit; } .td-sum .bp-rw > [data-m] { color: var(--bc); }
+.wdy-h > .bp-nms { margin-left: auto; font-size: 14px; } .wdy-h > .bp-nms.two { font-size: 12px; line-height: 1.2; margin-block: -3px; }
+.hm-lw2 { align-self: stretch; } .hm-lw2:has(.bp-win) { touch-action: none; }
+.bp-win { position: relative; width: 100%; container-type: inline-size; }
+.bp-fc { display: flex; justify-content: center; }
+.bp-fc > .bp-line { margin: 0; }
+.bp-win.mv { clip-path: inset(0 -20px -16px); }
+.bp-win.mv > .bp-fc { position: absolute; left: 0; right: 0; top: 50%; will-change: transform, opacity; }
 .bp-Shoulders { --bc: #e66000; } .bp-Chest { --bc: #d1121f; } .bp-Back { --bc: #1243b8; } .bp-Biceps { --bc: #0b7a34; } .bp-Triceps { --bc: #c0107a; } .bp-Forearms { --bc: #9a6a00; } .bp-Core { --bc: #007a80; } .bp-Legs { --bc: #7319b8; }
 :root[data-theme="dark"] .bp-Shoulders { --bc: #ffb52e; } :root[data-theme="dark"] .bp-Chest { --bc: #ff5a6a; } :root[data-theme="dark"] .bp-Back { --bc: #5b93ff; } :root[data-theme="dark"] .bp-Biceps { --bc: #3ed27a; } :root[data-theme="dark"] .bp-Triceps { --bc: #ff5c9a; } :root[data-theme="dark"] .bp-Forearms { --bc: #c9a84a; } :root[data-theme="dark"] .bp-Core { --bc: #2cc6c9; } :root[data-theme="dark"] .bp-Legs { --bc: #c79bff; }
 .td-hl [data-g] { transition: opacity .2s, box-shadow .2s; }
@@ -3630,8 +3644,8 @@ I18N.load({"Remove *?": "去掉*？", "Remove exercise": "去掉动作", "Its re
 I18N.load({"Remove *?": "إزالة *؟", "Remove exercise": "إزالة التمرين", "Its recorded set is removed too.": "ستُزال مجموعته المسجلة أيضًا.", "Its # recorded sets are removed too.": "ستُزال مجموعاته المسجلة (#) أيضًا."}, 'ar');
 I18N.load({"# exercises": "# 个动作", "# exercise": "# 个动作", "Change rest time": "修改休息时间", "Rest time": "休息时间", "Start rest #": "开始休息 #", "My week overview. Opens the calendar, where this week's workouts can be moved": "我的一周概览。打开日历，可以移动本周的训练"});
 I18N.load({"Change rest time": "تغيير وقت الراحة", "Rest time": "وقت الراحة", "Start rest #": "ابدأ الراحة #", "My week overview. Opens the calendar, where this week's workouts can be moved": "نظرة عامة على أسبوعي. يفتح التقويم، حيث يمكن نقل تمارين هذا الأسبوع"}, 'ar');
-I18N.load({"Patch # is live": "补丁 # 已上线", "Offline use": "离线使用", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "无网络时可记录训练和饮食，恢复连接后同步至 Google 表格。", "Improved interface": "界面改进", "Updated Add food and exercise selection screens.": "更新了添加食物和选择动作页面。", "Bug fixes": "问题修复", "Improved loading and display.": "改进了加载和显示。", "OK": "确定"});
-I18N.load({"Patch # is live": "التحديث # متاح الآن", "Offline use": "الاستخدام دون إنترنت", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "يمكن تسجيل التمارين والطعام دون إنترنت، وتتم المزامنة مع جداول بيانات Google بعد عودة الاتصال.", "Improved interface": "تحسين الواجهة", "Updated Add food and exercise selection screens.": "تحديث شاشتي إضافة الطعام واختيار التمارين.", "Bug fixes": "إصلاح الأخطاء", "Improved loading and display.": "تحسين التحميل والعرض.", "OK": "موافق"}, 'ar');
+I18N.load({"Patch # is live": "补丁 # 已上线", "Offline use": "离线使用", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "无网络时可记录训练和饮食，恢复连接后同步至 Google 表格。", "Improved interface": "界面改进", "Updated Add food and exercise selection screens. Swiping up or down on the last workout shows body part names.": "更新了添加食物和选择动作页面。在上次训练上向上或向下滑动可显示身体部位名称。", "Bug fixes": "问题修复", "Improved loading and display.": "改进了加载和显示。", "OK": "确定"});
+I18N.load({"Patch # is live": "التحديث # متاح الآن", "Offline use": "الاستخدام دون إنترنت", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "يمكن تسجيل التمارين والطعام دون إنترنت، وتتم المزامنة مع جداول بيانات Google بعد عودة الاتصال.", "Improved interface": "تحسين الواجهة", "Updated Add food and exercise selection screens. Swiping up or down on the last workout shows body part names.": "تحديث شاشتي إضافة الطعام واختيار التمارين. يعرض التمرير لأعلى أو لأسفل على آخر تمرين أسماء أجزاء الجسم.", "Bug fixes": "إصلاح الأخطاء", "Improved loading and display.": "تحسين التحميل والعرض.", "OK": "موافق"}, 'ar');
 /* Ver 0.3v.21 (user 2026-11-30: right after opening the app, the food box in Add food ignored the first swipes for a couple of
    seconds): touch handlers that can block a scroll (passive: false) used to sit on the whole document, so on the iPhone EVERY
    scroll had to wait for the app to answer first, and while the app was busy loading the Sheet the swipe stalled or was lost.
@@ -4436,7 +4450,7 @@ function dayRec(name, iso) {
   return D.some(x => { const h = B.filter(y => y.w >= x.w).map(y => y.r); return h.length && x.r > Math.max(...h); }) ? 'r' : '';
 }
 /* Ver 0.4b.8: a saved day's muscle line (same counting as the after-workout summary); '' when nothing counts */
-function dayML(iso) { const day = archiveDayOn(iso); return day.length ? bpLine(bpCount(day.map(g => [tdMusText({ name: g.name }), Math.max(1, g.rows.reduce((a, r) => a + Math.max(1, splitReps(r[3], isFarmer(g.name)).length), 0))]))) : ''; }
+function dayML(iso, look) { const day = archiveDayOn(iso); return day.length ? bpDraw(day.map(g => [tdMusText({ name: g.name }), Math.max(1, g.rows.reduce((a, r) => a + Math.max(1, splitReps(r[3], isFarmer(g.name)).length), 0))]), look) : ''; }
 function viewDayDone(iso) {
   const wd = WEEKDAYS[new Date(iso + 'T12:00:00').getDay()];
   let list = archiveDayOn(iso).map(g => ({ name: g.name, line: wdLine(g) }));
@@ -4461,7 +4475,7 @@ function viewDone(d) {
      line-up (Chinese, Arabic) it wraps under them. Warm-up and cool-down count, as on Today before. */
   const gSets = g => g.rows.reduce((a, r) => a + Math.max(1, splitReps(r[3], isFarmer(g.name)).length), 0);
   let nSets = 0; day.forEach(g => { nSets += gSets(g); });
-  const ml = day.length ? bpLine(bpCount(day.map(g => [tdMusText({ name: g.name }), Math.max(1, gSets(g))]))) : '';
+  const ml = day.length ? bpDraw(day.map(g => [tdMusText({ name: g.name }), Math.max(1, gSets(g))])) : '';
   let h = '<section class="wdone td-sum"><div class="td-segs all" aria-hidden="true">' + (day.length ? day.map(() => '<i></i>').join('') : '<i></i>') + '</div>' +
     '<div class="ds-hd"><div class="ds-tx"><b>Workout saved</b>' + (day.length ? '<span>' + day.length + ' exercise' + (day.length === 1 ? '' : 's') + (nSets ? ' · ' + nSets + ' set' + (nSets === 1 ? '' : 's') : '') + '</span>' : '') +
     '<span>' + esc(wd) + ' ' + esc(usOf(d.date).replace(/\/\d{4}$/, '')) + (LS ? ' · saved at ' + esc(clock12(LS.at)) : outList().some(x => x.kind === 'workout') ? '' : ' · saved in the Sheet') + '</span></div>' + ml + '</div>';
@@ -6097,6 +6111,44 @@ function bpLine(v, lang) {
     const RH = PX * .82, seat = rows.map(r => '<svg viewBox="0 0 ' + W + ' ' + RH.toFixed(1) + '" preserveAspectRatio="none" style="width:' + W + 'px;height:' + RH.toFixed(1) + 'px" aria-hidden="true"><text x="0" y="' + (PX * .74).toFixed(1) + '" font-size="' + PX + '" textLength="' + Math.min(W, r.length * cw).toFixed(1) + '" lengthAdjust="spacingAndGlyphs" fill="currentColor">' + bpEsc(r) + '</text></svg>').join('');
     return '<span' + col(k) + ' style="width:' + W + 'px"><span class="bp-top">' + big + '</span><span class="bp-seat">' + seat + '</span></span>'; }).join('') + '</div>';
 }
+/* Ver 0.5 (user, 22 Dec 2026): two looks for the body part line, the motif or the names of the most worked parts: four at most,
+   two on a line, each with at least a quarter of the top part's sets. The look is kept on this phone. */
+const K_BPLOOK = 'wlite.bplook.v1';
+function bpLook() { return store.get(K_BPLOOK) === 'names' ? 'names' : 'motif'; }
+function bpTop(v, first) { const L = BP.filter(k => v[k]).sort((a, b) => v[b] - v[a] || (first[b] || 0) - (first[a] || 0) || BP.indexOf(a) - BP.indexOf(b)); return L.filter((k, i) => i < 4 && v[k] >= v[L[0]] / 4); }
+function bpNames(v, first) { const li = I18N.lang === 'zh' ? 1 : I18N.lang === 'ar' ? 2 : 0, L = bpTop(v, first); if (!L.length) return '';
+  const R = [L.slice(0, 2), L.slice(2)].filter(x => x.length), len = x => x.reduce((n, k) => n + BP_NM[k][li].length, 0) * (li === 1 ? 1.05 : .62) + (x.length > 1 ? 1.3 : 0);
+  return '<div class="td-mus bp-nms' + (R.length > 1 ? ' two' : '') + '" translate="no"' + (li === 2 ? ' dir="rtl"' : '') + ' style="--em:' + Math.max(...R.map(len)).toFixed(1) + '">' + R.map(x => '<span class="bp-rw">' + x.map(k => '<span class="bp-' + k + '" data-m="' + k + '">' + bpEsc(BP_NM[k][li]) + '</span>').join('<i aria-hidden="true">·</i>') + '</span>').join('') + '</div>'; }
+function bpDraw(list, look) { const v = bpCount(list); if ((look || bpLook()) !== 'names') return bpLine(v);
+  const f = {}; list.forEach(([t, n]) => { const k = bpOfText(String(t || '').split(/[,;\/]+/)[0])[0]; if (k) f[k] = (f[k] || 0) + n; }); return bpNames(v, f); }
+/* Home: swipe up or down on the line changes the look, a tap still opens the summary. The line follows the finger. */
+{ let g = null; const H = 44, oth = () => bpLook() === 'names' ? 'motif' : 'names';
+  /* t 0..1 = how far the change is: the two looks pass each other and cross-fade, and the line's height goes from one to the other */
+  const put = y => { const t = Math.abs(y) / H; g.w.style.height = (g.ha + (g.hb - g.ha) * t) + 'px'; g.a.style.transform = 'translateY(calc(-50% + ' + y + 'px))'; g.b.style.transform = 'translateY(calc(-50% + ' + (y + (g.dir < 0 ? H : -H)) + 'px))';
+    g.a.style.opacity = Math.max(0, 1 - t * 1.6); g.b.style.opacity = Math.max(0, t * 1.6 - .6); };
+  const done = () => { if (!g) return; const x = g; g = null; clearTimeout(x.t); if (!x.b) return; (x.ok ? x.a : x.b).remove(); const k = x.ok ? x.b : x.a; k.style.cssText = ''; x.w.style.cssText = ''; x.w.classList.remove('mv'); };
+  let skip = 0;
+  /* Home was drawn again in the middle of a swipe (new data came in): carry on in the new line */
+  const again = () => { if (g.w.isConnected) return true; const w = document.querySelector('.hm-lw2 .bp-win'); if (!w) return false; g.w = w; g.a = w.firstElementChild; if (g.b) { w.appendChild(g.b); w.classList.add('mv'); } return true; };
+  document.addEventListener('pointerdown', e => { const z = e.target.closest && e.target.closest('.hm-lw2'), w = z && z.querySelector('.bp-win'); if (g && g.t) done(); if (!w || g || !e.isPrimary || e.button) return;
+    g = { id: e.pointerId, w, x0: e.clientX, y0: e.clientY, h: [[e.timeStamp, e.clientY]], a: w.firstElementChild, dir: 0 }; });
+  document.addEventListener('pointermove', e => { if (!g || g.t || e.pointerId !== g.id) return; const dy = e.clientY - g.y0, dx = e.clientX - g.x0;
+    if (!again()) { g = null; return; }
+    if (!g.b) { if (Math.abs(dy) < 8 && Math.abs(dx) < 10) return; if (Math.abs(dx) > Math.abs(dy)) { g = null; skip = e.timeStamp; return; }
+      const b = document.createElement('div'); b.className = 'bp-fc'; b.innerHTML = dayML(g.w.dataset.iso, oth()); g.b = b; g.ha = g.a.offsetHeight; g.w.appendChild(b); g.hb = b.offsetHeight; g.w.classList.add('mv'); g.y0 += dy < 0 ? -8 : 8; }
+    g.h.push([e.timeStamp, e.clientY]); if (g.h.length > 5) g.h.shift();
+    const y = Math.max(-H, Math.min(H, e.clientY - g.y0)); g.y = y; g.dir = y < 0 ? -1 : 1; put(y); });
+  const end = e => { if (!g || g.t || e.pointerId !== g.id) return; if (!g.b || !again()) { g = null; return; }
+    /* under 16 px it is a tap with a finger that drifted: the line goes back and the summary opens */
+    const h0 = g.h[0], h1 = g.h[g.h.length - 1], vy = (h1[1] - h0[1]) / Math.max(1, e.timeStamp - h0[0]), y = g.y || 0, far = Math.abs(y) >= 8; if (far) skip = e.timeStamp;
+    g.ok = far && e.type === 'pointerup' && (Math.abs(y) > 20 && vy * y >= 0 || Math.abs(vy) > .25 && vy * y > 0);
+    if (g.ok) { store.set(K_BPLOOK, oth()); snapSoon(); }
+    const slow = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (!slow) return done();
+    [g.a, g.b].forEach(n => { n.style.transition = 'transform .2s cubic-bezier(.3,.75,.2,1), opacity .2s'; }); g.w.style.transition = 'height .2s cubic-bezier(.3,.75,.2,1)'; void g.a.offsetHeight; put(g.ok ? g.dir * H : 0); g.t = setTimeout(done, 210); };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  document.addEventListener('click', e => { if (g && g.t) done(); if (skip && e.timeStamp - skip < 60 && e.target.closest && e.target.closest('.hm-wk')) { e.stopPropagation(); e.preventDefault(); } skip = 0; }, true);
+}
 function tdMusText(it) { /* the warm-up counts by its machine (plain "Warm-up" = Treadmill: legs) */
   const wu = isWu(it), e = (wu && exByName(wuLabel(it.name))) || exByName(it.name), t = e && e.muscle ? e.muscle : '';
   return t || (wu ? 'quads, glutes, calves' : ''); }
@@ -7666,7 +7718,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home: swiping up or down on the body part letters switches between them and the names of the most trained body parts, up to four; a tap still opens the summary, which shows the same look. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens. Swiping up or down on the last workout shows body part names."], ["Bug fixes", "Improved loading and display."]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -9526,7 +9578,7 @@ let snapT = 0;
 function snapSoon() {
   clearTimeout(snapT);
   snapT = setTimeout(() => {
-    if (S.tab === 'home' && (!S.hmAnim || performance.now() < (S.hmBusy || 0))) { snapSoon(); return; }
+    if (S.tab === 'home' && (document.querySelector('.bp-win.mv') || !S.hmAnim || performance.now() < (S.hmBusy || 0))) { snapSoon(); return; }
     if ((NU && !NU.sample) || S.problem || S.tab !== 'home' || S.ob || LOOK_PV || document.body.classList.contains('wheel-on')) return;
     const r = document.documentElement, attr = {};
     ['data-theme', 'data-pal', 'data-style'].forEach(a => { const x = r.getAttribute(a); if (x) attr[a] = x; });
@@ -9739,8 +9791,8 @@ function hmFly(pairs, go) {
     t.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .45 }, { opacity: 1, offset: 1 }], { duration: 320 * SL, fill: 'none' });
     a.onfinish = () => { t.style.opacity = ''; c.remove(); }; });
 }
-function hmToCal() {
-  hmFly([{ src: document.querySelector('.hm-lw2 .bp-line'), sel: '.wdy-h > .bp-line' }],
+function hmToCal() { const nm = document.querySelector('.hm-lw2 .bp-nms'); if (nm) nm.style.fontSize = getComputedStyle(nm).fontSize;
+  hmFly([{ src: document.querySelector('.hm-lw2 .td-mus'), sel: '.wdy-h > .td-mus' }],
     () => { const t = todayIso(); S.hmCal = t.slice(0, 7); S.hmCalSel = calLatest(S.hmCal); render(); window.scrollTo(0, 0); });
 }
 function hmToFood() {
@@ -9793,7 +9845,7 @@ function viewHome() {
       const days = Math.round((new Date(today + 'T12:00:00') - new Date(last + 'T12:00:00')) / 864e5), d = new Date(last + 'T12:00:00');
       lastIso = last; const ago = days === 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago', nEx = Object.keys(exN).length;
       const ml = dayML(last);
-      wt = '<span class="hm-ago">Last workout · ' + ago + '</span>' + (ml || '<span class="val nm">Done</span>');
+      wt = '<span class="hm-ago">Last workout · ' + ago + '</span>' + (ml ? '<div class="bp-win" data-iso="' + last + '"><div class="bp-fc">' + ml + '</div></div>' : '<span class="val nm">Done</span>');
     } }
   const items = S.draft && S.draft.date === today ? S.draft.items.filter(x => !isWu(x)) : [];
   const names = items.length ? items.filter(x => !x.done).map(x => x.name) : (S.draft && S.draft.date === today && S.draft.items.length ? [] : (() => { const pn = planNames(today), ap = activePlan(); return (ap && ap.warm && pn.length && pn[0] === wuPicks()[0] ? pn.slice(1) : pn).filter(n => !/warm.?up/i.test(n)); })());
@@ -10059,7 +10111,7 @@ const ACTIONS = {
     S.fkgDraft = ''; S.foodSetOpen = null; S.mh = null; render(); saveFoodSet(); toast('Saved: ' + msg.join(', ') + '.');
   },
   'home-go'(b, it, e, act) { if (b.dataset.k === 'food' && S.tab === 'home' && !S.hmCal && document.querySelector('.hm-food .fring')) { hmToFood(); return; } goTab(b.dataset.k, b); },
-  'hm-cal'(b, it, e, act) { if (S.tab === 'home' && !S.hmCal && document.querySelector('.hm-lw2 .bp-line')) hmToCal(); else calOpen(null); },
+  'hm-cal'(b, it, e, act) { if (S.tab === 'home' && !S.hmCal && document.querySelector('.hm-lw2 .td-mus')) hmToCal(); else calOpen(null); },
   'hm-cal-m'(b, it, e, act) { const [y, m] = S.hmCal.split('-').map(Number), d = new Date(y, m - 1 + +b.dataset.d, 1), k = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
     if (k > todayIso().slice(0, 7)) return; S.hmCal = k; S.hmCalSel = calLatest(k); render(); },
   'hm-cal-day'(b, it, e, act) { S.hmCalSel = b.dataset.iso; render(); },
