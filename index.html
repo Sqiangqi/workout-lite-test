@@ -290,8 +290,12 @@ body.testing::after { content: ""; position: fixed; inset: 0; border: 3px solid 
 .lx-fig { height: 118px; }
 .lx-split, .lx-col { gap: 8px; }
 .lx-tab { height: 31px; }
-body.lib #view, body.lib main .wrap { padding-bottom: 6px !important; }
-.lx-credit { margin: 6px 0 0 !important; font-size: 9.5px !important; line-height: 1.3; text-align: center; }
+/* Library: title, search, muscle buttons and figure stay put, only the cards scroll */
+body.lib #view { display: flex; flex-direction: column; box-sizing: border-box; height: calc(100dvh - env(safe-area-inset-top, 0px) - var(--tabbar-h)); padding-bottom: 6px !important; }
+body.lib #view > * { flex: none; }
+body.lib #view > .lx-split { flex: 1 1 0; min-height: 240px; }
+body.lib main:has(.lx-split.fit), .lx-split.fit .noscr { touch-action: pinch-zoom; }
+.lx-list .lx-credit { grid-column: 1 / -1; margin: 6px 0 0; font-size: 9.5px; line-height: 1.3; }
 /* Ver 0.3w.39: Settings > Language */
 .ios-card.lang-card { padding: 0 14px; }
 .lang-it { position: relative; display: grid; gap: 1px; width: 100%; text-align: left; padding: 11px 34px 11px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: inherit; cursor: pointer; }
@@ -2415,8 +2419,8 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 .lx-add span::before, .lx-add span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2.6px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
 .lx-add span::after { transform: translate(-50%, -50%) rotate(90deg); }
 .lx-add:active { transform: scale(.95); }
-.lx-split { display: grid; grid-template-columns: 98px minmax(0, 1fr); gap: 10px; min-height: 300px; }
-.lx-rail { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; padding: 3px 2px 12px; scrollbar-width: none; }
+.lx-split { display: grid; grid-template-columns: 98px minmax(0, 1fr); gap: 10px; }
+.lx-rail { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; padding: 3px 2px; overscroll-behavior: contain; scrollbar-width: none; }
 .lx-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; }
 .lx-list { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 8px; overflow-y: auto; padding: 3px 4px 16px 3px; overscroll-behavior: contain; scrollbar-width: none; }
 .lx-rail::-webkit-scrollbar, .lx-list::-webkit-scrollbar { display: none; }
@@ -5488,7 +5492,7 @@ function vpApply() {
      could reuse one taken while the keyboard was going away: Add food then sat about 100 px too high, its top under the status
      bar and an empty band at the bottom (user's screenshot, Carbs tab after Search). */
   window.dockCheck = (ms) => setTimeout(() => { const p = document.getElementById('vpProbe'); if (io && p) { io.unobserve(p); io.observe(p); } else vpApply(); }, ms || 300);
-  document.addEventListener('focusout', () => dockCheck(600));
+  document.addEventListener('focusout', e => { dockCheck(600); if (e.target.id === 'libQ') setTimeout(() => { if (document.querySelector('.lx-split.fit') && !vpTyping()) window.scrollTo(0, 0); }, 300); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') dockCheck(600); });
   if (window.visualViewport) visualViewport.addEventListener('resize', () => dockCheck(300));
 }
@@ -6139,7 +6143,7 @@ function animSvg(k, still) {
     const va = a[1].map(s => s.split('|'));
     const svg = a[0].replace(/values='@(\d+)'/g, (m, i) => { const g = va[+i]; return "values='" + [g[0]].concat(g, [g[g.length - 1]], g.slice(0, -1).reverse()).join(';') + "' keyTimes='" + AN_KT + "' dur='3.2s' repeatCount='indefinite'"; })
       .replace(/='@(\d+)'/g, (m, i) => "='" + va[+i][0] + "'");
-    animCache[k] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/<g opacity='[01]'><animate attributeName='opacity' calcMode='discrete'[^<]*\/><rect [^>]*\/><text [^>]*>(?:START|END)<\/text><\/g>/g, ''));
+    animCache[k] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/<g opacity='[01]'><animate attributeName='opacity' calcMode='discrete'[^<]*\/><rect [^>]*\/><text [^>]*>(?:START|END)<\/text><\/g>/g, '').replace(/x='588' y='30' text-anchor='end'/g, "x='300' y='30' text-anchor='middle'")); // cards cut the sides off
   }
   return animCache[k];
 }
@@ -7417,8 +7421,8 @@ function viewLibrary() {
     (i && groups[i - 1] === 'Pull' ? '<i class="lx-div" aria-hidden="true"></i>' : '') +
     '<button class="lx-tab' + (g === S.libGrp ? ' on' : '') + (g === 'Push' || g === 'Pull' ? ' mv' : '') + '" aria-pressed="' + (g === S.libGrp) + '" data-act="lx-grp" data-k="' + esc(g) + '">' + esc(lxLab(g)) + '</button>').join('') +
     '</div><div class="lx-col">' + lxFig(items.find(x => x.name === S.lxSel)) + '<div class="lx-list" id="lxList">' + items.map(x => { const u = exImg(x.name);
-      return '<button class="lx-card' + (x.name === S.lxSel ? ' on' : '') + '" data-act="lx-pick" data-hold="lxd-open" data-name="' + esc(x.name) + '"><span class="lx-th">' + (u ? '<img src="' + u + '" alt="">' : '') + '</span><span class="lx-nm">' + esc(bareName(x.name)) + '</span></button>'; }).join('') + '</div></div></div>';
-  h += '<p class="credit lx-credit">Body figure adapted from <a href="https://github.com/lahaxearnaud/body-highlighter" target="_blank" rel="noopener">Body Highlighter</a> (github.com/lahaxearnaud/body-highlighter), MIT licence, © 2020 GV79.</p>';
+      return '<button class="lx-card' + (x.name === S.lxSel ? ' on' : '') + '" data-act="lx-pick" data-hold="lxd-open" data-name="' + esc(x.name) + '"><span class="lx-th">' + (u ? '<img src="' + u + '" alt="">' : '') + '</span><span class="lx-nm">' + esc(bareName(x.name)) + '</span></button>'; }).join('') +
+    '<p class="credit lx-credit">Body figure adapted from <a href="https://github.com/lahaxearnaud/body-highlighter" target="_blank" rel="noopener">Body Highlighter</a> (github.com/lahaxearnaud/body-highlighter), MIT licence, © 2020 GV79.</p></div></div></div>';
   h += lxDetail() + lxAllSheet();
   Promise.resolve().then(lxAfter);
   return h;
@@ -7441,11 +7445,10 @@ function lxDetail() {
 
 function lxAfter() {
   const sp = document.getElementById('lxSplit'); if (!sp) return;
-  const dock = document.getElementById('dock'), db = dock ? dock.getBoundingClientRect().top : innerHeight;
-  const cr = document.querySelector('#view .lx-credit'), ch = cr ? cr.getBoundingClientRect().height + 6 : 0;
-  sp.style.height = Math.max(240, Math.min(db, innerHeight) - sp.getBoundingClientRect().top - 8 - ch) + 'px';
   lxZoomAnim();
-  const l = document.getElementById('lxList'), rl = document.querySelector('.lx-rail');
+  const l = document.getElementById('lxList'), rl = document.querySelector('.lx-rail'), v = document.getElementById('view');
+  sp.classList.toggle('fit', v.scrollHeight <= v.clientHeight + 1); // a finger on the page moves nothing, unless a notice above needs the room
+  for (const x of [l, rl]) if (x) x.classList.toggle('noscr', x.scrollHeight <= x.clientHeight);
   if (l) l.scrollTop = S.lxListY || 0; if (rl) rl.scrollTop = S.lxRailY || 0;
   if (S.lxScroll) { const c = document.querySelector('.lx-card.on'); if (c && l) l.scrollTop = c.offsetTop - l.offsetTop - 8; S.lxScroll = false; }
   if (S.lxTop) { if (l) l.scrollTop = 0; S.lxTop = false; }
@@ -7623,7 +7626,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll; the body figure credit is now at the end of the cards. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
