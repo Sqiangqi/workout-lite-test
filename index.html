@@ -285,15 +285,27 @@ body.testing::after { content: ""; position: fixed; inset: 0; border: 3px solid 
 .panel.ap-page { background: none; border: 0; padding: 0; gap: 0; box-shadow: none; }
 .ios-h { margin: 18px 14px 6px; font-size: 13px; font-weight: 500; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
 .ios-h:first-child { margin-top: 2px; }
-/* Ver 0.3w.40: Library fits one screen (smaller search, figure and credit line) */
-.lx-top .srch input { height: 38px; }
 .lx-fig { height: 118px; }
-.lx-split, .lx-col { gap: 8px; }
-.lx-tab { height: 31px; }
-/* Library: title, search, muscle buttons and figure stay put, only the cards scroll */
-body.lib #view { display: flex; flex-direction: column; box-sizing: border-box; height: calc(100dvh - env(safe-area-inset-top, 0px) - var(--tabbar-h)); padding-bottom: 6px !important; }
+.lx-col { gap: 8px; }
+/* Library, laid out like Add food: Search, Push/Pull, muscles, New exercise and Full list in the left panel; only the cards scroll (on very small phones the groups too) */
+body.lib #view { display: flex; flex-direction: column; box-sizing: border-box; height: calc(100dvh - env(safe-area-inset-top, 0px) - var(--tabbar-h)); padding-bottom: 0 !important; }
 body.lib #view > * { flex: none; }
-body.lib #view > .lx-split { flex: 1 1 0; min-height: 240px; }
+body.lib #view > .lx-split { flex: 1 1 0; min-height: 240px; margin: 0 -16px; border-top: 1px solid var(--line); container: lxbd / size; }
+.lx-left { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--bg); }
+.lx-left > .fa-tab.ic { flex: none; padding: 9px 4px 8px; font-size: 12px; }
+.lx-left > .fa-acts { flex: none; }
+.lx-left .fa-tab.fa-act { padding: 8px 0; font-size: 11.5px; white-space: nowrap; }
+.lx-sec { --sc: var(--muted); display: flex; flex-direction: column; flex: var(--n) 0 auto; max-height: calc(var(--n) * 46px); overflow: hidden; border: 1px solid color-mix(in srgb, var(--sc) 34%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--sc) 9%, var(--bg)); }
+.lx-sec.mv { --sc: var(--pal-g, var(--gold)); border-color: color-mix(in srgb, var(--sc) 55%, transparent); background: color-mix(in srgb, var(--sc) 17%, var(--bg)); }
+.lx-tab { position: relative; flex: 1 0 28px; padding: 0 3px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.lx-tab.on { background: var(--surface); color: var(--accent); }
+.lx-tab.on::before { content: ''; position: absolute; left: 0; top: 5px; bottom: 5px; width: 4px; border-radius: 0 3px 3px 0; background: var(--pal-g, var(--gold)); }
+.lx-col .srch { flex: none; margin: 0; }
+.lx-col .srch input { font-size: 16px; }
+.lx-card[hidden], .lx-none[hidden] { display: none; }
+.lx-none { grid-column: 1 / -1; margin: 0; padding: 22px 8px 8px; text-align: center; color: var(--muted); }
+@container lxbd (max-height: 480px) { .lx-left > .fa-tab.ic { padding: 6px 4px 5px; } .lx-left .fa-tab.fa-act { padding: 5px 0; gap: 1px; } .lx-left .fa-tab svg { width: 18px; height: 18px; } }
+@container lxbd (max-height: 350px) { .lx-left > .fa-acts { display: flex; border-top: 1px solid var(--line); } .lx-left .fa-tab.fa-act { border-top: 0; padding: 9px 0; } .lx-left .fa-act > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 html:has(.lx-split.fit), .lx-split.fit .noscr { touch-action: pinch-zoom; }
 .lx-list .lx-credit { grid-column: 1 / -1; margin: 6px 0 0; font-size: 9.5px; line-height: 1.3; }
 /* Ver 0.3w.39: Settings > Language */
@@ -2384,18 +2396,8 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 .wb-wcc { flex: none; padding: 4px 8px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; }
 .wb-wcc::after { content: " ›"; }
 /* Ver 0.3w.3: Library tabs, muscle figure, picture cards; search suggestion dropdown (.sug) for every search box */
-#view > .lx-top, #view > .lx-split { min-width: 0; }
-.lx-top { position: relative; display: flex; align-items: stretch; gap: 8px; }
-.lx-top .srch { flex: 1; min-width: 0; background: var(--surface); }
-.lx-top .srch input { width: 0; }
-.lx-add { flex: none; width: 44px; padding: 0; border: 0; border-radius: 12px; background: var(--gold); color: var(--gold-ink); display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.12); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .fbc textarea { width: 100%; box-sizing: border-box; margin: 6px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; }
 .fb-pic { display: flex; align-items: center; gap: 10px; margin: 6px 0; } .fb-pic img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
-.lx-all { flex: none; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; } .lx-all:active { transform: scale(.95); }
-.lx-add span { position: relative; width: 16px; height: 16px; }
-.lx-add span::before, .lx-add span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2.6px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
-.lx-add span::after { transform: translate(-50%, -50%) rotate(90deg); }
-.lx-add:active { transform: scale(.95); }
 .sug { position: fixed; z-index: 9000; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 28px rgba(0,0,0,.18); overflow-y: auto; overscroll-behavior: contain; }
 .sug[hidden] { display: none; }
 .sug button { display: grid; gap: 1px; width: 100%; padding: 10px 14px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
@@ -2408,30 +2410,13 @@ body.home .hm-rings > .hm-ring:not(:first-child) span { align-self: start; }
 @keyframes sugFlash { 0%, 60% { box-shadow: 0 0 0 3px var(--gold), 0 0 16px rgba(var(--gold-rgb), .5); } 100% { box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .sug-flash { animation: none; outline: 3px solid var(--gold); } }
 .lx-split { min-width: 0; }
-.lx-top { position: relative; display: flex; align-items: stretch; gap: 8px; }
-.lx-top .srch { flex: 1; min-width: 0; background: var(--surface); }
-.lx-top .srch input { width: 0; }
-.lx-add { flex: none; width: 44px; padding: 0; border: 0; border-radius: 12px; background: var(--gold); color: var(--gold-ink); display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.12); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .fbc textarea { width: 100%; box-sizing: border-box; margin: 6px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; resize: vertical; }
 .fb-pic { display: flex; align-items: center; gap: 10px; margin: 6px 0; } .fb-pic img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
-.lx-all { flex: none; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; } .lx-all:active { transform: scale(.95); }
-.lx-add span { position: relative; width: 16px; height: 16px; }
-.lx-add span::before, .lx-add span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2.6px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
-.lx-add span::after { transform: translate(-50%, -50%) rotate(90deg); }
-.lx-add:active { transform: scale(.95); }
-.lx-split { display: grid; grid-template-columns: 98px minmax(0, 1fr); gap: 10px; }
-.lx-rail { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; padding: 3px 2px; overscroll-behavior: contain; scrollbar-width: none; }
-.lx-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; }
+.lx-split { display: grid; grid-template-columns: 84px minmax(0, 1fr); }
+.lx-rail { flex: 1 1 0; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; padding: 5px; overscroll-behavior: contain; scrollbar-width: none; }
+.lx-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; padding: 10px 12px 0 10px; }
 .lx-list { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 8px; overflow-y: auto; padding: 3px 4px 16px 3px; overscroll-behavior: contain; scrollbar-width: none; }
 .lx-rail::-webkit-scrollbar, .lx-list::-webkit-scrollbar { display: none; }
-.lx-tab { flex: none; height: 34px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 2px rgba(0,0,0,.06); cursor: pointer; }
-.lx-tab.on { background: var(--brand); border-color: var(--brand); color: var(--gold); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
-:root[data-style="studio"] .lx-tab.on { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
-.lx-tab.mv { font-weight: 700; letter-spacing: .01em; background: rgba(20, 40, 75, .07); border-color: rgba(20, 40, 75, .3); color: #14284b; }
-.lx-tab.mv.on, :root[data-style="studio"] .lx-tab.mv.on { background: #14284b; border-color: #14284b; color: #e7c98f; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
-:root[data-theme="dark"] .lx-tab.mv { background: rgba(var(--gold-rgb), .08); border-color: rgba(var(--gold-rgb), .35); color: var(--gold); }
-:root[data-theme="dark"] .lx-tab.mv.on, :root[data-theme="dark"][data-style="studio"] .lx-tab.mv.on { background: rgba(var(--gold-rgb), .16); border: 2px solid var(--gold); color: var(--gold); box-shadow: 0 0 10px rgba(var(--gold-rgb), .3); }
-.lx-div { display: block; flex: none; height: 1px; margin: 4px 8px; background: var(--line); }
 .lx-fig-box { position: relative; flex: none; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.07); }
 .lx-fig-box .star { position: absolute; top: 10px; right: 10px; z-index: 2; }
 .lx-fig { position: relative; display: block; width: 100%; height: 140px; padding: 0; border: 0; border-radius: 12px; background: var(--bg); overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -3615,8 +3600,8 @@ I18N.load({"Recent": "最近", "Type a food, in English or Chinese.": "输入食
 I18N.load({"Not here? Enter it myself": "找不到？自己输入"});
 I18N.load({"Not here? Enter it myself": "ليس هنا؟ أدخله بنفسي"}, 'ar');
 I18N.load({"Recent": "الأخيرة", "Type a food, in English or Chinese.": "اكتب اسم طعام بالإنجليزية أو الصينية.", "No food matches.": "لا يوجد طعام مطابق.", "Not here? Describe it": "ليس هنا؟ صِفه", "Foods you add from your list show up here.": "تظهر هنا الأطعمة التي تضيفها من قائمتك.", "No foods here yet.": "لا توجد أطعمة هنا بعد.", "One less": "حصة أقل", "One more": "حصة أكثر", "1 piece": "قطعة واحدة"}, 'ar');
-I18N.load({"Your exercises": "我的动作", "Not in your list": "不在你的列表里", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "输入名字，中英文都可以。空格和连字符不影响。", "No exercise matches.": "没有匹配的动作。", "None of your exercises work this muscle yet.": "你的动作里还没有练这块肌肉的。", "* is in today": "*已在今天", "Add *": "添加*", "* is already in today.": "*已经在今天的训练里了。", "* added to your list and to today.": "*已加入你的列表和今天的训练。", "Forearms": "前臂"});
-I18N.load({"Your exercises": "تماريني", "Not in your list": "ليس في قائمتك", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "اكتب اسمًا بالإنجليزية أو الصينية. المسافات والشرطات لا تهم.", "No exercise matches.": "لا يوجد تمرين مطابق.", "None of your exercises work this muscle yet.": "لا يوجد بعد في تمارينك ما يمرّن هذه العضلة.", "* is in today": "* موجود في تمرين اليوم", "Add *": "أضف *", "* is already in today.": "* موجود بالفعل في تمرين اليوم.", "* added to your list and to today.": "أُضيف * إلى قائمتك وإلى تمرين اليوم.", "Forearms": "الساعدان"}, 'ar');
+I18N.load({"New exercise": "新动作", "Your exercises": "我的动作", "Not in your list": "不在你的列表里", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "输入名字，中英文都可以。空格和连字符不影响。", "No exercise matches.": "没有匹配的动作。", "None of your exercises work this muscle yet.": "你的动作里还没有练这块肌肉的。", "* is in today": "*已在今天", "Add *": "添加*", "* is already in today.": "*已经在今天的训练里了。", "* added to your list and to today.": "*已加入你的列表和今天的训练。", "Forearms": "前臂"});
+I18N.load({"New exercise": "تمرين جديد", "Your exercises": "تماريني", "Not in your list": "ليس في قائمتك", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "اكتب اسمًا بالإنجليزية أو الصينية. المسافات والشرطات لا تهم.", "No exercise matches.": "لا يوجد تمرين مطابق.", "None of your exercises work this muscle yet.": "لا يوجد بعد في تمارينك ما يمرّن هذه العضلة.", "* is in today": "* موجود في تمرين اليوم", "Add *": "أضف *", "* is already in today.": "* موجود بالفعل في تمرين اليوم.", "* added to your list and to today.": "أُضيف * إلى قائمتك وإلى تمرين اليوم.", "Forearms": "الساعدان"}, 'ar');
 I18N.load({"Remove *?": "去掉*？", "Remove exercise": "去掉动作", "Its recorded set is removed too.": "它已记录的 1 组也会一起去掉。", "Its # recorded sets are removed too.": "它已记录的 # 组也会一起去掉。"});
 I18N.load({"Remove *?": "إزالة *؟", "Remove exercise": "إزالة التمرين", "Its recorded set is removed too.": "ستُزال مجموعته المسجلة أيضًا.", "Its # recorded sets are removed too.": "ستُزال مجموعاته المسجلة (#) أيضًا."}, 'ar');
 I18N.load({"# exercises": "# 个动作", "# exercise": "# 个动作", "Change rest time": "修改休息时间", "Rest time": "休息时间", "Start rest #": "开始休息 #", "My week overview. Opens the calendar, where this week's workouts can be moved": "我的一周概览。打开日历，可以移动本周的训练"});
@@ -5492,6 +5477,7 @@ function vpApply() {
      could reuse one taken while the keyboard was going away: Add food then sat about 100 px too high, its top under the status
      bar and an empty band at the bottom (user's screenshot, Carbs tab after Search). */
   window.dockCheck = (ms) => setTimeout(() => { const p = document.getElementById('vpProbe'); if (io && p) { io.unobserve(p); io.observe(p); } else vpApply(); }, ms || 300);
+  document.addEventListener('touchmove', e => { const a = document.activeElement; if (a && a.id === 'libQ' && e.target.closest && e.target.closest('#lxList')) a.blur(); }, { passive: true }); // scrolling the results puts the keyboard away
   document.addEventListener('focusout', e => { dockCheck(600); if (e.target.id === 'libQ') setTimeout(() => { if (document.querySelector('.lx-split.fit') && !vpTyping()) window.scrollTo(0, 0); }, 300); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') dockCheck(600); });
   if (window.visualViewport) visualViewport.addEventListener('resize', () => dockCheck(300));
@@ -7410,19 +7396,16 @@ function viewLibrary() {
   if (!S.exercises.length) return h + '<div class="empty">Waiting for the exercise list from the Google Sheet.</div>';
   const list = lxAll(), groups = lxGroups(list);
   if (!groups.includes(S.libGrp)) S.libGrp = groups.find(g => g !== 'Push' && g !== 'Pull') || groups[0];
-  const items = lxItems(S.libGrp, list);
-  if (!items.some(x => x.name === S.lxSel)) S.lxSel = items.length ? items[0].name : '';
+  const items = S.lxFind ? list.slice().sort(lxByName) : lxItems(S.libGrp, list);
+  if (!S.lxFind && !items.some(x => x.name === S.lxSel)) S.lxSel = items.length ? items[0].name : '';
   h += tidyCard();
-  h += '<div class="lx-top">' + searchBox('libQ', S.libQ || '', 'Search exercises or muscles') +
-    '<button class="lx-all" data-act="lx-all" aria-haspopup="listbox">Full list</button>' +
-    '<button class="lx-add" data-act="nx-open" aria-label="Add an exercise to the list" title="Add an exercise"><span aria-hidden="true"></span></button>' +
-    '</div>';
-  h += '<div class="lx-split" id="lxSplit"><div class="lx-rail" role="group" aria-label="Exercise groups">' + groups.map((g, i) =>
-    (i && groups[i - 1] === 'Pull' ? '<i class="lx-div" aria-hidden="true"></i>' : '') +
-    '<button class="lx-tab' + (g === S.libGrp ? ' on' : '') + (g === 'Push' || g === 'Pull' ? ' mv' : '') + '" aria-pressed="' + (g === S.libGrp) + '" data-act="lx-grp" data-k="' + esc(g) + '">' + esc(lxLab(g)) + '</button>').join('') +
-    '</div><div class="lx-col">' + lxFig(items.find(x => x.name === S.lxSel)) + '<div class="lx-list" id="lxList">' + items.map(x => { const u = exImg(x.name);
-      return '<button class="lx-card' + (x.name === S.lxSel ? ' on' : '') + '" data-act="lx-pick" data-hold="lxd-open" data-name="' + esc(x.name) + '"><span class="lx-th">' + (u ? '<img src="' + u + '" alt="">' : '') + '</span><span class="lx-nm">' + esc(bareName(x.name)) + '</span></button>'; }).join('') +
-    '<p class="credit lx-credit">Body figure adapted from <a href="https://github.com/lahaxearnaud/body-highlighter" target="_blank" rel="noopener">Body Highlighter</a> (github.com/lahaxearnaud/body-highlighter), MIT licence, © 2020 GV79.</p></div></div></div>';
+  h += '<div class="lx-split" id="lxSplit"><div class="lx-left"><button class="fa-tab ic' + (S.lxFind ? ' on' : '') + '" aria-pressed="' + !!S.lxFind + '" data-act="lx-find">' + FA_IC.search + 'Search</button><div class="lx-rail" role="group" aria-label="Exercise groups">' +
+    [['mv', groups.filter(g => g === 'Push' || g === 'Pull')], ['ms', groups.filter(g => g !== 'Push' && g !== 'Pull')]].filter(x => x[1].length).map(([c, gs]) => '<div class="lx-sec ' + c + '" style="--n:' + gs.length + '">' + gs.map(g => { const on = g === S.libGrp && !S.lxFind;
+      return '<button class="lx-tab' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="lx-grp" data-k="' + esc(g) + '">' + esc(lxLab(g)) + '</button>'; }).join('') + '</div>').join('') +
+    '</div><div class="fa-acts"><button class="fa-tab fa-act" data-act="nx-open">' + FA_IC.add + '<span>New exercise</span></button><button class="fa-tab fa-act" data-act="lx-all" aria-haspopup="listbox">' + FA_IC.all + '<span>Full list</span></button></div></div><div class="lx-col">' +
+    (S.lxFind ? searchBox('libQ', S.libQ || '', 'Search exercises or muscles') : lxFig(items.find(x => x.name === S.lxSel))) + '<div class="lx-list" id="lxList">' + items.map(x => { const u = exImg(x.name);
+      return '<button class="lx-card' + (x.name === S.lxSel && !S.lxFind ? ' on' : '') + '" data-act="lx-pick" data-hold="lxd-open" data-name="' + esc(x.name) + '"' + (S.lxFind ? ' data-q="' + esc(exQ(x)) + '"' : '') + '><span class="lx-th">' + (u ? '<img src="' + u + '" alt="">' : '') + '</span><span class="lx-nm">' + esc(bareName(x.name)) + '</span></button>'; }).join('') +
+    (S.lxFind ? '<p class="lx-none" hidden>No exercise matches.</p>' : '') + '<p class="credit lx-credit">Body figure adapted from <a href="https://github.com/lahaxearnaud/body-highlighter" target="_blank" rel="noopener">Body Highlighter</a> (github.com/lahaxearnaud/body-highlighter), MIT licence, © 2020 GV79.</p></div></div></div>';
   h += lxDetail() + lxAllSheet();
   Promise.resolve().then(lxAfter);
   return h;
@@ -7443,9 +7426,14 @@ function lxDetail() {
     (lastLine(n) || '') + '</div></div>';
 }
 
+function lxFilter() {
+  let n = 0; document.querySelectorAll('#lxList .lx-card').forEach(c => { c.hidden = !qMatch(S.libQ, c.dataset.q); if (!c.hidden) n++; });
+  const p = document.querySelector('.lx-none'); if (p) p.hidden = n > 0;
+  const l = document.getElementById('lxList'); l.classList.toggle('noscr', l.scrollHeight <= l.clientHeight);
+}
 function lxAfter() {
   const sp = document.getElementById('lxSplit'); if (!sp) return;
-  lxZoomAnim();
+  lxZoomAnim(); if (S.lxFind) lxFilter();
   const l = document.getElementById('lxList'), rl = document.querySelector('.lx-rail'), v = document.getElementById('view');
   sp.classList.toggle('fit', v.scrollHeight <= v.clientHeight + 1); // a finger on the page moves nothing, unless a notice above needs the room
   for (const x of [l, rl]) if (x) x.classList.toggle('noscr', x.scrollHeight <= x.clientHeight);
@@ -7465,14 +7453,6 @@ function lxZoomAnim() {
     } else svg.setAttribute('viewBox', to.join(' '));
   }
 }
-function lxSugList(q) {
-  q = String(q || '').trim(); if (!q) return [];
-  const ql = q.toLowerCase();
-  return lxAll().filter(e => qMatch(q, exQ(e))).sort((a, b) => {
-    const an = bareName(a.name).toLowerCase(), bn = bareName(b.name).toLowerCase();
-    const r = x => x.startsWith(ql) ? 0 : x.split(/[\s-]+/).some(w => w.startsWith(ql)) ? 1 : x.includes(ql) ? 2 : 3;
-    return r(an) - r(bn) || an.localeCompare(bn); }).slice(0, 6);
-}
 /* Ver 0.3x.7 (user 2026-12-14): Library > Full list = every exercise in one sheet (yours and the app's common ones not in your
    list yet), A-Z with the index and a search box; in Chinese it is in pinyin order (azBlock / nmCmpT). Tapping one of yours
    jumps to it in the Library; tapping a common one opens Add exercise filled in. */
@@ -7487,15 +7467,14 @@ function lxAllSheet() {
 function lxGo(name) {
   const e = lxAll().find(x => x.name === name); if (!e) return;
   const gs = groupsOf(e).filter(g => g !== 'Push' && g !== 'Pull').sort((a, b) => nmCmpT(nmZ(lxLab(a)), nmZ(lxLab(b))));
-  S.libGrp = gs[0] || groupsOf(e)[0]; S.lxSel = name; S.libQ = ''; S.lxScroll = true;
+  S.libGrp = gs[0] || groupsOf(e)[0]; S.lxSel = name; S.libQ = ''; S.lxFind = false; S.lxScroll = true;
   const q = document.getElementById('libQ'); if (q) { q.value = ''; q.blur(); }
   render();
 }
-/* Ver 0.3w.3: one suggestion dropdown for every search box. Typing shows up to 6 matches under the box; tapping one,
-   Enter (first match) or typing a full name goes to it: the Library jumps to the exercise, lists scroll to the item and flash it. */
+/* Ver 0.3w.3: one suggestion dropdown for the search boxes of lists and of the week plan. Typing shows up to 6 matches under the box; tapping one,
+   Enter (first match) or typing a full name goes to it: lists scroll to the item and flash it. */
 function sugRows(els, lab, sub) { return els.map(el => ({ t: lab(el), s: sub ? sub(el) : '', go: () => sugFlash(el) })); }
 const SRCH_SUG = {
-  libQ: q => lxSugList(q).map(e => ({ t: bareName(e.name), s: e.muscle || '', go: () => lxGo(e.name) })),
   azQ: () => sugRows([...document.querySelectorAll('#sheetList .sheet-it:not([hidden])')], el => (el.querySelector('.sh-nm') || el).textContent.trim()),
   wpQ: () => sugRows([...document.querySelectorAll('.lmap .lm-pill.hit')], el => (el.querySelector('.t') || el).textContent.replace(/^[★✓]\s*/, '').trim())
 };
@@ -7626,7 +7605,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll; the body figure credit is now at the end of the cards. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens."], ["Bug fixes", "Improved loading and display."]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -9522,7 +9501,7 @@ window.addEventListener('resize', () => { clearTimeout(window.__hfs); window.__h
 function tabFresh() {
   ['lxDet', 'setPage', 'hmCal', 'hmCalSel', 'tidySel', 'foodSetOpen', 'meDay', 'wpDelAsk', 'phDelArm', 'iconSheet', 'wuPick', 'puEdit', 'qfEdit', 'wpEdit', 'wpDay', 'foodDay'].forEach(k => { S[k] = null; });
   ['wkOpen', 'pickOpen', 'metricOpen', 'ppOpen', 'nameOpen', 'faOpen', 'addOpen', 'tidyOpen', 'probOpen', 'flogPage', 'fAddOpen', 'newExOpen', 'madjOpen', 'wpAsk', 'wbOpen', 'lxAllOpen'].forEach(k => { S[k] = false; });
-  S.azQ = ''; S.libQ = ''; if (S.wb && S.wb.real) S.wb = null;
+  S.azQ = ''; S.libQ = ''; S.lxFind = false; if (S.wb && S.wb.real) S.wb = null;
   { const d = chDef(); if (d.pick) { S.pick = d.pick; S.pickMine = false; } if (d.metric) { S.metric = d.metric; S.metricMine = false; } }
   try { if (Object.keys(store.get(K_SETOPEN) || {}).length) store.set(K_SETOPEN, {}); } catch (e) {}
   if (S.draft && S.draft.items) S.draft.items.forEach(x => { x.open = false; });
@@ -10195,8 +10174,9 @@ const ACTIONS = {
   'pal'(b, it, e, act) { { const k = b.dataset.k; themeSwap(() => { lookDrop(); store.set(K_PAL, k); applyLook(); render(); }, b); return; } },
   'srch-x'(b, it, e, act) { const i = b.parentElement && b.parentElement.querySelector('input'); if (!i) return; i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); },
   'lm-turn'(b, it, e, act) { lmSet(S.lmSide === 'back' ? 'front' : 'back'); },
-  'lx-grp'(b) { if (S.libGrp !== b.dataset.k) { S.libGrp = b.dataset.k; S.lxSel = ''; S.lxTop = true; S.lxListY = 0; render(); } },
-  'lx-pick'(b) { const n = b.dataset.name; if (S.lxSel === n) return; S.lxSel = n;
+  'lx-find'() { if (!S.lxFind) { S.lxFind = true; S.libQ = ''; S.lxTop = true; render(); } const i = $('#libQ'); if (i) try { i.focus({ preventScroll: true }); } catch (x) {} },
+  'lx-grp'(b) { if (S.lxFind || S.libGrp !== b.dataset.k) { S.lxFind = false; S.libQ = ''; S.libGrp = b.dataset.k; S.lxSel = ''; S.lxTop = true; S.lxListY = 0; render(); } },
+  'lx-pick'(b) { const n = b.dataset.name; if (S.lxFind) { lxGo(n); return; } if (S.lxSel === n) return; S.lxSel = n;
     const box = document.querySelector('.lx-fig-box'), e = lxAll().find(x => x.name === n); if (!box || !e) { render(); return; }
     document.querySelectorAll('.lx-card.on').forEach(c => c.classList.remove('on')); b.classList.add('on');
     box.outerHTML = lxFig(e); lxZoomAnim(); },
@@ -10310,7 +10290,7 @@ document.addEventListener('input', e => {
   if (el.id === 'shIn') { if (S.shIn) { S.shIn.txt = el.value; const pv = $('#shPrev'); if (pv) pv.innerHTML = shPrev(planFromLink(el.value)); } return; }
   if (el.id === 'wbQ') { if (S.wb && S.wb.b) { S.wb.b.q = el.value; const L = $('#wbList'); if (L) L.innerHTML = wbPickList(S.wb.b, wbPool()); } return; }
   if (el.id === 'wbDayName') { if (S.wb && S.wb.b) S.wb.b.name = el.value; return; }
-  if (el.id === 'wpQ') { S.wpQ = el.value; if (S.wpGrp) { S.wpGrp = ''; document.querySelectorAll('.lib-find .wp-grp.on').forEach(x => x.classList.remove('on')); } libFilter(); } else if (el.id === 'libQ') { S.libQ = el.value; }
+  if (el.id === 'wpQ') { S.wpQ = el.value; if (S.wpGrp) { S.wpGrp = ''; document.querySelectorAll('.lib-find .wp-grp.on').forEach(x => x.classList.remove('on')); } libFilter(); } else if (el.id === 'libQ') { S.libQ = el.value; lxFilter(); $('#lxList').scrollTop = 0; }
 });
 document.addEventListener('input', e => {
   const el = e.target; if (!el.dataset || !el.dataset.pulbs) return;
@@ -10388,7 +10368,7 @@ document.addEventListener('change', e => {
   if (el.id === 'themeAutoSw') { const on = el.checked, cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; themeSwap(() => { if (on) store.del(K_THEME); else store.set(K_THEME, cur); applyTheme(); render(); }, swKnob(el)); return; }
   if (el.id === 'themeSw') { const t = el.checked ? 'dark' : 'light'; themeSwap(() => { store.set(K_THEME, t); applyTheme(); render(); }, swKnob(el)); return; }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'wpName') { e.target.blur(); return; } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'wpName' || e.target.id === 'libQ')) { e.target.blur(); return; } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.pickOpen || S.metricOpen || S.addOpen)) { S.pickOpen = false; S.metricOpen = false; S.addOpen = false; render(); return; } if (e.key === 'Escape') { $('#lightbox').hidden = true; document.querySelectorAll('.ex-name.open').forEach(x => x.classList.remove('open')); } });
 const PIC_CUES = [
   ['incline bench press', ['Bench at about 30°, shoulder blades pinched back', 'Lower to the upper chest, elbows about 45° from the body', 'Press up over the shoulders without bouncing']],
