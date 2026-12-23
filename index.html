@@ -175,7 +175,7 @@ body.wl-home #view, body.wl-home header.top { animation: wlHome .7s cubic-bezier
 .lt.smp { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; max-width: 100%; } .lt.smp .lt-t { min-width: 0; flex: 1 1 auto; }
 html.smp-on #sync { display: none; } html.smp-on header.top .hrow { position: relative; } header.top .hrow > .smp-flag { position: absolute; right: 0; top: 2px; }
 .smp-flag > span { display: grid; line-height: 1.05; } .smp-flag > span small { opacity: .8; }
-.lt.smp .lt-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt.smp .lt-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: .2em; margin-bottom: -.2em; }
 .smp-card { display: grid; gap: 8px; padding: 16px 16px 14px; border: 1.5px dashed rgba(var(--gold-rgb), .75); } .smp-card b { font-size: 17px; } .smp-card span { font-size: 14px; opacity: .8; } .smp-card .btn { justify-self: start; margin-top: 4px; }
 #verNote { align-items: center; padding: 24px; } .vn { display: grid; gap: 12px; width: min(350px, 100%); max-height: 100%; overflow: auto; background: var(--surface); border-radius: 14px; padding: 20px 20px 16px; box-shadow: 0 12px 36px rgba(0,0,0,.35); } #vnT { font: 700 18px/1.3 var(--font-display); }
 html[lang="ar"] .vn { direction: rtl; } html[lang="ar"] body .vn li { unicode-bidi: normal; } .vn ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 12px; } .vn li::marker { font-weight: 700; } .vn p { margin: 2px 0 0; font-size: 14px; color: var(--muted); } .vn .btn { justify-self: end; min-width: 72px; }
@@ -627,7 +627,6 @@ body.wheel-on .tabbar { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .twheel { animation: none; } }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; font: inherit; cursor: pointer; }
 .ver { font-size: 17px; color: var(--ink) !important; }
- .ver-all { justify-self: start; }
 .verlist { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
 .verlist.recent { margin: 0; padding-left: 0; list-style: none; gap: 6px; }
 .verlist.recent li { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
@@ -1807,6 +1806,14 @@ body.home .mx-card svg { max-width: min(330px, 40dvh); }
 body.home .mx-card { padding: 10px 10px 6px; gap: 0; margin-top: 0; }
 body.home main .wrap { gap: 12px; }
 body.home .mx-sum { font-size: 13px; } .mx-h .mx-sum { text-align: start; }
+/* Ver 0.5: short phones and the browser with its bars showing: Start workout no longer covers the last workout */
+@media (max-height: 700px) {
+  body.home main .wrap { gap: 8px; }
+  body.home .hm-food { padding-block: 9px; } body.home .hm-wk { padding-block: 7px; }
+  body.home .mx-card { padding-block: 6px 4px; }
+  body.home .hm-wk > .hm-rings.hm-wr > .hm-ring:first-child svg { width: 62px; }
+  body.home .hm-start { margin-top: 0; bottom: calc(var(--tabbar-h) + 6px); }
+}
 .nm-sheet .fld { display: grid; color: var(--muted); }
 .nm-sheet input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 17px; font-family: inherit; }
 .nm-sheet .acts { display: flex; gap: 8px; } .nm-sheet .acts .btn { flex: 1; padding-block: 12px; }
@@ -3070,6 +3077,7 @@ async function api_deleteAll() {
   const f = await wlFolder(false); if (f) await gfetch(DRIVE + '/' + f, { method: 'PATCH', body: JSON.stringify({ trashed: true }) });
   [K_CFG, K_FOLDER, K_FOOD].forEach(k => ls.del(k)); return true;
 }
+async function api_trashed() { const ids = [ls.get(K_CFG), ls.get(K_FOOD)].map(c => c && (c.sheetId || c.id)).filter(Boolean); return (await Promise.all(ids.map(id => gfetch(DRIVE + '/' + id + '?fields=trashed').then(f => f.trashed === true, () => false)))).includes(true); }
 async function api_forget() { ls.del(K_CFG); await appDelete('config.json'); await appDelete('draft.json'); return true; }
 async function api_draftGet() { return (await appRead('draft.json')) || ''; }
 async function api_draftSet(json) { if (json) await appWrite('draft.json', json); return true; }
@@ -3304,7 +3312,7 @@ async function sheetsCall(tool, input) {
   if (tool === 'batch_clear_values') return gfetch(SHEETS + id + '/values:batchClear', { method: 'POST', body: JSON.stringify({ ranges: input.ranges || [] }) });
   throw new Error('Not available in the web version: ' + tool);
 }
-const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll };
+const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_trashed };
 function runner() {
   let ok = () => {}, no = () => {};
   const p = new Proxy({}, { get(_, k) {
@@ -3644,6 +3652,8 @@ I18N.load({"Remove *?": "去掉*？", "Remove exercise": "去掉动作", "Its re
 I18N.load({"Remove *?": "إزالة *؟", "Remove exercise": "إزالة التمرين", "Its recorded set is removed too.": "ستُزال مجموعته المسجلة أيضًا.", "Its # recorded sets are removed too.": "ستُزال مجموعاته المسجلة (#) أيضًا."}, 'ar');
 I18N.load({"# exercises": "# 个动作", "# exercise": "# 个动作", "Change rest time": "修改休息时间", "Rest time": "休息时间", "Start rest #": "开始休息 #", "My week overview. Opens the calendar, where this week's workouts can be moved": "我的一周概览。打开日历，可以移动本周的训练"});
 I18N.load({"Change rest time": "تغيير وقت الراحة", "Rest time": "وقت الراحة", "Start rest #": "ابدأ الراحة #", "My week overview. Opens the calendar, where this week's workouts can be moved": "نظرة عامة على أسبوعي. يفتح التقويم، حيث يمكن نقل تمارين هذا الأسبوع"}, 'ar');
+I18N.load({"Your Google Sheet is in the trash in Google Drive and will be deleted after 30 days. Restore it there to keep your data.": "你的 Google 表格在 Google 云端硬盘的回收站里，30 天后会被删除。请在那里恢复它，以保留你的数据。"});
+I18N.load({"Your Google Sheet is in the trash in Google Drive and will be deleted after 30 days. Restore it there to keep your data.": "جدول Google الخاص بك في سلة المهملات في Google Drive وسيُحذف بعد 30 يومًا. استعِده من هناك للاحتفاظ ببياناتك."}, 'ar');
 I18N.load({"Patch # is live": "补丁 # 已上线", "Offline use": "离线使用", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "无网络时可记录训练和饮食，恢复连接后同步至 Google 表格。", "Improved interface": "界面改进", "Updated Add food and exercise selection screens. Swiping up or down on the last workout shows body part names.": "更新了添加食物和选择动作页面。在上次训练上向上或向下滑动可显示身体部位名称。", "Bug fixes": "问题修复", "Improved loading and display.": "改进了加载和显示。", "OK": "确定"});
 I18N.load({"Patch # is live": "التحديث # متاح الآن", "Offline use": "الاستخدام دون إنترنت", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting.": "يمكن تسجيل التمارين والطعام دون إنترنت، وتتم المزامنة مع جداول بيانات Google بعد عودة الاتصال.", "Improved interface": "تحسين الواجهة", "Updated Add food and exercise selection screens. Swiping up or down on the last workout shows body part names.": "تحديث شاشتي إضافة الطعام واختيار التمارين. يعرض التمرير لأعلى أو لأسفل على آخر تمرين أسماء أجزاء الجسم.", "Bug fixes": "إصلاح الأخطاء", "Improved loading and display.": "تحسين التحميل والعرض.", "OK": "موافق"}, 'ar');
 /* Ver 0.3v.21 (user 2026-11-30: right after opening the app, the food box in Add food ignored the first swipes for a couple of
@@ -3727,65 +3737,24 @@ function lsGet(k) {
 }
 function rawGet(k) { if (k in MEM) return MEM[k] == null ? null : JSON.stringify(MEM[k]); return lsGet(k); }
 const LOOK_KEYS = ['wlite.theme.v1', 'wlite.style.v1', 'wlite.pal.v1', 'wlite.iconpre.v1'];
-let lookRestoring = false, lookSaveT = 0;
+let lookRestoring = false;
 let NU = null;
 function lookStamp() { if (NU) return; const t = Date.now(); try { localStorage.setItem('wlite.lookat.v1', JSON.stringify(t)); } catch (e) {} SESS['wlite.lookat.v1'] = JSON.stringify(t);
-  if (typeof appSync !== 'undefined' && appSync.on && !appSync.quiet) saveFoodSet(); clearTimeout(lookSaveT); lookSaveT = setTimeout(() => lookDbSave(), 300); }
+  if (typeof appSync !== 'undefined' && appSync.on && !appSync.quiet) saveFoodSet(); }
 function lookNow() { return { pal: store.get('wlite.pal.v1'), style: store.get('wlite.style.v1'), theme: store.get('wlite.theme.v1'), icon: store.get('wlite.iconpre.v1'), at: store.get('wlite.lookat.v1') || 0 }; }
 function lookPut(lk) {
   lookRestoring = true;
   try { [['wlite.pal.v1', lk.pal], ['wlite.style.v1', lk.style], ['wlite.theme.v1', lk.theme], ['wlite.iconpre.v1', lk.icon]].forEach(([k, v]) => { if (v == null || v === 'auto') { if (k === 'wlite.theme.v1') store.del(k); } else store.set(k, v); });
     if (lk.at) store.set('wlite.lookat.v1', lk.at); } finally { lookRestoring = false; }
 }
-async function lookDbSave() { if (NU) return; try { if (!(window.claude && window.claude.use)) return; const db = await window.claude.use('db'), u = await window.claude.use('user'), id = u && u.id ? await u.id() : null; if (db && id) await db.doc('data/users/' + id + '/look').set(lookNow()); } catch (e) {} }
 const store = {
   get(k) { if (k in MEM) return MEM[k]; try { const v = lsGet(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
   set(k, v) { if (NU) { MEM[k] = v; return; }
-    const t = JSON.stringify(v); if (LOOK_KEYS.includes(k) && !lookRestoring && rawGet(k) !== t) lookStamp(); SESS[k] = t; try { localStorage.setItem(k, t); delete MEM[k]; } catch (e) { MEM[k] = v; } if (SNAP_KEYS.includes(k)) hsnapLater(); if (appSync.on && !appSync.quiet && SYNC_KEYS.includes(k)) saveFoodSet(); },
+    const t = JSON.stringify(v); if (LOOK_KEYS.includes(k) && !lookRestoring && rawGet(k) !== t) lookStamp(); SESS[k] = t; try { localStorage.setItem(k, t); delete MEM[k]; } catch (e) { MEM[k] = v; } if (appSync.on && !appSync.quiet && SYNC_KEYS.includes(k)) saveFoodSet(); },
   del(k) { if (NU) { MEM[k] = null; return; }
     if (LOOK_KEYS.includes(k) && !lookRestoring && rawGet(k) != null) lookStamp(); delete MEM[k]; delete SESS[k]; try { localStorage.removeItem(k); } catch (e) {} if (SYNC_KEYS.includes(k) && !appSync.quiet) fsDel.add(k); if (appSync.on && !appSync.quiet && SYNC_KEYS.includes(k)) saveFoodSet(); }
 };
-const SNAP_KEYS = [];
-let hsnapT = null, hsnapLast = '', hsnapRef = null;
 const hsnapSig = t => { let x = 5381; for (let i = 0; i < t.length; i++) x = (x * 33 + t.charCodeAt(i)) | 0; return t.length + ':' + x; };
-async function hsnapDoc() {
-  if (hsnapRef) return hsnapRef;
-  if (!(window.claude && window.claude.use)) return null;
-  const db = await window.claude.use('db'), u = await window.claude.use('user'), id = u && u.id ? await u.id() : null;
-  if (!db || !id) return null;
-  return (hsnapRef = db.doc('data/users/' + id + '/home'));
-}
-function hsnapLater() { clearTimeout(hsnapT); hsnapT = setTimeout(hsnapSave, 5000); }
-async function hsnapSave() { if (NU) return;
-  try {
-    const c = store.get('wlite.cache.v1'); if (!c || !c.ex) return;
-    const cut = (() => { const d = new Date(); d.setDate(d.getDate() - 35); return isoOf(d); })();
-    const food = (store.get('wlite.food.v1') || []).filter(x => x && x.iso >= cut), body = store.get('wlite.body.v1'), pl = store.get('wlite.plans.v1');
-    const snap = { v: 1, sheet: c.sheet || SHEET_ID, at: c.at || Date.now(), ex: c.ex, ar: (c.ar || []).slice(0, 500), food, body: Array.isArray(body) ? body.slice(0, 40) : null, plans: pl && pl.rows ? pl.rows : null,
-      look: { pal: store.get(K_PAL), style: store.get(K_STYLE), theme: store.get(K_THEME), icon: store.get(K_ICONP) } };
-    let txt = JSON.stringify(snap);
-    if (txt.length > 240000) { snap.ar = snap.ar.slice(0, 200); txt = JSON.stringify(snap); }
-    const cmp = JSON.stringify(Object.assign({}, snap, { at: 0 }));
-    if (cmp === hsnapLast || txt.length > 240000) return;
-    let sig = ''; try { sig = hsnapSig(cmp); if (localStorage.getItem('wlite.snapsig.v1') === sig) { hsnapLast = cmp; return; } } catch (e) {}
-    const ref = await hsnapDoc(); if (!ref) return;
-    await ref.set(snap); hsnapLast = cmp; S.snapAt = Date.now(); try { localStorage.setItem('wlite.snapsig.v1', sig); } catch (e) {}
-  } catch (e) {   }
-}
-async function hsnapLoad() {
-  try {
-    const ref = await hsnapDoc(); if (!ref) return;
-    const g = await ref.get(); if (!g.exists || S.loadedAt) return;
-    const d = g.data() || {}; if (!d.ex || (d.sheet || '') !== SHEET_ID) return;
-    setData(d.ex, d.ar || []); S.loadedAt = d.at; S.startFrom = 'saved';
-    if (!S.food.length && Array.isArray(d.food)) S.food = d.food.slice();
-    if (!S.body.length && Array.isArray(d.body)) S.body = bodyRowsFromSheet(d.body);
-    if (!S.wp.plans.length && Array.isArray(d.plans)) { const p = parsePlans(d.plans); S.wp.plans = p.plans; S.wp.favs = p.favs; S.wp.tpls = p.tpls; S.wp.tplSeen = p.tplSeen; }
-    hsnapLast = JSON.stringify(Object.assign({}, d, { at: 0 }));
-    if (!S.sync || S.sync.state !== 'ok') setSync('busy', 'Copy from ' + timeShort(d.at));
-    S.fastStart = true; render(); splashOff();
-  } catch (e) {   }
-}
 const LOGO_ORIG = (el => el ? el.getAttribute('data-orig') || el.getAttribute('src') : '')(document.querySelector('img.logo'));
 const PALS = [{ k: 'navy', n: 'Navy + Gold', b: '#14284b', g: '#d8b072' }, { k: 'ember', n: 'Soft ember', b: '#222222', g: '#d9774f' }, { k: 'blush', n: 'Blush', b: '#b85c7a', g: '#f7cfd8' }, { k: 'crimson', n: 'Crimson + Gold', b: '#8c1c22', g: '#d6a84e' }, { k: 'steel', n: 'Black + Silver', b: '#111214', g: '#c3c7cd' }, { k: 'forest', n: 'Forest + Mint', b: '#1e5b3e', g: '#c8e6a0' }, { k: 'violet', n: 'Blue + Purple', b: '#1f45c8', g: '#a07cff' }, { k: 'bgold', n: 'Black + Gold', b: '#151412', g: '#d8b072' }];
 const pad2 = n => String(n).padStart(2, '0');
@@ -4566,7 +4535,13 @@ function foodStart(f) {
   if (!PRIV_ID) { S.bodyState = 'none'; S.hmReads = 0; render(); return; }
   S.bodyState = 'wait'; render();
   outFlush();
-  Promise.allSettled([readBody(), readFood(), readQuick(), readFoodSet()]).then(() => { S.hmReads = 0; render(); });
+  Promise.allSettled([readBody(), readFood(), readQuick(), readFoodSet()]).then(() => { S.hmReads = 0; render(); trashCheck(); });
+}
+/* Ver 0.5: a Sheet in the Google Drive trash still takes entries until Google deletes it for good, so the app says so, once per opening */
+let trashAsked = false;
+function trashCheck() {
+  if (trashAsked || NU || missed) return; trashAsked = true;
+  gs('api_trashed').then(t => { if (t && !S.problem && !NU) { S.problem = { text: 'Your Google Sheet is in the trash in Google Drive and will be deleted after 30 days. Restore it there to keep your data.', retry: false }; render(); } }).catch(() => {});
 }
 async function foodSetupRun(kind, fn) {
   S.foodSetup = Object.assign(S.foodSetup || {}, { busy: kind, msg: '' }); render();
@@ -4590,7 +4565,6 @@ function clock12(ms) { const d = new Date(ms), h = d.getHours(); return ((h + 11
 let splashUp = true;
 function splashOff() {
   if (!splashUp) return;
-  if (S.lookWait) { S.lookPend = true; return; }
   if (window.__away > Date.now()) { setTimeout(splashOff, 150); return; } /* on the way to Google and back: the loading screen stays */
   if (window.__boot && window.__boot.was != null && !store.get(K_THEME) && window.__boot.was !== sysDark() && Date.now() < (S.lookHeld = S.lookHeld || Date.now() + 600)) { setTimeout(splashOff, 100); return; } /* Auto: the phone can report light first and dark a moment later */
   if (!store.get(K_THEME) && !LOOK_PV && sysDark() !== (document.documentElement.getAttribute('data-theme') === 'dark')) { applyTheme(); render(); }
@@ -4700,7 +4674,7 @@ async function readFoodSet() {
   if (!S.mcp || !PRIV_ID) return;
   const since = Date.now();
   let v; try { v = valuesOf(await call('get_values', { spreadsheetId: PRIV_ID, range: FS_RANGE })); fsTab = true; }
-  catch (e) { if (netErr(e)) return; const nt = /parse range|not found|no sheet|Requested entity/i.test(String((e && (e.message || e.code)) || '') + ' ' + codeText(e).text);
+  catch (e) { if (netErr(e)) { missed = true; return; } const nt = /parse range|not found|no sheet|Requested entity/i.test(String((e && (e.message || e.code)) || '') + ' ' + codeText(e).text);
     if (nt || ++fsTry > 4) { fsTab = false; appSyncReady(false); return; }
     setTimeout(() => readFoodSet(), 4000 * fsTry); return; }
   const week = {}, days = {}, mine = outOver('set', since).length > 0; let any = false, app = false; // mine: a change made here is still on its way, so it stays
@@ -4729,7 +4703,6 @@ async function readFoodSet() {
   if (any && !mine) { store.set(K_WEEK, week); store.set(K_CDAY, days); }
   appSync.quiet = false;
   if (app) { iconPreSync(); applyTheme(); applyPal(); applyStyle(); }
-  if (app && store.get(K_THEME)) lookDone();
   const flat = l => l.map(r => [0, 1, 2].map(i => String(r[i] == null ? '' : r[i]).replace(/^'/, '').trim()).join('\t')).join('\n').trim();
   appSyncReady(flat(fsRows()) !== flat(v));
   if (app || S.tab === 'food') render();
@@ -5130,7 +5103,8 @@ function addFoodManual() {
 }
 /* Ver 0.3v.32: food plan. The picked foods (S.est) belong to the day shown and are kept on the phone (and in the Food settings tab)
    until they are logged or removed, so a day's plan survives closing the app. fplanSync() runs at the start of every render. */
-const K_FPLAN = 'qsapp.fplan.v1';
+const K_FPLAN = 'wlite.fplan.v1';
+try { const o = localStorage.getItem('qsapp.fplan.v1'); if (o) { if (!localStorage.getItem(K_FPLAN)) localStorage.setItem(K_FPLAN, o); localStorage.removeItem('qsapp.fplan.v1'); } } catch (e) {} // its name before 0.5
 let fpDay = null, fpSig = '[]';
 function fpClean(xs) { return (xs || []).filter(x => x && (String(x.name || '').trim() || x.kcal || x.c || x.p || x.f)); }
 function fpWrite(all, day, sig) {
@@ -6652,7 +6626,7 @@ function chart(name, ctl) {
       '<text x="' + (W - R + 8) + '" y="' + (Y(v) + 4) + '" font-size="15" fill="var(--muted)">' + fmt(v) + '</text>';
   }
   const every = Math.ceil(ser.length / 6);
-  ser.forEach((d, i) => { if (i % every === 0 || i === ser.length - 1) {
+  ser.forEach((d, i) => { if (i === ser.length - 1 || (i % every === 0 && X(t(ser[ser.length - 1].iso)) - X(t(d.iso)) > 40)) {
     const md = usOf(d.iso).replace(/\/\d{4}$/, '');
     svg += '<text x="' + X(t(d.iso)) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + md + '</text>'; } });
   svg += chartFut(t(ser[ser.length - 1].iso), t1, X, T, H, B);
@@ -6670,21 +6644,20 @@ function chart(name, ctl) {
       bpts.forEach(([x, y]) => { svg += '<circle cx="' + x + '" cy="' + y + '" r="2.5" fill="var(--muted)"/>'; });
     } else bwNote = '<span>No body weight readings in this date range</span>';
   }
+  const pts = ser.map(d => [X(t(d.iso)), Y(d.top.weight)]), top = ser.map(d => splitReps(d.top.reps, farmer).join('/')), last = fmt(ser[ser.length - 1].top.weight) + ' ' + unit, lab = chartLabels(pts, top, last);
   ser.forEach(d => d.lighter.forEach(l => {
     const reps = splitReps(l.reps, farmer).join('/');
     const lx = X(t(d.iso));
     svg += '<circle class="c-pt" data-x="' + lx + '" cx="' + lx + '" cy="' + Y(l.weight) + '" r="4" fill="var(--lighter)"/>' +
-      (reps ? '<text class="c-pt" data-x="' + lx + '" x="' + (lx + 7) + '" y="' + (Y(l.weight) + 4) + '" font-size="11" fill="var(--lighter)">' + esc(reps) + '</text>' : '');
+      (lab.spot(lx + 7, Y(l.weight) + 4, reps, 11, true) ? '<text class="c-pt" data-x="' + lx + '" x="' + (lx + 7) + '" y="' + (Y(l.weight) + 4) + '" font-size="11" fill="var(--lighter)">' + esc(reps) + '</text>' : '');
   }));
-  const pts = ser.map(d => [X(t(d.iso)), Y(d.top.weight)]);
   svg += '<path class="c-line" d="' + smooth(pts) + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>';
   ser.forEach((d, i) => {
-    const [x, y] = pts[i]; const reps = splitReps(d.top.reps, farmer).join('/');
-    const up = i % 2 === 0;
+    const [x, y] = pts[i];
     svg += '<circle class="c-pt" data-x="' + x + '" cx="' + x + '" cy="' + y + '" r="5" fill="var(--gold)" stroke="var(--accent)" stroke-width="2"/>';
-    if (reps) svg += '<text class="c-pt" data-x="' + x + '" x="' + x + '" y="' + (up ? y - 10 : y + 18) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">' + esc(reps) + '</text>';
+    if (lab.ys[i]) svg += '<text class="c-pt" data-x="' + x + '" x="' + x + '" y="' + lab.ys[i] + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">' + esc(top[i]) + '</text>';
   });
-  svg += chartLast(pts[pts.length - 1], (ser.length - 1) % 2 === 0, fmt(ser[ser.length - 1].top.weight) + ' ' + unit, T, H - B);
+  svg += chartLast(pts[pts.length - 1], last);
   svg += '</svg>';
   const leg = '<div class="legend ch-leg">' + (cnt ? '<span><i style="background:var(--gold);box-shadow:0 0 0 2px var(--accent)"></i>Total reps that day (all sets added up)</span>' : '<span><i style="background:var(--gold);box-shadow:0 0 0 2px var(--accent)"></i>Heaviest set (' + unit + ')</span><span><i style="background:var(--lighter)"></i>Lighter sets</span>') +
     (bwOn ? '<span><i style="background:var(--muted)"></i>Body weight, 7-day avg (kg, left scale)</span>' : '') + bwNote +
@@ -6758,7 +6731,7 @@ function chartCount(name, ctl) {
     let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(bareName(name)) + ': weight pulled per day">';
     for (let v = y0; v <= y1 + 1e-9; v += step) svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)" stroke-width="1"/><text x="' + (W - R + 8) + '" y="' + (Y(v) + 4) + '" font-size="15" fill="var(--muted)">' + fmt(v) + '</text>';
     const every = Math.ceil(pts0.length / 6);
-    pts0.forEach((d, i) => { if (i % every === 0 || i === pts0.length - 1) svg += '<text x="' + X(t(d.iso)) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + usOf(d.iso).replace(/\/\d{4}$/, '') + '</text>'; });
+    pts0.forEach((d, i) => { if (i === pts0.length - 1 || (i % every === 0 && X(t(pts0[pts0.length - 1].iso)) - X(t(d.iso)) > 40)) svg += '<text x="' + X(t(d.iso)) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + usOf(d.iso).replace(/\/\d{4}$/, '') + '</text>'; });
     svg += chartFut(Math.max(t(pts0[pts0.length - 1].iso), ...ms.map(m => t(m.iso))), t1, X, T, H, B);
     if (goal) svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(goal) + '" y2="' + Y(goal) + '" stroke="var(--gold)" stroke-width="2" stroke-dasharray="7 5"/>';
     const pts = pts0.map(d => [X(t(d.iso)), Y(d.pulled)]), pre = d => gIso != null && d.iso < gIso;
@@ -6772,10 +6745,11 @@ function chartCount(name, ctl) {
           '<text class="ms-star" x="' + x + '" y="' + (T - 6) + '" text-anchor="middle" font-size="17" fill="var(--gold)">★</text>' + msThumb(m, x, right, H - B, uid + m.id) +
           '<text x="' + (right ? x - 12 : x + 12) + '" y="' + (T - 10) + '" text-anchor="' + (right ? 'end' : 'start') + '" font-size="11.5" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round">' + esc(m.title.length > 28 ? m.title.slice(0, 27) + '…' : m.title) + (m.url || msClip(m) ? ' ▶' : '') + '</text></g>'; }); }
     svg += '<path class="c-line" d="' + smooth(pts) + '" fill="none" stroke="' + stroke + '" stroke-width="2.5" stroke-linejoin="round"/>';
-    pts0.forEach((d, i) => { const [x, y] = pts[i], up = i % 2 === 0, g = pre(d);
+    const top = pts0.map(d => d.reps.join('/')), last = fmt(pts0[pts0.length - 1].pulled) + ' lbs', { ys } = chartLabels(pts, top, last);
+    pts0.forEach((d, i) => { const [x, y] = pts[i], g = pre(d);
       svg += '<circle class="c-pt' + (g ? '' : gIso != null ? ' c-shine' : '') + '" data-x="' + x + '" cx="' + x + '" cy="' + y + '" r="' + (g ? 4.5 : d.band === 0 ? 6.5 : 5) + '" fill="' + (g ? 'var(--ms-grey-f)' : 'var(--gold)') + '" stroke="' + (g ? 'var(--ms-grey)' : 'var(--accent)') + '" stroke-width="2"/>' +
-        '<text class="c-pt" data-x="' + x + '" x="' + x + '" y="' + (up ? y - 10 : y + 18) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + (g ? 'var(--muted)' : 'var(--ink)') + '">' + esc(d.reps.join('/')) + '</text>'; });
-    svg += chartLast(pts[pts.length - 1], (pts0.length - 1) % 2 === 0, fmt(pts0[pts0.length - 1].pulled) + ' lbs', T, H - B);
+        (ys[i] ? '<text class="c-pt" data-x="' + x + '" x="' + x + '" y="' + ys[i] + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="' + (g ? 'var(--muted)' : 'var(--ink)') + '">' + esc(top[i]) + '</text>' : ''); });
+    svg += chartLast(pts[pts.length - 1], last);
     { h += '<div class="legend pu-leg">' + (gIso != null ? '<span><i class="ms-gg"></i>With band</span><span><i class="ms-gi"></i>No band</span>' : '<span><i style="background:var(--gold);box-shadow:0 0 0 2px var(--accent)"></i>Lbs pulled</span>') + (goal ? '<span><i class="pu-dash"></i>Body weight ' + fmt(goal) + '</span>' : '') + '</div>' + '<p class="pu-note">Lbs pulled = body weight − band · numbers = reps</p>'; }
     h += '<div style="overflow-x:auto">' + svg + '</svg></div>';
   }
@@ -6783,9 +6757,19 @@ function chartCount(name, ctl) {
     '<span class="drl">' + (d.band == null ? 'Band –' : d.band > 0 ? 'Band ' + fmt(d.band) + ' lbs' : 'No band') + '</span>' })), 'Weight pulled, then the reps of each set (total).');
   return h;
 }
-function chartLast(pt, repsUp, txt, top, bot) {
-  const [x, y] = pt; let ty = repsUp ? y + 22 : y - 12; if (ty < top + 4) ty = y + 22; if (ty > bot - 2) ty = y - 12;
-  return '<text class="c-last" x="' + (x - 9) + '" y="' + ty + '" text-anchor="end" font-size="14" font-weight="700" fill="var(--accent)" paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round">' + esc(txt) + '</text>';
+function chartLast(pt, txt) { // right of the newest point, where the chart is empty
+  return '<text class="c-last" x="' + (pt[0] + 10) + '" y="' + (pt[1] + 5) + '" font-size="14" font-weight="700" fill="var(--accent)" paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round">' + esc(txt) + '</text>';
+}
+/* Ver 0.5: labels never sit on each other or on a point: the newest first, each above or below its point, or left out (the cards below have every number) */
+function chartSpots(pts) {
+  const put = pts.map(([x, y]) => [x - 4, x + 4, y - 4, y + 4]);
+  return (x, y, txt, fs, start) => { const w = txt.length * fs * .56, a = start ? x : x - w / 2, b = [a - 3, a + w + 3, y - fs * .75 - 1.5, y + 1.5];
+    if (!txt || put.some(p => b[0] < p[1] && b[1] > p[0] && b[2] < p[3] && b[3] > p[2])) return false; put.push(b); return true; };
+}
+function chartLabels(pts, txts, last) { // each label's y, or 0 = left out; last = the text of the newest weight
+  const spot = chartSpots(pts), n = pts.length - 1, ys = []; spot(pts[n][0] + 10, pts[n][1] + 5, last, 14, true);
+  for (let i = n; i >= 0; i--) { const [x, y] = pts[i]; ys[i] = (i % 2 ? [y + 18, y - 10] : [y - 10, y + 18]).find(v => spot(x, v, txts[i], 11.5)) || 0; }
+  return { ys, spot };
 }
 let chAnimTab = '', chAnimSeen = new Set(), msUid = 0;
 function bezEase(x1, y1, x2, y2) {
@@ -7718,7 +7702,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home: swiping up or down on the body part letters switches between them and the names of the most trained body parts, up to four; a tap still opens the summary, which shows the same look. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Code tidy: code the Add food page no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens. Swiping up or down on the last workout shows body part names."], ["Bug fixes", "Improved loading and display."]]],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home: swiping up or down on the body part letters switches between them and the names of the most trained body parts, up to four; a tap still opens the summary, which shows the same look. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Progress: the labels on the chart no longer overlap, and the newest weight is beside its point. Home: on short phones, Start workout no longer covers the last workout. Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too. Google Drive: a warning shows when the Sheet is in the trash. Code tidy: code that was no longer used was removed. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface", "Updated Add food and exercise selection screens. Swiping up or down on the last workout shows body part names."], ["Bug fixes", "Improved loading and display."]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -7955,8 +7939,6 @@ const APP_VERSIONS = [
   ['0.1a', '11012026', 'Bigger tab labels (four tabs now). Owner only: tap the logo or Settings > Full version to open the full claude.ai app (removed in 0.1b).'],
   ['0.1', '11012026', 'First version of Workout Lite: runs on Google Apps Script without Claude. Today, Progress, Library and Settings from QS Workout Ver 0.1g; each person signs in with Google and saves to their own Sheet.']
 ];
-const VER_URL = 'versions.json?v=' + APP_VERSIONS[0][0];
-let VER_OLD = null;
 const USAGE_URL = 'https://script.google.com/macros/s/AKfycbwH9SUdnU6dRsg8lBv6eLE70UkMuvODb5ZIoySOGUjAF3ZOqkTyT12mAMDQwOcMxwW1/exec';
 const K_PING = 'wlite.ping.v1';
 function usagePing() {
@@ -8021,8 +8003,7 @@ async function delEverything() {
   try {
     await withTimeout(gs('api_deleteAll'), SAVE_TIMEOUT);
   } catch (err) { S.delAll = { err: 'Nothing was deleted: ' + (err && err.code ? codeText(err).text : (err && err.message) || 'Google Drive did not answer.') }; render(); return; }
-  try { const r = await hsnapDoc(); if (r) { if (r.delete) await r.delete(); else if (r.set) await r.set({ v: 0, deleted: Date.now() }); } } catch (e) {}
-  appSync.quiet = true; clearTimeout(draftTimer); clearTimeout(hsnapT);
+  appSync.quiet = true; clearTimeout(draftTimer);
   const gone = k => (k.indexOf('wlite.') === 0 || k.indexOf('wweb.') === 0) && k !== 'wweb.token.v1' && k !== 'wweb.email.v1';
   try { Object.keys(localStorage).filter(gone).forEach(k => localStorage.removeItem(k)); } catch (e) {}
   try { Object.keys(sessionStorage).filter(gone).forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
@@ -9111,7 +9092,7 @@ function viewSettings() {
     '<p class="hint">Signing out removes your data from this phone only; everything stays in your Google Drive.</p></div>';
   h += smpSection();
   h += '<p class="section-h">About</p><div class="panel about"><div class="subcard"><p class="sub-h">Version</p><p class="ver"><b>Ver ' + esc(v) + '</b> · ' + esc(d) + '</p>' +
-    '<p class="hint">This start: ' + ({ phone: 'from the copy on this phone', saved: 'from the saved copy (this phone had none)' }[S.startFrom] || 'waited for Google Sheets (no copy yet)') + (S.snapAt ? ' · saved copy updated ' + timeShort(S.snapAt) : '') + '</p>' +
+    '<p class="hint">This start: ' + (S.startFrom ? 'from the copy on this phone' : 'waited for Google Sheets (no copy yet)') + '</p>' +
     (() => { let l = null; try { l = JSON.parse(localStorage.getItem('wlite.lostlog.v1') || 'null'); } catch (e) {} return l && l.at ? '<p class="hint">Phone storage lost ' + l.keys.length + ' setting' + (l.keys.length > 1 ? 's' : '') + ' while the app was open (put back ' + esc(timeShort(l.at)) + '): ' + esc(l.keys.map(k => k.replace(/^wlite\.|\.v\d+$/g, '')).join(', ')) + '</p>' : ''; })() +
     (window.__liteSrc ? '<p class="hint">' + (window.__liteSrc === 'github' ? 'Page loaded from GitHub (updates on its own).' : 'GitHub could not be reached: using the built-in copy of the page.') + '</p>' : '') +
     '<p class="hint">Latest updates</p><ul class="verlist recent" translate="no">' + APP_VERSIONS.slice(0, 2).map(([a, b, c]) => '<li><b>' + esc(a) + '</b> · ' + esc(b) + ' — ' + esc(c) + '</li>').join('') + '</ul>' +
@@ -9174,7 +9155,7 @@ function readFoodSheet() { gs('api_foodGet').then(foodStart).catch(e => { missed
 function connect(first) {
   if (missed && !first && !linkLost && !linking && !NU && window.__wweb.token() && navigator.onLine !== false) {
     missed = false; if (S.wp.state === 'err') readPlans();
-    if (!S.foodSheet || S.foodSheet.error) readFoodSheet(); else if (PRIV_ID) { readBody(); readFood(); readQuick(); }
+    if (!S.foodSheet || S.foodSheet.error) readFoodSheet(); else if (PRIV_ID) { readBody(); readFood(); readQuick(); if (!appSync.on) readFoodSet(); }
     return;
   }
   if (linking || (!first && (!linkLost || NU || !window.__wweb.token() || navigator.onLine === false))) return;
@@ -10077,14 +10058,6 @@ const ACTIONS = {
   'close-pic'(b, it, e, act) { $('#lightbox').hidden = true; S.lightboxId = null; },
 
   'fd-go'(b, it, e, act) { S.foodDay = b.dataset.iso; render(); },
-  'ver-all'(b) {
-    if (S.verAll === 'open') { S.verAll = null; render(); return; }
-    if (VER_OLD) { S.verAll = 'open'; render(); return; }
-    S.verAll = 'load'; render();
-    fetch(VER_URL).then(r => { if (!r.ok) throw new Error('history ' + r.status); return r.json(); })
-      .then(a => { if (!Array.isArray(a)) throw new Error('history'); VER_OLD = a; S.verAll = 'open'; render(); })
-      .catch(() => { S.verAll = 'err'; render(); });
-  },
   'fkey'(b) { S.fkeyOpen = !S.fkeyOpen; b.setAttribute('aria-expanded', S.fkeyOpen); const k = b.nextElementSibling; if (k) k.classList.toggle('open', S.fkeyOpen); },
   'fd-today'(b, it, e, act) { S.foodDay = todayIso(); render(); },
   'flog-open'(b, it, e, act) { S.flogPage = true; render(); window.scrollTo(0, 0); pageAnim('in'); },
@@ -10935,26 +10908,14 @@ function playSplash(fresh) {
 { const autoLook = fade => { if (store.get(K_THEME) || LOOK_PV || document.hidden || sysDark() === (document.documentElement.getAttribute('data-theme') === 'dark')) return; const go = () => { applyTheme(); render(); }; if (fade) themeSwap(go); else go(); };
   let t = 0; try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { clearTimeout(t); if (splashUp) autoLook(false); else t = setTimeout(() => autoLook(true), 250); }); } catch (e) {}
   document.addEventListener('visibilitychange', () => { if (!document.hidden) autoLook(false); }); }
-const lookLost = (() => { let sp = null; try { sp = JSON.parse(localStorage.getItem(K_SPLASH) || 'null'); } catch (e) { sp = null; }
-  if (!sp) return true;
-  const k = sp.k || {};
+{ let sp = null; try { sp = JSON.parse(localStorage.getItem(K_SPLASH) || 'null'); } catch (e) { sp = null; }
+  const k = sp && sp.k || {};
   if ((k.at || 0) > (store.get(K_LOOKAT) || 0)) lookPut(k);
   else { lookRestoring = true; try {
     if (store.get(K_PAL) == null && k.pal) store.set(K_PAL, k.pal);
     if (store.get(K_STYLE) == null && k.style) store.set(K_STYLE, k.style);
     if (store.get(K_THEME) == null && k.theme) store.set(K_THEME, k.theme);
-    if (store.get(K_ICONP) == null && k.icon) store.set(K_ICONP, k.icon); } finally { lookRestoring = false; } }
-  return false; })();
-if (lookLost) { S.lookWait = Date.now(); setTimeout(() => lookDone(), 5000); }
-function lookDone() { if (!S.lookWait) return; S.lookWait = 0; if (S.lookPend) { S.lookPend = false; splashOff(); } }
-async function lookLoad() {
-  try { let lk = null;
-    try { const db = await window.claude.use('db'), u = await window.claude.use('user'), id = u && u.id ? await u.id() : null; if (db && id) { const g = await db.doc('data/users/' + id + '/look').get(); if (g && g.exists) lk = g.data(); } } catch (e) {}
-    if (!lk) { const ref = await hsnapDoc(); const g = ref ? await ref.get() : null; lk = g && g.exists ? (g.data() || {}).look : null; }
-    if (lk && (lk.at || 0) >= (store.get(K_LOOKAT) || 0) && !(store.get(K_LOOKAT) && !lk.at)) { lookPut(lk); iconPreSync(); applyLook(); render(); }
-  } catch (e) {}
-  lookDone();
-}
+    if (store.get(K_ICONP) == null && k.icon) store.set(K_ICONP, k.icon); } finally { lookRestoring = false; } } }
 applyTheme(); { const b = document.getElementById('bootBg'); if (b) b.remove(); }
 function palOf() { const k = LOOK_PV && LOOK_PV.pal ? LOOK_PV.pal : store.get(K_PAL); return PALS.find(p => p.k === k) || PALS[0]; }
 let LOGO_SVG = null;
@@ -11151,9 +11112,8 @@ if (cache && cache.ex) {
 const fastStart = S.fastStart = !!(cache && cache.ex && S.exercises && S.exercises.length);
 const tm = store.get(K_TIMER); if (tm && tm.end > Date.now() - 60000) { T.end = tm.end; T.total = tm.total; runTimer(); } else renderTimer();
 render();
-if (lookLost) lookLoad();
 S.hmReads = performance.now() + 8000; /* start reads: Home waits for them before it changes (hmPut) */
-if (fastStart) { S.startFrom = 'phone'; requestAnimationFrame(() => requestAnimationFrame(splashOff)); }     else hsnapLoad();
+if (fastStart) { S.startFrom = 'phone'; requestAnimationFrame(() => requestAnimationFrame(splashOff)); }
 connect(true);
 })();
 </script>
