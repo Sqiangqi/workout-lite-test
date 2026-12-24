@@ -19,5 +19,5 @@ self.addEventListener('fetch', e => {
   if (page) {
     const now = fresh(PAGE.href); e.waitUntil(now.catch(() => {}));
     e.respondWith(e.request.mode === 'navigate' ? caches.match(PAGE.href).then(r => r || now) : now);
-  } else if (u.pathname === PICS.pathname) e.respondWith(caches.match(u.href).then(r => r || fresh(u.href)));
+  } else if (u.pathname === PICS.pathname) e.respondWith(caches.match(u.href).then(r => r || fresh(u.href).catch(x => caches.match(u.href, { ignoreSearch: true }).then(o => { if (o) return o; throw x; })))); // offline right after an update: the older pictures
 });
