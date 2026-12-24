@@ -295,9 +295,9 @@ body.lib #view > .lx-split { flex: 1 1 0; min-height: 240px; margin: 0 -16px; bo
 .lx-left > .fa-tab.ic { flex: none; padding: 9px 4px 8px; font-size: 12px; }
 .lx-left > .fa-acts { flex: none; }
 .lx-left .fa-tab.fa-act { padding: 8px 0; font-size: 11.5px; white-space: nowrap; }
-.lx-sec { --sc: var(--muted); display: flex; flex-direction: column; flex: var(--n) 0 auto; max-height: calc(var(--n) * 46px); overflow: hidden; border: 1px solid color-mix(in srgb, var(--sc) 34%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--sc) 9%, var(--bg)); }
+.lx-sec { --sc: var(--muted); display: flex; flex-direction: column; flex: var(--n) 0 auto; max-height: calc(var(--n) * 32px + 2px); overflow: hidden; border: 1px solid color-mix(in srgb, var(--sc) 34%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--sc) 9%, var(--bg)); }
 .lx-sec.mv { --sc: var(--pal-g, var(--gold)); border-color: color-mix(in srgb, var(--sc) 55%, transparent); background: color-mix(in srgb, var(--sc) 17%, var(--bg)); }
-.lx-tab { position: relative; flex: 1 0 28px; padding: 0 3px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.lx-tab { position: relative; flex: 1 0 25px; padding: 0 3px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .lx-tab.on { background: var(--surface); color: var(--accent); }
 .lx-tab.on::before { content: ''; position: absolute; left: 0; top: 5px; bottom: 5px; width: 4px; border-radius: 0 3px 3px 0; background: var(--pal-g, var(--gold)); }
 .lx-col .srch { flex: none; margin: 0; }
@@ -939,6 +939,7 @@ html.framed, html.framed body { overscroll-behavior-y: none; }
 /* Ver 0.3v.22: bottom of the app cut off by the screen: lift the bar and sheets by --vp-cut (set from #vpProbe) */
 html.vpcut { --dock-pad: calc(max(30px, calc(env(safe-area-inset-bottom, 0px) + 8px)) + var(--vp-cut, 0px)); }
 html.vpcut:not(.sheet-kb) .sheet-bg { bottom: var(--vp-cut, 0px); }
+html.vpcut :is(.twheel, .wname, .mt, .wk-bin) { margin-bottom: var(--vp-cut, 0px); }
 .wp-grps { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .wp-grps::-webkit-scrollbar { display: none; }
 .wp-grp { flex: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
@@ -1058,6 +1059,9 @@ html:root:not([data-theme="dark"]) #view .card.focus .fx-row .add-set { border: 
 .ad-bd { display: grid; grid-template-columns: 84px 1fr; min-height: 0; }
 .ad-rail { overflow-y: auto; scrollbar-width: none; padding: 4px 0 calc(16px + env(safe-area-inset-bottom, 0px)); border-right: 1px solid var(--line); background: var(--bg); }
 .ad-rail::-webkit-scrollbar { display: none; }
+.ad-left { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom, 0px); } .ad-left > .ad-rail { flex: 1 1 0; min-height: 0; border-right: 0; padding-bottom: 8px; } .ad-left > .fa-acts { flex: none; } .ad-left .fa-act { font-size: 11.5px; white-space: nowrap; }
+.ad-left .ad-tab:not(.srch) { padding-block: 8px; }
+.ad-new { display: block; margin: 14px auto 0; max-width: 100%; }
 .ad-tab { position: relative; display: grid; justify-items: center; gap: 3px; width: 100%; border: 0; background: none; padding: 14px 4px 13px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.15; cursor: pointer; }
 .ad-tab.srch { border-bottom: 1px solid var(--line); margin-bottom: 4px; }
 .ad-tab.on { background: var(--surface); color: var(--ink); }
@@ -1071,6 +1075,7 @@ html:root:not([data-theme="dark"]) #view .card.focus .fx-row .add-set { border: 
 .ad-sec { margin: 12px 2px 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
 .ad-row { display: grid; grid-template-columns: 70px 1fr 38px; gap: 10px; align-items: center; padding: 7px 2px; border-bottom: 1px solid var(--line); }
 .ad-th { width: 70px; height: 47px; border-radius: 10px; overflow: hidden; background: var(--bg); display: grid; place-items: center; }
+.ad-th { position: relative; } .ad-th .star { position: absolute; top: 0; left: 0; width: 34px; height: 34px; padding: 5px 0 0 6px; display: grid; place-items: start; font-size: 17px; } .ad-th .star:not(.on) { color: var(--muted); } .ad-th > svg text:not(:last-child) { transform: translateY(36px); }
 .ad-th img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .ad-nm { display: grid; line-height: 1.2; }
 .ad-nm b { font-size: 15px; font-weight: 650; }
@@ -1363,7 +1368,7 @@ html:not(.sheet-kb) .sheet-bg > .ad-sheet { max-height: calc(100% - env(safe-are
 .pk-top .wb-dn { min-height: 42px; background: var(--bg); }
 .pk .ad-bd, .pk .ad-pane { min-width: 0; }
 .pk .ad-rail { padding-bottom: 8px; } .pk .ad-pane { padding-bottom: 12px; }
-.pk .ad-tab { padding-block: 10px; }
+.pk .ad-tab { padding-block: 10px; } .pk .ad-tab:not(.srch) { padding-block: 8px; }
 .pk .ad-tab.mv { color: color-mix(in srgb, var(--pal-g, var(--gold)) 55%, var(--ink)); }
 .pk .ad-tab.mv + .ad-tab:not(.mv) { border-top: 1px solid var(--line); }
 .pk .ad-row { cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -3922,6 +3927,7 @@ I18N.load({"Recent": "最近", "Type a food, in English or Chinese.": "输入食
 I18N.load({"Not here? Enter it myself": "找不到？自己输入"});
 I18N.load({"Not here? Enter it myself": "ليس هنا؟ أدخله بنفسي"}, 'ar');
 I18N.load({"Recent": "الأخيرة", "Type a food, in English or Chinese.": "اكتب اسم طعام بالإنجليزية أو الصينية.", "No food matches.": "لا يوجد طعام مطابق.", "Not here? Describe it": "ليس هنا؟ صِفه", "Foods you add from your list show up here.": "تظهر هنا الأطعمة التي تضيفها من قائمتك.", "No foods here yet.": "لا توجد أطعمة هنا بعد.", "One less": "حصة أقل", "One more": "حصة أكثر", "1 piece": "قطعة واحدة"}, 'ar');
+I18N.load({"My own": "我添加的", "Favorites": "收藏", "Tap the star on an exercise to keep it here.": "点动作上的星星，就会收进这里。"}, "zh"); I18N.load({"My own": "إضافاتي", "Favorites": "المفضلة", "Tap the star on an exercise to keep it here.": "اضغط على النجمة بجانب التمرين ليظهر هنا."}, "ar");
 I18N.load({"New exercise": "新动作", "Your exercises": "我的动作", "Not in your list": "不在你的列表里", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "输入名字，中英文都可以。空格和连字符不影响。", "No exercise matches.": "没有匹配的动作。", "None of your exercises work this muscle yet.": "你的动作里还没有练这块肌肉的。", "* is in today": "*已在今天", "Add *": "添加*", "* is already in today.": "*已经在今天的训练里了。", "* added to your list and to today.": "*已加入你的列表和今天的训练。", "Forearms": "前臂"});
 I18N.load({"What to record": "记录什么", "weight + reps": "重量 + 次数", "bands + reps": "弹力带 + 次数", "min": "分钟", "sec": "秒", "Body part": "身体部位", "(optional)": "（可不选）", "Request an animation": "申请动画", "Animation request added": "已添加动画申请", "Add a screenshot or picture": "添加截图或图片", "How is it done? A link also works.": "这个动作怎么做？也可以贴链接。", "Add request": "添加申请", "Remove request": "取消申请"});
 I18N.load({"New exercise": "تمرين جديد", "Your exercises": "تماريني", "Not in your list": "ليس في قائمتك", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "اكتب اسمًا بالإنجليزية أو الصينية. المسافات والشرطات لا تهم.", "No exercise matches.": "لا يوجد تمرين مطابق.", "None of your exercises work this muscle yet.": "لا يوجد بعد في تمارينك ما يمرّن هذه العضلة.", "* is in today": "* موجود في تمرين اليوم", "Add *": "أضف *", "* is already in today.": "* موجود بالفعل في تمرين اليوم.", "* added to your list and to today.": "أُضيف * إلى قائمتك وإلى تمرين اليوم.", "Forearms": "الساعدان"}, 'ar');
@@ -6262,7 +6268,15 @@ function viewToday() {
    prefilled; once added to the list it also goes into today). Opens on Search if Search was used last (wlite.addtab.v1),
    otherwise on the muscle today's exercises work most. Replaces the A-Z list. */
 const AD_TABS = [['Chest', 'Chest'], ['Back', 'Back'], ['Shoulders', 'Shoulders'], ['Biceps', 'Biceps'], ['Triceps', 'Triceps'], ['Forearms & grip', 'Forearms'], ['Core', 'Core'], ['Legs', 'Legs'], ['Cardio', 'Cardio']];
-function adTabs() { return adOwn().some(e => groupsOf(e).includes('Other')) ? AD_TABS.concat([['Other', 'Other']]) : AD_TABS; }
+/* Own exercises: names the app does not know, so not from the starter list, the suggested names or the pictures. EX_MORE has the known names that are not in SH_EX or NX_COMMON. Nothing is saved for it */
+const EX_MORE = 'Dumbbell Pullover|Incline Bench Rear Delt Raise|Decline Medicine Ball Sit-Up|Dumbbell Preacher Curl|Cable Straight-Arm Pulldown|Low-to-High Cable Chest Fly|Cable Serratus Punch|Elliptical';
+const exK = n => exKey(n).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).map(w => w.replace(/sses$/, 'ss').replace(/(es|e|s)$/, '')).join('');
+let exBase = null;
+const FAV_TIP = 'Tap the star on an exercise to keep it here.';
+function exOwn(e) { exBase = exBase || new Set(SH_EX.concat(NX_COMMON.map(c => c[0]), EX_MORE.split('|')).map(exK)); return e.mine !== false && !NOT_EX.test(e.name) && !/^warm.?up$/i.test(bareName(e.name)) && !exBase.has(exK(e.name)); }
+function inGrp(e, g) { return g === 'Fav' ? isFav(e.name) : g === 'Mine' ? exOwn(e) : groupsOf(e).includes(g); }
+function adTabs() { return [['Fav', 'Favorites']].concat(adOwn().some(exOwn) ? [['Mine', 'My own']] : []).concat(adTabs0()); }
+function adTabs0() { return adOwn().some(e => groupsOf(e).includes('Other')) ? AD_TABS.concat([['Other', 'Other']]) : AD_TABS; }
 const K_ADT = 'wlite.addtab.v1';
 const AD_SRCH = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function adStart() {
@@ -6276,7 +6290,7 @@ function adCommon() { return []; } /* web: Add an exercise lists only your own e
 function adRow(n, sub, common, still) {
   const inT = !!(S.draft && S.draft.items.some(x => x.name === n));
   const act = inT ? 'ad-in' : common ? 'ad-common' : 'add-ex', lab = inT ? T_('* is in today').replace('*', bareName(n)) : T_('Add *').replace('*', bareName(n));
-  return '<div class="ad-row" data-q="' + esc(bothNames(n) + (/^warm.?up$/i.test(bareName(n)) ? ' ' + bothNames('Treadmill') : '')) + '"><span class="ad-th">' + tdImg(n, still) + '</span><span class="ad-nm"><b>' + esc(bareName(n)) + '</b>' + (common ? '<em>Not in your list</em>' : sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+  return '<div class="ad-row" data-q="' + esc(bothNames(n) + (/^warm.?up$/i.test(bareName(n)) ? ' ' + bothNames('Treadmill') : '')) + '"><span class="ad-th">' + tdImg(n, still) + (common || /^warm.?up$/i.test(bareName(n)) ? '' : starBtn(n)) + '</span><span class="ad-nm"><b>' + esc(bareName(n)) + '</b>' + (common ? '<em>Not in your list</em>' : sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
     '<button class="ad-add' + (inT ? ' in' : common ? ' pls' : '') + '" data-act="' + act + '" data-name="' + esc(n) + '" aria-label="' + esc(lab) + '">' + (inT ? '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '+') + '</button></div>';
 }
 function adPane() {
@@ -6284,15 +6298,15 @@ function adPane() {
     const own = adOwn(), com = adCommon();
     return '<div class="ad-sb">' + searchBox('adQ', S.adQ || '', 'Search exercises') + '</div><p class="ad-hint">Type a name, in English or Chinese. Spaces and dashes don\'t matter.</p>' +
       '<div class="ad-sec" data-sec="own">Your exercises</div>' + adWu() + own.map(e => adRow(e.name, e.muscle || '', false, true)).join('') +
-      (com.length ? '<div class="ad-sec" data-sec="com">Not in your list</div>' : '') + com.map(c => adRow(c[0], c[2], true, true)).join('') + '<p class="ad-none" hidden>No exercise matches.</p>';
+      (com.length ? '<div class="ad-sec" data-sec="com">Not in your list</div>' : '') + com.map(c => adRow(c[0], c[2], true, true)).join('') + '<div class="ad-none" hidden><p>No exercise matches.</p><button class="btn primary ad-new" data-act="ad-new">New exercise</button></div>';
   }
-  const tabs = adTabs(), t = tabs.find(x => x[0] === S.adTab) || tabs[0], L = adOwn().filter(e => groupsOf(e).includes(t[0]));
-  return '<div class="ad-t">' + esc(t[1]) + '</div>' + (t[0] === 'Cardio' ? adWu() : '') + (L.length ? L.map(e => adRow(e.name, e.muscle || '', false, false)).join('') : t[0] === 'Cardio' && adWu() ? '' : '<p class="ad-none">None of your exercises work this muscle yet.</p>');
+  const tabs = adTabs(), t = tabs.find(x => x[0] === S.adTab) || tabs.find(x => x[0] === 'Chest'), L = adOwn().filter(e => inGrp(e, t[0]));
+  return '<div class="ad-t">' + esc(t[1]) + '</div>' + (t[0] === 'Cardio' ? adWu() : '') + (L.length ? L.map(e => adRow(e.name, e.muscle || '', false, false)).join('') : t[0] === 'Cardio' && adWu() ? '' : '<p class="ad-none">' + (t[0] === 'Fav' ? FAV_TIP : 'None of your exercises work this muscle yet.') + '</p>');
 }
 function adSheet() {
   const tab = (k, lab, ic) => '<button class="ad-tab' + (ic ? ' srch' : '') + (S.adTab === k ? ' on' : '') + '" role="tab" aria-selected="' + (S.adTab === k) + '" data-act="ad-tab" data-k="' + esc(k) + '">' + (ic || '') + esc(lab) + '</button>';
   return '<div class="sheet-bg" data-act="add-close"><div class="sheet ad-sheet" role="dialog" aria-label="Add an exercise" data-act="noop"><div class="sheet-h"><b>Add an exercise</b><button class="btn sm" data-act="add-close">Close</button></div>' +
-    '<div class="ad-bd"><div class="ad-rail" role="tablist">' + tab('search', 'Search', AD_SRCH) + adTabs().map(([k, l]) => tab(k, l)).join('') + '</div><div class="ad-pane" id="adPane">' + adPane() + '</div></div></div></div>';
+    '<div class="ad-bd"><div class="ad-left"><div class="ad-rail" role="tablist">' + tab('search', 'Search', AD_SRCH) + adTabs().map(([k, l]) => tab(k, l)).join('') + '</div><div class="fa-acts"><button class="fa-tab fa-act" data-act="ad-new">' + FA_IC.add + '<span>New exercise</span></button></div></div><div class="ad-pane" id="adPane">' + adPane() + '</div></div></div></div>';
 }
 function adFilter() {
   const p = document.getElementById('adPane'); if (!p || S.adTab !== 'search') return;
@@ -7663,14 +7677,14 @@ function bodyMap(list, sel, act, plus, sides) {
 }
 /* Ver 0.3w.3: Library = search + dropdown, a column of group tabs (Push, Pull, then muscles A-Z), a wide muscle figure
    zoomed to the picked exercise, and square picture cards (two per row) that scroll on their own. */
-function lxLab(g) { return g === 'Forearms & grip' ? 'Forearms' : g; }
+function lxLab(g) { return g === 'Fav' ? 'Favorites' : g === 'Mine' ? 'My own' : g === 'Forearms & grip' ? 'Forearms' : g; }
 function lxAll() { return pickable().filter((e, i, a) => a.findIndex(x => x.name === e.name) === i && !/warm.?up/i.test(e.name)); }
 function lxGroups(list) {
   const all = new Set([].concat(...list.map(groupsOf)));
-  return ['Push', 'Pull'].filter(g => all.has(g)).concat([...all].filter(g => g !== 'Push' && g !== 'Pull').sort((a, b) => (a === 'Other') - (b === 'Other') || nmCmpT(nmZ(lxLab(a)), nmZ(lxLab(b)))));
+  return ['Fav'].concat(list.some(exOwn) ? ['Mine'] : []).concat(['Push', 'Pull'].filter(g => all.has(g)), [...all].filter(g => g !== 'Push' && g !== 'Pull').sort((a, b) => (a === 'Other') - (b === 'Other') || nmCmpT(nmZ(lxLab(a)), nmZ(lxLab(b)))));
 }
 function lxByName(a, b) { return nmCmp(a.name, b.name); }
-function lxItems(g, list) { return list.filter(e => groupsOf(e).includes(g)).sort(lxByName); }
+function lxItems(g, list) { return list.filter(e => inGrp(e, g)).sort(lxByName); }
 function lxPolyArea(p) { const n = p.split(' ').map(Number); let a = 0; for (let i = 0; i < n.length; i += 2) { const j = (i + 2) % n.length; a += n[i] * n[j + 1] - n[j] * n[i + 1]; } return Math.abs(a) / 2; }
 const LX_BOX = [255, 140];
 function lxZoom(ms, side, e) {
@@ -7684,7 +7698,7 @@ function lxZoom(ms, side, e) {
   return { side, vb: [cx - w / 2, cy - h / 2, w, h].map(v => Math.round(v * 10) / 10) };
 }
 function lxFig(e) {
-  if (!e) return '<div class="lx-fig-box lx-empty">No exercises here.</div>';
+  if (!e) return '<div class="lx-fig-box lx-empty">' + (S.libGrp === 'Fav' && !S.lxFind ? FAV_TIP : 'No exercises here.') + '</div>';
   const ms = lmMuscles(e), z = lxZoom(ms, S.lxSideFor === e.name ? S.lxSide : '', e);
   S.lxZ = z;
   const vb = (S.lxVb && S.lxVbSide === z.side ? S.lxVb : z.vb).join(' ');
@@ -7697,12 +7711,12 @@ function viewLibrary() {
   let h = problemBox();
   if (!S.exercises.length) return h + '<div class="empty">Waiting for the exercise list from the Google Sheet.</div>';
   const list = lxAll(), groups = lxGroups(list);
-  if (!groups.includes(S.libGrp)) S.libGrp = groups.find(g => g !== 'Push' && g !== 'Pull') || groups[0];
+  if (!groups.includes(S.libGrp)) S.libGrp = groups.find(g => g !== 'Fav' && g !== 'Mine' && g !== 'Push' && g !== 'Pull') || groups[0];
   const items = S.lxFind ? list.slice().sort(lxByName) : lxItems(S.libGrp, list);
   if (!S.lxFind && !items.some(x => x.name === S.lxSel)) S.lxSel = items.length ? items[0].name : '';
   h += tidyCard();
   h += '<div class="lx-split" id="lxSplit"><div class="lx-left"><button class="fa-tab ic' + (S.lxFind ? ' on' : '') + '" aria-pressed="' + !!S.lxFind + '" data-act="lx-find">' + FA_IC.search + 'Search</button><div class="lx-rail" role="group" aria-label="Exercise groups">' +
-    [['mv', groups.filter(g => g === 'Push' || g === 'Pull')], ['ms', groups.filter(g => g !== 'Push' && g !== 'Pull')]].filter(x => x[1].length).map(([c, gs]) => '<div class="lx-sec ' + c + '" style="--n:' + gs.length + '">' + gs.map(g => { const on = g === S.libGrp && !S.lxFind;
+    [['me', groups.filter(g => g === 'Fav' || g === 'Mine')], ['mv', groups.filter(g => g === 'Push' || g === 'Pull')], ['ms', groups.filter(g => g !== 'Fav' && g !== 'Mine' && g !== 'Push' && g !== 'Pull')]].filter(x => x[1].length).map(([c, gs]) => '<div class="lx-sec ' + c + '" style="--n:' + gs.length + '">' + gs.map(g => { const on = g === S.libGrp && !S.lxFind;
       return '<button class="lx-tab' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="lx-grp" data-k="' + esc(g) + '">' + esc(lxLab(g)) + '</button>'; }).join('') + '</div>').join('') +
     '</div><div class="fa-acts"><button class="fa-tab fa-act" data-act="nx-open">' + FA_IC.add + '<span>New exercise</span></button><button class="fa-tab fa-act" data-act="lx-all" aria-haspopup="listbox">' + FA_IC.all + '<span>Full list</span></button></div></div><div class="lx-col">' +
     (S.lxFind ? searchBox('libQ', S.libQ || '', 'Search exercises or muscles') : lxFig(items.find(x => x.name === S.lxSel))) + '<div class="lx-list" id="lxList">' + items.map(x => { const u = exImg(x.name);
@@ -7839,7 +7853,7 @@ function addExSheet() {
     '<div class="nx-g">' + NX_PARTS.map(m => chip('nx-part', m, f.parts.includes(m))).join('') + '</div></div>' +
     '<button class="btn nx-rb" data-act="nx-req"' + (busy ? ' disabled' : '') + '>' + (added ? mark(true) + '<span>Animation request added</span>' : 'Request an animation') + '</button>' +
     '</div>' +
-    '<div class="nxfoot"><button class="btn primary" data-act="nx-save"' + (busy || !S.mcp ? ' disabled' : '') + '>' + (busy ? 'Adding…' : 'Add to the list') + '</button></div></div></div>' +
+    '<div class="nxfoot"><button class="btn primary" data-act="nx-save"' + (busy || !S.mcp ? ' disabled' : '') + '>' + (busy ? 'Adding…' : S.newExToday ? 'Add to today' : 'Add to the list') + '</button></div></div></div>' +
     (S.nxReq ? '<div class="sheet-bg nx-pop" data-act="nx-req-x"><div class="sheet nx-card" role="dialog" aria-label="Request an animation" data-act="noop">' +
       '<div class="sheet-h"><b>Request an animation</b><button class="btn sm" data-act="nx-req-x">Close</button></div>' +
       (r.img ? '<div class="fb-pic"><img src="' + r.img + '" alt="Your picture"><button class="btn sm" data-act="nx-pic-x">Remove picture</button></div>'
@@ -7930,7 +7944,7 @@ async function addExercise() {
     S.newEx = null; S.newExOpen = false; S.newExBusy = false;
     await readSheet();
     if (starIt) { S.wp.favs.add(c.full); savePlans(); }
-    if (S.newExToday) { S.newExToday = false; adAdd(c.full); render(); toast(T_('* added to your list and to today.').replace('*', bareName(c.full))); return; }
+    if (S.newExToday) { S.newExToday = false; S.addOpen = false; adAdd(c.full); render(); toast(T_('* added to your list and to today.').replace('*', bareName(c.full))); return; }
     toast(c.full + ' added to the list' + (r ? ' (row ' + r + ' of the Exercises tab)' : '') + '.');
   } catch (err) {
     S.newExBusy = false; if (S.newEx && !/already in the Exercises tab/.test(err && err.message)) S.newEx.tried = c.full;
@@ -7942,7 +7956,7 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home shows the names of the most trained body parts, up to four; a tap still opens the summary. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Progress: the labels on the chart no longer overlap, and the newest weight is beside its point. Home: on short phones, Start workout no longer covers the last workout. Home: the food card shows calories and protein with larger numbers and the ring on the right; the cards sit closer together. Color themes: all eight are redrawn, light and dark, each with its own background on every page, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint. Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color themes have new names: Go Blue (Navy + Gold), Stardust (Black + Gold), Ink (Black + Silver), Lucky Clouds (Crimson + Gold), Begonia (Blush), Afterglow (Soft ember) and M.R. Style (Blue + Purple). The picked color theme and light or dark stay as they were. Ink: flat ink and paper tones, also in the exercise pictures. Buttons such as Week, Month and vs before have a thin border. Stardust: a light moves slowly inside the gold on Home and Food. In dark mode, small sparks rise from the gold on Home, and the icons in the bottom bar and the menu wheel have the same gold. Speed: tabs open faster and can be tapped sooner, also after turning the wheel; the Progress chart animation takes much less work; the opening logo animation is shorter. Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light Studio look. Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too. Google Drive: a warning shows when the Sheet is in the trash. Code tidy: code that was no longer used was removed. Warm-up or treadmill: a new first row in Cardio and in Search of Add an exercise, also without a plan. Timed exercises and the warm-up have the same page as the others: one time that can be set or counted by the timer, a Record time button and the square Finished tile. A day with only a warm-up is no longer lost when it was not saved. Long exercise names shrink to fit. The body weight question on pull-ups takes the place of the set card, so Finished stays on the screen. Feedback and animation requests are anonymous: no name or Gmail is sent. New exercise: Deadlift, Stiff-Leg Deadlift and Core Ab Isolator are suggested when the name is typed, in English, Chinese or Arabic, each with a moving picture, muscles and short instructions. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface and theme appearance"], ["Bug fixes"]]],
+  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home shows the names of the most trained body parts, up to four; a tap still opens the summary. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Progress: the labels on the chart no longer overlap, and the newest weight is beside its point. Home: on short phones, Start workout no longer covers the last workout. Home: the food card shows calories and protein with larger numbers and the ring on the right; the cards sit closer together. Color themes: all eight are redrawn, light and dark, each with its own background on every page, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint. Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color themes have new names: Go Blue (Navy + Gold), Stardust (Black + Gold), Ink (Black + Silver), Lucky Clouds (Crimson + Gold), Begonia (Blush), Afterglow (Soft ember) and M.R. Style (Blue + Purple). The picked color theme and light or dark stay as they were. Ink: flat ink and paper tones, also in the exercise pictures. Buttons such as Week, Month and vs before have a thin border. Stardust: a light moves slowly inside the gold on Home and Food. In dark mode, small sparks rise from the gold on Home, and the icons in the bottom bar and the menu wheel have the same gold. Speed: tabs open faster and can be tapped sooner, also after turning the wheel; the Progress chart animation takes much less work; the opening logo animation is shorter. Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light Studio look. Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too. Google Drive: a warning shows when the Sheet is in the trash. Code tidy: code that was no longer used was removed. Warm-up or treadmill: a new first row in Cardio and in Search of Add an exercise, also without a plan. Timed exercises and the warm-up have the same page as the others: one time that can be set or counted by the timer, a Record time button and the square Finished tile. A day with only a warm-up is no longer lost when it was not saved. Long exercise names shrink to fit. The body weight question on pull-ups takes the place of the set card, so Finished stays on the screen. Feedback and animation requests are anonymous: no name or Gmail is sent. New exercise: Deadlift, Stiff-Leg Deadlift and Core Ab Isolator are suggested when the name is typed, in English, Chinese or Arabic, each with a moving picture, muscles and short instructions. Add an exercise: New exercise at the bottom of the left panel, and in Search when nothing matches. The new exercise goes into the list and into the workout of the day. Favorites: a new tab in Add an exercise, Library and Pick exercises with the starred exercises. In Add an exercise and Pick exercises, each picture has a star. My own: a new tab in the same three places with the exercises a person added under a name the app does not know; it shows once there is one. The words in the left panel are closer together. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface and theme appearance"], ["Bug fixes"]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -8836,7 +8850,7 @@ function wbSheet(pool) {
     '<div class="pk-tray" aria-label="Picked exercises">' + pkTray(b) + '</div></div></div>';
 }
 /* Push and Pull first, then the muscles in the order of Add an exercise */
-function pkGroups(pool) { const o = AD_TABS.map(t => t[0]), all = lxGroups(pool), r = g => g === 'Push' ? -2 : g === 'Pull' ? -1 : o.includes(g) ? o.indexOf(g) : 99; return all.sort((x, y) => r(x) - r(y)); }
+function pkGroups(pool) { const o = AD_TABS.map(t => t[0]), all = lxGroups(pool), r = g => g === 'Fav' ? -4 : g === 'Mine' ? -3 : g === 'Push' ? -2 : g === 'Pull' ? -1 : o.includes(g) ? o.indexOf(g) : 99; return all.sort((x, y) => r(x) - r(y)); }
 function pkHint(b, pool) { return b.pick.length ? wbFocusName(b.pick, pool) : 'Workday name'; }
 function pkSum(b, pool) { const uses = b.editId ? Object.values(S.wb.cal).filter(v => v === b.editId).length : 0;
   return (b.pick.length ? '<b>' + b.pick.length + ' picked</b> · about ' + wbTime(b.pick, pool) + ' min' : 'Tap exercises to add them') + (uses > 1 ? ' · changes all ' + uses + ' days that use it' : ''); }
@@ -8853,10 +8867,10 @@ function pkPaint(b, tabbed) {
 function wbPickList(b, pool) {
   const f = b.filt, srch = f === 'search', q = srch ? String(b.q || '').trim().toLowerCase() : '';
   if (srch && !q) return '<p class="ad-hint">Type a name, in English or Chinese. Spaces and dashes don\'t matter.</p>';
-  const list = pool.filter(e => srch ? qMatch(q, bothNames(e.name) + ' ' + wbMusTxt(e) + ' ' + groupsOf(e).join(' ')) : groupsOf(e).includes(f)).sort((x, y) => (y.mine - x.mine) || lxByName(x, y));
-  if (!list.length) return '<p class="ad-none">No exercise matches.</p>';
+  const list = pool.filter(e => srch ? qMatch(q, bothNames(e.name) + ' ' + wbMusTxt(e) + ' ' + groupsOf(e).join(' ')) : inGrp(e, f)).sort((x, y) => (y.mine - x.mine) || lxByName(x, y));
+  if (!list.length) return '<p class="ad-none">' + (f === 'Fav' ? FAV_TIP : 'No exercise matches.') + '</p>';
   return list.map(e => { const i = b.pick.indexOf(e.name), n = bareName(e.name);
-    return '<div class="ad-row" data-act="wb-tog" data-n="' + esc(e.name) + '"><span class="ad-th">' + tdImg(e.name, true) + '</span><span class="ad-nm"><b>' + esc(n) + '</b>' + (e.mine ? (e.muscle ? '<small>' + esc(e.muscle) + '</small>' : '') : '<em>Not in your list</em>') + '</span>' +
+    return '<div class="ad-row" data-act="wb-tog" data-n="' + esc(e.name) + '"><span class="ad-th">' + tdImg(e.name, true) + (e.mine ? starBtn(e.name) : '') + '</span><span class="ad-nm"><b>' + esc(n) + '</b>' + (e.mine ? (e.muscle ? '<small>' + esc(e.muscle) + '</small>' : '') : '<em>Not in your list</em>') + '</span>' +
       '<button class="ad-add' + (i >= 0 ? ' in' : e.mine ? '' : ' pls') + '" aria-pressed="' + (i >= 0) + '" aria-label="' + esc(i >= 0 ? 'Remove ' + n : T_('Add *').replace('*', n)) + '">' + (i >= 0 ? '<i>' + (i + 1) + '</i>' : '+') + '</button></div>'; }).join('');
 }
 function wbThumb(name) { const u = exImg(name); return '<i class="wb-th' + (u && picReview(name) ? ' rv' : '') + '">' + (u ? '<img src="' + u + '" alt="" loading="lazy">' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' + WB_IC.gym + '</svg>') + '</i>'; }
@@ -10289,6 +10303,7 @@ const ACTIONS = {
   'ad-tab'(b) { const k = b.dataset.k; store.set(K_ADT, k === 'search' ? 'search' : ''); if (S.adTab === k) return; S.adTab = k; S.adTop = true; render(); if (k === 'search') { const i = $('#adQ'); if (i) try { i.focus({ preventScroll: true }); } catch (x) {} } },
   'ad-in'(b) { toast(T_('* is already in today.').replace('*', bareName(b.dataset.name))); },
   'ad-common'(b) { const c = NX_COMMON.find(x => x[0] === b.dataset.name); if (!c) return; S.newEx = nxFrom(c); S.newExOpen = true; S.newExMsg = ''; S.newExToday = true; render(); },
+  'ad-new'() { S.newEx = nxBlank(); if (S.adTab === 'search') S.newEx.name = String(S.adQ || '').trim(); S.nxReq = false; S.newExOpen = true; S.newExMsg = ''; S.newExToday = true; render(); },
   'add-close'(b, it, e, act) { S.addOpen = false; render(); },
   'add-ex'(b, it, e, act) { const re = adAdd(b.dataset.name); render(); toast(re ? 'Your saved sets are open again. The next save replaces them.' : bareName(b.dataset.name) + ' added.'); },
   'save'(b, it, e, act) { S.draft.items.forEach(x => { if (isTimed(x.name) && !isCount(x.name)) { x.sets.forEach(y => { if (y.dn) delete y.t0; }); tmCount(x); } }); S.confirm = true; render(); },
