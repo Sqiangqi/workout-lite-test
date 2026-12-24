@@ -5150,12 +5150,15 @@ function uwCommit(w, i) {
 }
 function uwStep(w, d) { const i = uWrap(+w.dataset.n + d, wList(w).length); w.dataset.n = i; uwPaint(w, i, d > 0 ? WH_H : -WH_H, false); void w.offsetHeight; uwPaint(w, i, 0, true); try { if (navigator.vibrate) navigator.vibrate(5); } catch (x) {} uwCommit(w, i); }
 let uwl = null;
-document.addEventListener('touchstart', e => { const w = e.target.closest('.uwheel, .cwheel'); if (!w || e.touches.length !== 1) { uwl = null; return; } clearTimeout(uwT); uwl = { w, y: e.touches[0].clientY, n0: +w.dataset.n, n: +w.dataset.n, moved: false }; }, { passive: true });
-tmOn(e => { if (!uwl) return; e.preventDefault(); const dy = e.touches[0].clientY - uwl.y; if (Math.abs(dy) > 4) uwl.moved = true;
+document.addEventListener('touchstart', e => { const w = e.target.closest('.uwheel, .cwheel'); if (!w || e.touches.length !== 1) { uwl = null; return; } uwStart(w, e.touches[0].clientY); }, { passive: true });
+function uwStart(w, y) { clearTimeout(uwT); uwl = { w, y, n0: +w.dataset.n, n: +w.dataset.n, moved: false }; }
+tmOn(e => { if (!uwl) return; e.preventDefault(); uwMove(e.touches[0].clientY); });
+function uwMove(y) { const dy = y - uwl.y; if (Math.abs(dy) > 4) uwl.moved = true;
   const st = Math.round(dy / WH_H), i = uWrap(uwl.n0 - st, wList(uwl.w).length);     if (i !== uwl.n) { uwl.n = i; try { if (navigator.vibrate) navigator.vibrate(5); } catch (x) {} }
-  uwPaint(uwl.w, i, dy - st * WH_H, false); });
-document.addEventListener('touchend', () => { if (!uwl) return; const u = uwl; uwl = null; if (!u.moved) return; justDragged = true; setTimeout(() => { justDragged = false; }, 400);
-  u.w.dataset.n = u.n; uwPaint(u.w, u.n, 0, true); uwCommit(u.w, u.n); });
+  uwPaint(uwl.w, i, dy - st * WH_H, false); }
+document.addEventListener('touchend', uwEnd);
+function uwEnd() { if (!uwl) return; const u = uwl; uwl = null; if (!u.moved) return; justDragged = true; setTimeout(() => { justDragged = false; }, 400);
+  u.w.dataset.n = u.n; uwPaint(u.w, u.n, 0, true); uwCommit(u.w, u.n); }
 const DN_COL = [['c', 'Carbs', 'var(--m-c)', 4], ['p', 'Protein', 'var(--m-p)', 4], ['f', 'Fat', 'var(--m-f)', 9]];
 function dnMode() { return store.get(K_DONUT) === 'g' ? 'g' : 'kcal'; }
 function dnParts(x, mode) { const w = DN_COL.map(([k, , , m]) => Math.max(0, +x[k] || 0) * (mode === 'g' ? 1 : m)); const t = w.reduce((a, b) => a + b, 0); return { w, t }; }
@@ -10928,13 +10931,24 @@ tmOn(e => { if (wdrag) { e.preventDefault(); wMove(e.touches[0].clientY); } });
 document.addEventListener('touchend', () => { if (wdrag) wEnd(); });
 document.addEventListener('contextmenu', e => { if (wdrag || wpress || e.target.closest('.wprow')) e.preventDefault(); });
 let whl = null;
-document.addEventListener('touchstart', e => { const w = e.target.closest('#plWheel'); if (!w || e.touches.length !== 1) { whl = null; return; } clearTimeout(whCommitT); whl = { y: e.touches[0].clientY, n0: +w.dataset.n, n: +w.dataset.n, moved: false }; }, { passive: true });
-tmOn(e => { if (!whl) return; e.preventDefault(); const dy = e.touches[0].clientY - whl.y; if (Math.abs(dy) > 4) whl.moved = true;
+document.addEventListener('touchstart', e => { const w = e.target.closest('#plWheel'); if (!w || e.touches.length !== 1) { whl = null; return; } whStart(w, e.touches[0].clientY); }, { passive: true });
+function whStart(w, y) { clearTimeout(whCommitT); whl = { y, n0: +w.dataset.n, n: +w.dataset.n, moved: false }; }
+tmOn(e => { if (!whl) return; e.preventDefault(); whMove(e.touches[0].clientY); });
+function whMove(y) { const dy = y - whl.y; if (Math.abs(dy) > 4) whl.moved = true;
   const st = Math.round(dy / WH_H), n = wrapLen(whl.n0 + st);
   if (n !== whl.n) { whl.n = n; try { if (navigator.vibrate) navigator.vibrate(5); } catch (x) {} }
-  whPaint(n, dy - st * WH_H, false); });
-document.addEventListener('touchend', () => { if (!whl) return; const w = whl; whl = null; if (!w.moved) return; justDragged = true; setTimeout(() => { justDragged = false; }, 400);
-  const el = $('#plWheel'); if (el) el.dataset.n = w.n; whPaint(w.n, 0, true); whCommit(w.n); });
+  whPaint(n, dy - st * WH_H, false); }
+document.addEventListener('touchend', whEnd);
+function whEnd() { if (!whl) return; const w = whl; whl = null; if (!w.moved) return; justDragged = true; setTimeout(() => { justDragged = false; }, 400);
+  const el = $('#plWheel'); if (el) el.dataset.n = w.n; whPaint(w.n, 0, true); whCommit(w.n); }
+/* the mouse drags the wheels like a finger does (computers) */
+{ let sw = null;
+  const up = () => { uwEnd(); whEnd(); if (!sw) return; const w = sw; sw = null; w.el.style.scrollSnapType = ''; if (w.on) { justDragged = true; setTimeout(() => { justDragged = false; }, 400); } };
+  document.addEventListener('mousedown', e => { if (e.button || !e.target.closest) return; const u = e.target.closest('.uwheel, .cwheel'), p = e.target.closest('#plWheel'), l = e.target.closest('.whl');
+    if (u) uwStart(u, e.clientY); else if (p) whStart(p, e.clientY); else if (l) sw = { el: l, y: e.clientY, t: l.scrollTop, on: false }; });
+  document.addEventListener('mousemove', e => { if (!uwl && !whl && !sw) return; if (!(e.buttons & 1)) { up(); return; } if (uwl) uwMove(e.clientY); if (whl) whMove(e.clientY);
+    if (sw) { const dy = e.clientY - sw.y; if (Math.abs(dy) > 4) { sw.on = true; sw.el.style.scrollSnapType = 'none'; } if (sw.on) sw.el.scrollTop = sw.t - dy; } });
+  document.addEventListener('mouseup', up); }
 { let sg = null;
   document.addEventListener('touchstart', e => { const bg = e.touches.length === 1 && e.target.closest && e.target.closest('.sheet-bg');
     sg = bg ? { bg, x: e.touches[0].clientX, y: e.touches[0].clientY, go: 0 } : null; }, { passive: true });
@@ -11094,12 +11108,16 @@ function toastUndo(msg, undo) {
 /* Ver 0.3z.25: swipe the Workouts calendar left / right for the next / previous month. This month is the last one: a
    swipe toward the future there just gives a small bounce. Not while the week is being rearranged. */
 let clSw = null;
-document.addEventListener('touchstart', e => { clSw = null; const c = e.target.closest && e.target.closest('.cl-card'); if (!c || e.touches.length !== 1 || S.wkEd || !(S.tab === 'home' && S.hmCal)) return;
-  clSw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; }, { passive: true });
-document.addEventListener('touchend', e => { const w = clSw; clSw = null; if (!w || S.wkEd || document.querySelector('.wk-ghost')) return;
-  const dx = e.changedTouches[0].clientX - w.x, dy = e.changedTouches[0].clientY - w.y;
-  if (Math.abs(dx) < 50 || Math.abs(dx) < 1.8 * Math.abs(dy) || Date.now() - w.t > 800) return;
-  calSwipe(dx < 0 ? 1 : -1); }, { passive: true });
+function clStart(t, p) { clSw = null; const c = t.closest && t.closest('.cl-card'); if (!c || S.wkEd || !(S.tab === 'home' && S.hmCal)) return;
+  clSw = { x: p.clientX, y: p.clientY, t: Date.now() }; }
+function clEnd(p) { const w = clSw; clSw = null; if (!w || S.wkEd || document.querySelector('.wk-ghost')) return false;
+  const dx = p.clientX - w.x, dy = p.clientY - w.y;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < 1.8 * Math.abs(dy) || Date.now() - w.t > 800) return false;
+  calSwipe(dx < 0 ? 1 : -1); return true; }
+document.addEventListener('touchstart', e => { clSw = null; if (e.touches.length === 1) clStart(e.target, e.touches[0]); }, { passive: true });
+document.addEventListener('touchend', e => { clEnd(e.changedTouches[0]); }, { passive: true });
+document.addEventListener('mousedown', e => { clSw = null; if (!e.button) clStart(e.target, e); });
+document.addEventListener('mouseup', e => { if (clEnd(e)) { justDragged = true; setTimeout(() => { justDragged = false; }, 400); } });
 function calSwipe(d) {
   const [y, m] = S.hmCal.split('-').map(Number), n = new Date(y, m - 1 + d, 1), k = n.getFullYear() + '-' + pad2(n.getMonth() + 1), rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (k > todayIso().slice(0, 7)) { const c = document.querySelector('.cl-card'); if (c && c.animate && !rm) c.animate([{ transform: 'none' }, { transform: 'translateX(-14px)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); return; }
