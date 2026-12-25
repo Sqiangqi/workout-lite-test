@@ -10117,8 +10117,8 @@ function muscleCard() {
     const num = '<tspan' + (seen ? ' data-n="' + v[m] + '"' : '') + '>' + v[m] + ' set' + (v[m] === 1 ? '' : 's') + '</tspan>' + dl, lc = 'mx-lab' + (total && v[m] === max ? ' top' : '');
     if (vert && m !== 'Legs') { const [x, y] = pt(i, R + 12), yy = sn < 0 ? y - 2 : y + 12;
       svg += '<text text-anchor="' + an + '" x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '"><tspan class="' + lc + '">' + m + '</tspan><tspan class="mx-num" dx="6">' + num + '</tspan></text>'; return; }
-    /* Ver 0.5 (user): Legs above the sweet spot's name, Back and Biceps a little higher to make room */
-    const [x0, y0] = pt(i, R + 16), lg = m === 'Legs', x = lg ? 82 : x0, y = lg ? 187 : y0 - (c < 0 ? (sn > 0 ? 17 : 7) : 0);
+    /* Ver 0.5 (user): Legs above the sweet spot's name; Back, Biceps and Legs evenly spread down the left side */
+    const [x0, y0] = pt(i, R + 16), lg = m === 'Legs', x = lg ? 73 : x0, y = lg ? 187 : m === 'Biceps' ? 123.5 : y0;
     svg += '<text class="' + lc + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + an + '">' + m + '</text>' +
       '<text class="mx-num" x="' + x.toFixed(1) + '" y="' + (y + 17).toFixed(1) + '" text-anchor="' + an + '">' + num + '</text>';
   });
