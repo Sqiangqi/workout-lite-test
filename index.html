@@ -176,8 +176,11 @@ html.smp-on #sync { display: none; } html.smp-on header.top .hrow { position: re
 .smp-flag > span { display: grid; line-height: 1.05; } .smp-flag > span small { opacity: .8; }
 .lt.smp .lt-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: .2em; margin-bottom: -.2em; }
 .smp-card { display: grid; gap: 8px; padding: 16px 16px 14px; border: 1.5px dashed rgba(var(--gold-rgb), .75); } .smp-card b { font-size: 17px; } .smp-card span { font-size: 14px; opacity: .8; } .smp-card .btn { justify-self: start; margin-top: 4px; }
-#verNote { align-items: center; padding: 24px; } .vn { display: grid; gap: 12px; width: min(350px, 100%); max-height: 100%; overflow: auto; background: var(--surface); border-radius: 14px; padding: 20px 20px 16px; box-shadow: 0 12px 36px rgba(0,0,0,.35); } #vnT { font: 700 18px/1.3 var(--font-display); }
+#verNote { align-items: center; padding: 24px; } .vn { position: relative; display: grid; gap: 12px; width: min(350px, 100%); max-height: 100%; overflow: auto; background: var(--surface); border-radius: 14px; padding: 20px 20px 16px; box-shadow: 0 12px 36px rgba(0,0,0,.35); } #vnT { font: 700 18px/1.3 var(--font-display); }
 html[lang="ar"] .vn { direction: rtl; } html[lang="ar"] body .vn li { unicode-bidi: normal; } .vn ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 12px; } .vn li::marker { font-weight: 700; } .vn p { margin: 2px 0 0; font-size: 14px; color: var(--muted); } .vn .btn { justify-self: end; min-width: 72px; }
+.xm { position: absolute; top: 0; inset-inline-end: 0; pointer-events: none; fill: none; stroke-linecap: round; } html[lang="ar"] .xm { transform: scaleX(-1); }
+.xm .n0 { fill: #24573c; } .xm .n1 { fill: #37734f; } .xm .n2 { fill: #4f8c63; } .xm .n3 { fill: #437f58; } .xm .s { stroke: #6b5238; stroke-width: 1.5; } .xm .v { stroke: #fff; stroke-opacity: .3; stroke-width: .5; }
+:root[data-theme="dark"] .xm .n0 { fill: #3a7553; } :root[data-theme="dark"] .xm .n1 { fill: #519068; } :root[data-theme="dark"] .xm .n2 { fill: #6fab80; } :root[data-theme="dark"] .xm .n3 { fill: #5f9c74; } :root[data-theme="dark"] .xm .s { stroke: #8d7253; }
 .smp-tip { display: grid; gap: 10px; } .smp-tip-t { font-size: 19px; } .smp-tip p { margin: 0; }
 html[lang="ar"] body :is(p, span, b, small, div, button, label, h1, h2, h3, h4, li, td, th, i, em, strong, a, option, input, textarea, text, tspan) { unicode-bidi: plaintext; }
 </style>
@@ -8459,13 +8462,30 @@ function smpSection() {
     '<p class="hint">It stays on this phone only: nothing goes to your Google Sheet, and nothing you do while it is on is saved.</p>' +
     '<div class="row-acts">' + (on ? '<button class="btn primary" data-act="smp-end">Back to my data</button>' : '<button class="btn primary" data-act="smp-start">Try with sample data</button>') + '</div></div>';
 }
+// the Christmas sprig in the corner of the patch window: pine twigs, two leaves, berries; shown through January 1
+function sprig() {
+  let r = 11, stem = ''; const T = ['', '', '', ''], R = () => (r = r * 16807 % 2147483647) / 2147483647, f = n => +n.toFixed(1);
+  const twig=(p,L)=>{const q=t=>[0,1].map(i=>(1-t)**3*p[0][i]+3*t*(1-t)**2*p[1][i]+3*t*t*(1-t)*p[2][i]+t**3*p[3][i]);stem+=`M${p[0]}C${p[1]} ${p[2]} ${p[3]}`;
+    for(let t=.03;t<=1.001;t+=.0225){const c=q(t),d=q(t+.01),e=q(t-.01),g=Math.atan2(d[1]-e[1],d[0]-e[0]);
+     for(const s of[-1,1,0]){if(!s&&R()<.4)continue;const w=g+(s?s*(.85-.45*t+R()*.36-.18):(R()-.5)*.8),l=L*(s?1:.7)*(1-.38*t)*(.7+R()*.55),h=.6;
+      const x=c[0],y=c[1],mx=x+Math.cos(w)*l*.55,my=y+Math.sin(w)*l*.55,w2=w-s*(.35+R()*.4),X=mx+Math.cos(w2)*l*.5,Y=my+Math.sin(w2)*l*.5+l*(.06+R()*.12),nx=-Math.sin(w),ny=Math.cos(w);
+      T[s?(R()*3|0):3]+=`M${f(x)} ${f(y)}Q${f(mx+nx*h)} ${f(my+ny*h)} ${f(X)} ${f(Y)}Q${f(mx-nx*h)} ${f(my-ny*h)} ${f(x)} ${f(y)}`}}};
+   twig([[134,-4],[104,-3],[62,4],[34,27]],14);twig([[136,-4],[112,8],[84,22],[72,53]],14);twig([[137,-6],[130,20],[112,44],[115,76]],13);
+  const leaf=(x,y,a,l,w,k)=>{const M=u=>k*l*Math.sin(Math.PI*.5*u)*u*1.6,W=(u,s)=>w*.5*Math.sin(Math.PI*Math.pow(u,.78))**1.15*(1+.06*Math.sin(u*9+s*1.6)),P=(u,s,z=1)=>[u*l,M(u)+s*z*W(u,s)],g=p=>f(p[0])+' '+f(p[1]);
+    const E=[];for(let i=1;i<14;i++)E.push(P(i/14,-1));E.push([l,M(1)]);for(let i=13;i>0;i--)E.push(P(i/14,1));let d='M0 0',m='M0 0';E.forEach((p,i)=>{const n=E[i+1]||[0,0];d+=i===13?`L${g(p)}`:`Q${g(p)} ${g([(p[0]+n[0])/2,(p[1]+n[1])/2])}`});
+    for(let i=1;i<=9;i++)m+='L'+g([i/10*l,M(i/10)]);for(const u of[.16,.3,.44,.58,.72])for(const s of[-1,1])m+=`M${g([u*l,M(u)])}Q${g(P(u+.09,s,.3))} ${g(P(u+.15,s,.74))}`;
+    return`<g transform="translate(${x} ${y}) rotate(${a})"><path fill="url(#xmg)" d="${d}Z"/><path class="v" d="${m}"/></g>`};
+  const berry = (x, y, z) => `<circle cx="${x}" cy="${y}" r="${z}" fill="url(#xmb)"/>`;
+  return '<svg class="xm" viewBox="0 0 130 82" width="130" height="82" aria-hidden="true"><defs><linearGradient id="xmg"><stop stop-color="#1f5a39"/><stop offset="1" stop-color="#4c9163"/></linearGradient><radialGradient id="xmb" cx=".36" cy=".32" r=".75"><stop stop-color="#f0696a"/><stop offset=".35" stop-color="#cf2a33"/><stop offset="1" stop-color="#8a121d"/></radialGradient></defs><path class="s" d="' + stem + '"/>' +
+    T.map((d, i) => '<path class="n' + i + '" d="' + d + '"/>').join('') + leaf(113, 12, 178, 36, 14, -.24) + leaf(117, 18, 112, 35, 14, .22) + berry(117, 10, 3.1) + berry(121.5, 14.5, 3) + berry(115.5, 15.5, 2.7) + '</svg>';
+}
 /* Ver 0.5: the short notes of the newest version that has them (4th part of its APP_VERSIONS entry). Once per version, only right after opening on Home; not for new users */
 function verNote() {
   const n = APP_VERSIONS.find(x => x[3]); if (!n || store.get(K_VERNOTE) === n[0] || document.getElementById('verNote')) return;
   if (!appSync.on && navigator.onLine !== false && foodSheet()) return; /* the settings in the Sheet know whether it was already seen, here or on another device; called again when everything is read */
   if (!S.fastStart && !(S.archive || []).length && !S.food.length) { if (S.foodState === 'ok') store.set(K_VERNOTE, n[0]); return; } /* a new user */
   if (S.tab !== 'home' || S.hmCal || S.testMode || NU || S.ob || S.welcome || S.a2hs || draftHasWork(S.draft) || T.end > Date.now() || document.querySelector('.sheet-bg')) return;
-  document.body.insertAdjacentHTML('beforeend', '<div id="verNote" class="sheet-bg" data-act="vn-x"><div class="vn" role="dialog" aria-modal="true" aria-labelledby="vnT" data-act="noop"><b id="vnT">Patch ' + esc(n[0]) + ' is live</b><ol>' +
+  document.body.insertAdjacentHTML('beforeend', '<div id="verNote" class="sheet-bg" data-act="vn-x"><div class="vn" role="dialog" aria-modal="true" aria-labelledby="vnT" data-act="noop"><b id="vnT">Patch ' + esc(n[0]) + ' is live</b>' + (todayIso() < '2027-01-02' ? sprig() : '') + '<ol>' +
     n[3].map(x => '<li><b>' + esc(x[0]) + '</b>' + (x[1] ? '<p>' + esc(x[1]) + '</p>' : '') + '</li>').join('') + '</ol><button class="btn primary" data-act="vn-x">OK</button></div></div>');
 }
 function smpDeco() {
