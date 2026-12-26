@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Icon test</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Icon test"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>html{background:#ffcb05}body{margin:0;min-height:100vh;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + 40px) 24px 40px;color:#14284b;font:18px/1.45 -apple-system,system-ui,sans-serif}h1{font-size:40px;margin:0 0 16px}p{margin:0 0 12px}button{font:600 18px -apple-system,system-ui,sans-serif;min-height:50px;width:100%;border:0;border-radius:14px;background:#14284b;color:#ffcb05;margin-top:12px}</style>
+<script>
+var ME='pilot',P='icontest.',L={get:function(k){try{return JSON.parse(localStorage.getItem(P+k))}catch(e){return null}},set:function(k,v){localStorage.setItem(P+k,JSON.stringify(v))}};
+var want=L.get('pick')||'regular',wrong=want!==ME;
+async function pick(v){L.set('pick',v);await(await caches.open('icontest')).put(new URL('pick',location.href.split(/[?#]/)[0]).href,new Response(v))}
+var again=wrong&&!sessionStorage.getItem(P+'again');
+if(again){sessionStorage.setItem(P+'again','1');document.documentElement.style.visibility='hidden';navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){return pick(want)}).then(function(){location.reload()},function(){document.documentElement.style.visibility=''})}
+else{sessionStorage.removeItem(P+'again');if(!wrong)navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script></head><body><h1>Pilot</h1><p id="r"></p><p id="n"></p><button id="b">Switch to the regular app</button><button id="z">Start the count again</button>
+<script>
+if(!again){var g=L.get('log')||{opened:0,offline:0,repaired:0,wrong:0},nav=performance.getEntriesByType('navigation')[0];
+g.opened++;if(!navigator.onLine)g.offline++;if(nav&&nav.type==='reload'&&sessionStorage.getItem(P+'fix'))g.repaired++;if(wrong)g.wrong++;sessionStorage.removeItem(P+'fix');L.set('log',g);
+document.getElementById('r').textContent=wrong?'Wrong version opened.':'Right version opened.';
+document.getElementById('n').textContent='Opened '+g.opened+' times, '+g.offline+' without internet. Wrong: '+g.wrong+'. Repaired: '+g.repaired+'.'}
+else sessionStorage.setItem(P+'fix','1');
+document.getElementById('b').onclick=async function(){this.disabled=true;await navigator.serviceWorker.ready;await pick(ME==='pilot'?'regular':'pilot');location.reload()};
+document.getElementById('z').onclick=function(){L.set('log',null);location.reload()};
+</script></body></html>
