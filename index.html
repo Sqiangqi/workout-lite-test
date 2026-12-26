@@ -672,6 +672,9 @@ header.top .sync.saved { color: #8fe0ad; border-color: #8fe0ad; font-weight: 600
 .nx-g.m { grid-template-columns: 1fr 1fr; }
 .nx-g .btn { min-height: 42px; padding: 4px 6px; font-size: 15px; white-space: nowrap; }
 .nx-g .btn.on { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.nx-g.fix .btn { opacity: .45; }
+.lxd .nxfoot { margin-top: 14px; }
+.ad-nm .ad-ed { position: relative; justify-self: start; margin-top: 6px; padding: 3px 12px; font-size: 12px; } .ad-ed::after { content: ''; position: absolute; inset: -6px -8px; }
 .nx-g .qchip { min-height: 42px; min-width: 0; padding: 4px 9px 4px 11px; display: flex; align-items: center; justify-content: space-between; gap: 3px; font-size: 14px; white-space: nowrap; }
 html[dir="rtl"] .nx-g .qchip { padding: 4px 11px 4px 9px; }
 .nx-g .qchip.on { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
@@ -3461,6 +3464,22 @@ async function api_addExercise(row, full) {
   if (!back[0] || String(back[0][0]).trim() !== full) throw new Error('The new row did not read back as expected. Please look at the Exercises tab.');
   return { row: sheetRow };
 }
+/* Ver 0.5a.1: change (row) or delete (no row) an exercise in the Exercises tab. A new name also goes into the workout log, by Google's own
+   find and replace, so a session saved meanwhile from another device cannot shift the rows. All in one step, and what is done already is not
+   found again, so sending twice is safe. If another device added the new name meanwhile, that row stays and the old one goes */
+async function api_editExercise(from, row) {
+  const L = await openLogW(), id = L.id, rows = await readExW(id), log = row && row[2] !== from ? await getVals(id, q1(L.c.tab) + '!J2:J') : [];
+  const name = r => String(r[2] == null ? '' : r[2]).trim(), bare = n => n.replace(/^\d+ /, ''), to = row ? row[2] : '';
+  const reqs = [];
+  if (to && to !== from) new Set(log.map(r => String(r[0] == null ? '' : r[0])).filter(n => bare(n.trim()) === from))
+    .forEach(n => reqs.push({ findReplace: { find: n, replacement: ((n.match(/^\d+ /) || [''])[0]) + to, matchCase: true, matchEntireCell: true, range: { sheetId: L.tabs[L.c.tab], startRowIndex: 1, startColumnIndex: 9, endColumnIndex: 10 } } }));
+  const at = rows.map((r, i) => bare(name(r)) === from ? i : -1).filter(i => i >= 0), twin = to && rows.some((r, i) => !at.includes(i) && bare(name(r)).toLowerCase() === to.toLowerCase()); // more than one row: the same name with different day numbers
+  const put = (i, c, vals) => reqs.push({ updateCells: { range: { sheetId: L.tabs[EX_TAB], startRowIndex: i + 1, endRowIndex: i + 2, startColumnIndex: c, endColumnIndex: c + vals.length }, rows: [{ values: vals.map(v => ({ userEnteredValue: { stringValue: v } })) }], fields: 'userEnteredValue' } });
+  if (row && !twin) at.forEach(i => { put(i, 1, [row[1], (name(rows[i]).match(/^\d+ /) || [''])[0] + to, row[3]]); put(i, 5, [row[5]]); });
+  else at.reverse().forEach(i => reqs.push({ deleteDimension: { range: { sheetId: L.tabs[EX_TAB], dimension: 'ROWS', startIndex: i + 1, endIndex: i + 2 } } }));
+  if (reqs.length) await batch(id, reqs);
+  return true;
+}
 async function api_signOut() { signOut(); setTimeout(() => location.reload(), 50); return true; }
 async function ownerW(email) {
   try { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(email || '').trim().toLowerCase()));
@@ -3612,7 +3631,7 @@ async function sheetsCall(tool, input) {
   if (tool === 'batch_clear_values') return gfetch(SHEETS + id + '/values:batchClear', { method: 'POST', body: JSON.stringify({ ranges: input.ranges || [] }) });
   throw new Error('Not available in the web version: ' + tool);
 }
-const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_trashed };
+const API = { api_init, api_tidyNames, api_data, api_create, api_useExisting, api_forget, api_draftGet, api_draftSet, api_save, api_addExercise, api_editExercise, api_signOut, api_plansGet, api_plansSave, api_foodGet, api_foodCreate, api_foodUse, api_foodForget, api_iconGet, api_iconSet, api_iconDel, api_deleteAll, api_trashed };
 function runner() {
   let ok = () => {}, no = () => {};
   const p = new Proxy({}, { get(_, k) {
@@ -3952,6 +3971,8 @@ I18N.load({"My own": "我添加的", "Favorites": "收藏", "Tap the star on an 
 I18N.load({"New exercise": "新动作", "Your exercises": "我的动作", "Not in your list": "不在你的列表里", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "输入名字，中英文都可以。空格和连字符不影响。", "No exercise matches.": "没有匹配的动作。", "None of your exercises work this muscle yet.": "你的动作里还没有练这块肌肉的。", "* is in today": "*已在今天", "Add *": "添加*", "* is already in today.": "*已经在今天的训练里了。", "* added to your list and to today.": "*已加入你的列表和今天的训练。", "Forearms": "前臂"});
 I18N.load({"What to record": "记录什么", "weight + reps": "重量 + 次数", "bands + reps": "弹力带 + 次数", "min": "分钟", "sec": "秒", "Body part": "身体部位", "(optional)": "（可不选）", "Request an animation": "申请动画", "Animation request added": "已添加动画申请", "Add a screenshot or picture": "添加截图或图片", "How is it done? A link also works.": "这个动作怎么做？也可以贴链接。", "Add request": "添加申请", "Remove request": "取消申请"});
 I18N.load({"New exercise": "تمرين جديد", "Your exercises": "تماريني", "Not in your list": "ليس في قائمتك", "Type a name, in English or Chinese. Spaces and dashes don't matter.": "اكتب اسمًا بالإنجليزية أو الصينية. المسافات والشرطات لا تهم.", "No exercise matches.": "لا يوجد تمرين مطابق.", "None of your exercises work this muscle yet.": "لا يوجد بعد في تمارينك ما يمرّن هذه العضلة.", "* is in today": "* موجود في تمرين اليوم", "Add *": "أضف *", "* is already in today.": "* موجود بالفعل في تمرين اليوم.", "* added to your list and to today.": "أُضيف * إلى قائمتك وإلى تمرين اليوم.", "Forearms": "الساعدان"}, 'ar');
+I18N.load({"Edit exercise": "编辑动作", "(fixed, sets are already logged)": "（已有训练记录，不能更改）", "Delete exercise": "删除动作", "Delete *?": "删除*？", "Keep it": "保留", "The sets you logged stay in your Google Sheet.": "已记录的组数仍保留在你的 Google 表格里。", "The exercise leaves your list, Progress and *.": "这个动作会从你的列表、进度和*里移除。", "The exercise leaves your list and Progress.": "这个动作会从你的列表和进度里移除。", "The exercise leaves your list and *.": "这个动作会从你的列表和*里移除。", "The exercise leaves your list.": "这个动作会从你的列表里移除。", "Today has sets of this exercise that are not saved yet. Save or remove them first.": "今天的训练里有这个动作还没保存的组数。请先保存或移除。", "* saved.": "已保存*。", "* deleted.": "已删除*。", "Your # logged workout will use the new name.": "你的 # 次训练记录会使用新名字。", "Your # plan will use the new name.": "你的 # 个计划会使用新名字。", "Your # logged workout and # plan will use the new name.": "你的 # 次训练记录和 # 个计划会使用新名字。", "Your # logged workout and # plans will use the new name.": "你的 # 次训练记录和 # 个计划会使用新名字。", "Your # logged workouts will use the new name.": "你的 # 次训练记录会使用新名字。", "Your # plans will use the new name.": "你的 # 个计划会使用新名字。", "Your # logged workouts and # plan will use the new name.": "你的 # 次训练记录和 # 个计划会使用新名字。", "Your # logged workouts and # plans will use the new name.": "你的 # 次训练记录和 # 个计划会使用新名字。"});
+I18N.load({"Edit exercise": "تعديل التمرين", "(fixed, sets are already logged)": "(ثابت، توجد مجموعات مسجلة)", "Delete exercise": "حذف التمرين", "Delete *?": "حذف *؟", "Keep it": "الاحتفاظ به", "The sets you logged stay in your Google Sheet.": "تبقى المجموعات التي سجلتها في جدول Google الخاص بك.", "The exercise leaves your list, Progress and *.": "يُزال التمرين من قائمتك ومن التقدم ومن *.", "The exercise leaves your list and Progress.": "يُزال التمرين من قائمتك ومن التقدم.", "The exercise leaves your list and *.": "يُزال التمرين من قائمتك ومن *.", "The exercise leaves your list.": "يُزال التمرين من قائمتك.", "Today has sets of this exercise that are not saved yet. Save or remove them first.": "في تمرين اليوم مجموعات لهذا التمرين لم تُحفظ بعد. احفظها أو أزلها أولًا.", "* saved.": "تم حفظ *.", "* deleted.": "تم حذف *.", "Your # logged workout will use the new name.": "ستستخدم التمارين المسجلة (#) الاسم الجديد.", "Your # plan will use the new name.": "ستستخدم خططك (#) الاسم الجديد.", "Your # logged workout and # plan will use the new name.": "ستستخدم التمارين المسجلة (#) وخططك (#) الاسم الجديد.", "Your # logged workout and # plans will use the new name.": "ستستخدم التمارين المسجلة (#) وخططك (#) الاسم الجديد.", "Your # logged workouts will use the new name.": "ستستخدم التمارين المسجلة (#) الاسم الجديد.", "Your # plans will use the new name.": "ستستخدم خططك (#) الاسم الجديد.", "Your # logged workouts and # plan will use the new name.": "ستستخدم التمارين المسجلة (#) وخططك (#) الاسم الجديد.", "Your # logged workouts and # plans will use the new name.": "ستستخدم التمارين المسجلة (#) وخططك (#) الاسم الجديد."}, 'ar');
 I18N.load({"What to record": "ماذا تسجل", "weight + reps": "وزن + تكرار", "bands + reps": "مطاط + تكرار", "min": "دقيقة", "sec": "ثانية", "Body part": "جزء الجسم", "(optional)": "(اختياري)", "Request an animation": "اطلب رسمًا متحركًا", "Animation request added": "أُضيف طلب الرسم المتحرك", "Add a screenshot or picture": "أضف لقطة شاشة أو صورة", "How is it done? A link also works.": "كيف يؤدى؟ يمكن وضع رابط أيضًا.", "Add request": "أضف الطلب", "Remove request": "إلغاء الطلب"}, 'ar');
 I18N.load({"Remove *?": "去掉*？", "Remove exercise": "去掉动作", "Its recorded set is removed too.": "它已记录的 1 组也会一起去掉。", "Its # recorded sets are removed too.": "它已记录的 # 组也会一起去掉。"});
 I18N.load({"Remove *?": "إزالة *؟", "Remove exercise": "إزالة التمرين", "Its recorded set is removed too.": "ستُزال مجموعته المسجلة أيضًا.", "Its # recorded sets are removed too.": "ستُزال مجموعاته المسجلة (#) أيضًا."}, 'ar');
@@ -4027,7 +4048,7 @@ const BODY_RANGE = "'" + BODY_TAB + "'!A1:U";
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SYNC_KEYS = ['wlite.vernote.v1', 'wlite.rest.v1', 'wlite.dphist.v1', 'wlite.pullbw.v1', 'wlite.height.v1', 'wlite.hunit.v1', 'wlite.byear.v1', 'wlite.sex.v1', 'wlite.cooldown.v1', 'wlite.lookat.v1', 'wlite.chdef.v1', 'wlite.picok.v1', 'wlite.iconpre.v1', 'wlite.warmup.v1', 'wlite.name.v1', 'wlite.onboard.v1', 'wlite.obanswers.v1', 'wlite.pal.v1', 'wlite.theme.v1',
-  'wlite.anim.v1', 'wlite.wmode.v1', 'wlite.showbw.v2', 'wlite.range.v1', 'wlite.plan.v1', 'wlite.donut.v1', 'wlite.mxdays.v1', 'wlite.tidyhide.v2', 'wlite.fplan.v1', 'wlite.milestones.v1', 'wlite.wkmove.v1'];
+  'wlite.anim.v1', 'wlite.wmode.v1', 'wlite.showbw.v2', 'wlite.range.v1', 'wlite.plan.v1', 'wlite.donut.v1', 'wlite.mxdays.v1', 'wlite.tidyhide.v2', 'wlite.fplan.v1', 'wlite.milestones.v1', 'wlite.wkmove.v1', 'wlite.exgone.v1'];
 var appSync = { on: false, quiet: false };
 var fsApp = {}, fsDel = new Set(), fsTry = 0, fsErr = null;
 const MEM = {};
@@ -4195,7 +4216,7 @@ const S = {
   foodText: '', foodPhoto: null, qf: [], qfEdit: null, qfSaving: false
 };
 function todayIso() { return isoOf(new Date()); }
-function setData(exRows, archRows, since) {
+function setEx(exRows) {
   const ex = [];
   (exRows || []).forEach(r => {
     const cat = (r[1] || '').trim(), name = bareName((r[2] || '').trim());
@@ -4205,9 +4226,15 @@ function setData(exRows, archRows, since) {
     ex.push({ cat, name, muscle: (r[3] || '').trim(), notes: (r[4] || '').trim(), unit: String(r[5] || '').trim().toLowerCase(), kind });
   });
   S.exercises = ex;
+}
+function setData(exRows, archRows, since) {
+  setEx(exRows);
   S.archive = (archRows || []).map(r => [0, 1, 2, 3].map(i => r[i] == null ? '' : i === 0 ? bareName(String(r[i])) : String(r[i])));
   while (S.archive.length && S.archive[S.archive.length - 1].join('') === '') S.archive.pop();
-  if (!NU) S.archive = outLogOver(S.archive, since);
+  if (!NU) outOver('workout', since).forEach(d => {
+    if (!d.from) { S.archive = mergeIntoArchive(S.archive, d.entries, d.date, d.old); return; }
+    const c = exApply({ ex: exRows, ar: S.archive }, d); exRows = c.ex; S.archive = c.ar; setEx(exRows);
+  });
   setHistory();
 }
 function setHistory() {
@@ -4508,7 +4535,7 @@ async function outSend() {
     for (const { id } of outList()) {
       if (!outLink()) return;
       const it = outList().find(x => x.id === id); if (!it) continue;
-      const K = OUT[it.kind], line = it.kind + it.sheet;
+      const K = OUT[it.kind], line = outLine(it);
       if (!K || !outHere(it, K.sheet()) || stuck.has(line)) continue;
       const again = !!it.tried; if (!again) outPut(outList().map(x => x.id === id ? Object.assign(x, { tried: 1 }) : x));
       try { await K.send(it.data, again); }
@@ -4558,14 +4585,16 @@ async function outLeave(kinds) {
   const mine = x => kinds.includes(x.kind);
   const left = outList().filter(mine);
   if (left.length) {
-    if (left.some(x => !outStuck.has(x.kind + x.sheet))) { toast('Your latest entries are not uploaded yet. Switch when you are back online.'); render(); return false; }
-    outPut(outList().filter(x => x.kind !== 'plans' || !mine(x)).map(x => mine(x) ? Object.assign(x, { sheet: '*' }) : x));
+    if (left.some(x => !outStuck.has(outLine(x)))) { toast('Your latest entries are not uploaded yet. Switch when you are back online.'); render(); return false; }
+    outPut(outList().filter(x => (x.kind !== 'plans' && x.kind !== 'ex') || !mine(x)).map(x => mine(x) ? Object.assign(x, { sheet: '*' }) : x));
   }
   return true;
 }
+/* a changed exercise and the workouts around it wait in one line, or sets could go up under a name the Sheet does not have yet */
+function outLine(x) { return (x.kind === 'ex' ? 'workout' : x.kind) + x.sheet; }
 /* the entries a Sheet read may miss: still waiting, or sent after that read began */
 function outHere(x, sheet) { return !!sheet && (x.sheet === sheet || x.sheet === '*'); }
-function outOver(kind, since) { const sh = OUT[kind].sheet(), f = x => x.kind === kind && outHere(x, sh);
+function outOver(kind, since) { const sh = OUT[kind].sheet(), f = x => (x.kind === kind || (kind === 'workout' && x.kind === 'ex')) && outHere(x, sh);
   return outSent.filter(x => f(x) && since != null && x.at >= since).concat(outList().filter(f)).map(x => x.data); }
 window.addEventListener('online', () => { connect(); outFlush(); animFlush(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { connect(); outFlush(); } });
@@ -4576,7 +4605,16 @@ function canSave() { return !!(S.mcp || (S.loadedAt && S.exercises.length && log
 OUT.workout = { sheet: logSheet,
   async send(d) { const r = await gs('api_save', d.entries, d.date, d.old); if (!r || !r.ok) throw { code: 'check' }; },
   sent(d) { const c = store.get(K_CACHE); if (c && Array.isArray(c.ar)) store.set(K_CACHE, Object.assign(c, { ar: mergeIntoArchive(c.ar, d.entries, d.date, d.old) })); } };
-function outLogOver(rows, since) { return outOver('workout', since).reduce((a, d) => mergeIntoArchive(a, d.entries, d.date, d.old), rows); }
+/* Ver 0.5a.1: a changed or deleted exercise. exApply does to the rows of both tabs what editExerciseRemote does in the Sheet */
+OUT.ex = { sheet: logSheet,
+  async send(d) { await editExerciseRemote(d.from, d.row); },
+  sent(d) { const c = store.get(K_CACHE); if (c && Array.isArray(c.ar)) store.set(K_CACHE, Object.assign(c, exApply(c, d))); } };
+function exApply(c, d) {
+  const nm = x => bareName(String(x == null ? '' : x).trim()), to = d.row ? d.row[2] : '', L = c.ex || [];
+  const twin = to && L.some(r => nm(r[2]) !== d.from && nm(r[2]).toLowerCase() === to.toLowerCase());
+  return { ex: L.filter(r => nm(r[2]) !== d.from || (to && !twin)).map(r => nm(r[2]) === d.from ? [r[0], d.row[1], to, d.row[3], r[4], d.row[5]] : r),
+    ar: to && to !== d.from ? (c.ar || []).map(r => nm(r[0]) === d.from ? [to].concat(r.slice(1)) : r) : c.ar };
+}
 /* food log: rows are found by what they say, never by row number. n is how many equal rows there were before the change, so a
    change that already reached the Sheet is not made twice, and two equal foods in the same minute both stay. */
 function foodSheet() { return PRIV_ID; }
@@ -6315,10 +6353,10 @@ function adStart() {
 function adOwn() { const seen = new Set(); return pickable().filter(e => !/^warm.?up$/i.test(bareName(e.name)) && !seen.has(e.name) && seen.add(e.name)).sort((a, b) => nmCmp(a.name, b.name)); }
 function adWu() { const w = wuDefault()[0]; return w && /^warm.?up$/i.test(bareName(w)) ? adRow(w, wuLabel(w), false, S.adTab === 'search') : ''; }
 function adCommon() { return []; } /* web: Add an exercise lists only your own exercises (user, Web 0.3x.9) */
-function adRow(n, sub, common, still) {
+function adRow(n, sub, common, still, own) {
   const inT = !!(S.draft && S.draft.items.some(x => x.name === n));
   const act = inT ? 'ad-in' : common ? 'ad-common' : 'add-ex', lab = inT ? T_('* is in today').replace('*', bareName(n)) : T_('Add *').replace('*', bareName(n));
-  return '<div class="ad-row" data-q="' + esc(bothNames(n) + (/^warm.?up$/i.test(bareName(n)) ? ' ' + bothNames('Treadmill') : '')) + '"><span class="ad-th">' + tdImg(n, still) + (common || /^warm.?up$/i.test(bareName(n)) ? '' : starBtn(n)) + '</span><span class="ad-nm"><b>' + esc(bareName(n)) + '</b>' + (common ? '<em>Not in your list</em>' : sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+  return '<div class="ad-row" data-q="' + esc(bothNames(n) + (/^warm.?up$/i.test(bareName(n)) ? ' ' + bothNames('Treadmill') : '')) + '"><span class="ad-th">' + tdImg(n, still) + (common || /^warm.?up$/i.test(bareName(n)) ? '' : starBtn(n)) + '</span><span class="ad-nm"><b>' + esc(bareName(n)) + '</b>' + (common ? '<em>Not in your list</em>' : sub ? '<small>' + esc(sub) + '</small>' : '') + (own ? '<button class="btn sm ad-ed" data-act="nx-edit" data-name="' + esc(n) + '">Edit</button>' : '') + '</span>' +
     '<button class="ad-add' + (inT ? ' in' : common ? ' pls' : '') + '" data-act="' + act + '" data-name="' + esc(n) + '" aria-label="' + esc(lab) + '">' + (inT ? '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '+') + '</button></div>';
 }
 function adPane() {
@@ -6329,7 +6367,7 @@ function adPane() {
       (com.length ? '<div class="ad-sec" data-sec="com">Not in your list</div>' : '') + com.map(c => adRow(c[0], c[2], true, true)).join('') + '<div class="ad-none" hidden><p>No exercise matches.</p><button class="btn primary ad-new" data-act="ad-new">New exercise</button></div>';
   }
   const tabs = adTabs(), t = tabs.find(x => x[0] === S.adTab) || tabs.find(x => x[0] === 'Chest'), L = adOwn().filter(e => inGrp(e, t[0]));
-  return '<div class="ad-t">' + esc(t[1]) + '</div>' + (t[0] === 'Cardio' ? adWu() : '') + (L.length ? L.map(e => adRow(e.name, e.muscle || '', false, false)).join('') : t[0] === 'Cardio' && adWu() ? '' : '<p class="ad-none">' + (t[0] === 'Fav' ? FAV_TIP : 'None of your exercises work this muscle yet.') + '</p>');
+  return '<div class="ad-t">' + esc(t[1]) + '</div>' + (t[0] === 'Cardio' ? adWu() : '') + (L.length ? L.map(e => adRow(e.name, e.muscle || '', false, false, t[0] === 'Mine')).join('') : t[0] === 'Cardio' && adWu() ? '' : '<p class="ad-none">' + (t[0] === 'Fav' ? FAV_TIP : 'None of your exercises work this muscle yet.') + '</p>');
 }
 function adSheet() {
   const tab = (k, lab, ic) => '<button class="ad-tab' + (ic ? ' srch' : '') + (S.adTab === k ? ' on' : '') + '" role="tab" aria-selected="' + (S.adTab === k) + '" data-act="ad-tab" data-k="' + esc(k) + '">' + (ic || '') + esc(lab) + '</button>';
@@ -6539,6 +6577,7 @@ async function tidyRun() {
   const step = t => { S.tidyBusy = t; render(); };
   let logN = 0, exN = 0;
   try {
+    if (outList().some(x => x.kind === 'ex')) await outFlush(); // a waiting change looks for the old name
     step('Renaming in your workout log and Exercises list…');
     { const r = await withTimeout(gs('api_tidyNames', l), 3 * SAVE_TIMEOUT); logN = r.logN; exN = r.exN; }
     step('Renaming in your week plans…');
@@ -6819,7 +6858,8 @@ function chartNames() {
   const has = n => !NOT_EX.test(n) && !/warm.?up/i.test(n) && (S.history.get(n) || []).length > 0;
   const seen = new Set(), withData = [];
   pickable().forEach(e => { if (!seen.has(e.name) && has(e.name)) { seen.add(e.name); withData.push(e.name); } });
-  [...S.history.keys()].filter(n => !seen.has(n) && has(n)).sort((a, b) => nmCmp(a, b)).forEach(n => withData.push(n));
+  const gone = store.get(K_EXGONE) || [];
+  [...S.history.keys()].filter(n => !seen.has(n) && has(n) && !gone.includes(n)).sort((a, b) => nmCmp(a, b)).forEach(n => withData.push(n));
   return { withData, without: [] };
 }
 function viewProgress() {
@@ -7767,7 +7807,7 @@ function lxDetail() {
     (u ? '<button class="lxd-pic" data-act="pic" data-name="' + esc(n) + '" aria-label="Open the picture larger"><img src="' + u + '" width="600" height="400" decoding="sync" draggable="false" alt="' + esc(bareName(n)) + '"></button>' : '') +
     '<div class="lxd-mus"><div class="lxd-figs"><span>' + fig('f') + '<small>Front</small></span><span>' + fig('b') + '<small>Back</small></span></div>' +
     '<div class="lxd-txt">' + (cat ? '<small class="lxd-cat">' + esc(cat) + '</small>' : '') + '<p class="lxd-h">Muscles worked</p><p class="lxd-m">' + esc(e.muscle || 'Not set') + '</p></div></div>' +
-    (lastLine(n) || '') + '</div></div>';
+    (lastLine(n) || '') + (exOwn(e) && exByName(n) ? '<div class="nxfoot"><button class="btn" data-act="nx-edit" data-name="' + esc(n) + '">Edit</button></div>' : '') + '</div></div>';
 }
 
 function lxFilter() {
@@ -7861,27 +7901,46 @@ const NX_MV = { Chest: 'Push', Shoulders: 'Push', Triceps: 'Push', Back: 'Pull',
 /* mv = Push or Pull, mvBy = tapped by hand (then a body part no longer changes it), src = the exact muscles of a suggested name, until a body part is changed */
 function nxBlank() { return { name: '', unit: 'lbs', fav: false, mv: '', mvBy: false, parts: [], src: '', req: null }; }
 function nxFrom(c) { const p = bpOfText(c[2]).concat(/cardio/i.test(c[2] + ' ' + c[1]) && !/core|abs|abdom|oblique/i.test(c[2]) ? ['Cardio'] : []);
-  return Object.assign(nxBlank(), { name: c[0], unit: c[3] || 'lbs', mv: { push: 'Push', pull: 'Pull' }[c[1]] || '', mvBy: true, parts: p, src: c[2] }); }
+  return Object.assign(nxBlank(), { name: c[0], unit: c[3] || 'lbs', mv: { push: 'Push', pull: 'Pull' }[c[1]] || '', mvBy: true, parts: p, src: c[2], sug: c[0] }); }
+/* another name typed over a tapped suggestion: what came with the suggestion goes, what was tapped by hand since stays */
+function nxTyped(f) {
+  const c = f.sug && nxNorm(f.name) !== nxNorm(f.sug) && NX_COMMON.find(x => x[0] === f.sug); if (!c) return false;
+  const g = nxFrom(c); f.sug = '';
+  f.src = ''; f.parts = f.parts.filter(p => !g.parts.includes(p)); if (f.mv === g.mv) { f.mvBy = false; f.mv = f.parts.map(p => NX_MV[p]).find(Boolean) || ''; }
+  if (f.unit === g.unit) f.unit = 'lbs';
+  return true;
+}
+/* Ver 0.5a.1: the same form filled in for an own exercise. edit = its name now, cat = its category, until a body part or Push / Pull is changed */
+function nxEditOf(e) {
+  const f = nxFrom([e.name, String(e.cat).toLowerCase(), e.muscle, unitOf(e.name)]);
+  return Object.assign(f, { sug: '', edit: e.name, cat: e.cat, mvBy: !!f.mv, fav: isFav(e.name) });
+}
+function nxLogged(name) { return new Set((S.history.get(name) || []).map(r => r.iso)).size; }
+function nxInToday(name) { return !!(S.draft && S.draft.items.some(it => it.name === name && filledSets(it).length)); }
+function nxPlans(name) { return S.wp.plans.filter(p => Object.values(p.days || {}).some(d => (d.items || []).includes(name))); }
 /* Exercises column B, as before: push, pull, legs, core & cardio. Blank when none of them was chosen */
-function nxCat(f) { return f.mv ? f.mv.toLowerCase() : f.parts.includes('Legs') ? 'legs' : f.parts.includes('Core') ? 'core & cardio' : ''; }
+function nxCat(f) { return f.cat != null ? f.cat : f.mv ? f.mv.toLowerCase() : f.parts.includes('Legs') ? 'legs' : f.parts.includes('Core') ? 'core & cardio' : ''; }
 const NX_CK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function addExSheet() {
   if (!S.newEx || !S.newExOpen) return '';
-  const f = S.newEx, busy = !!S.newExBusy, r = f.req || {}, added = !!r.on;
+  const f = S.newEx, busy = !!S.newExBusy, r = f.req || {}, added = !!r.on, ed = f.edit, T = ed ? 'Edit exercise' : 'New exercise';
+  if (f.del) return nxDelSheet(ed);
+  const fix = !!ed && (nxLogged(ed) > 0 || nxInToday(ed));
   const mark = on => '<i class="nx-mk" aria-hidden="true">' + (on ? NX_CK : '+') + '</i>';
   const chip = (act, v, on) => '<button class="qchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + on + '"><span>' + v + '</span>' + mark(on) + '</button>';
-  return '<div class="sheet-bg" data-act="nx-hide"><div class="sheet nxsheet nx-ex" role="dialog" aria-label="New exercise" data-act="noop">' +
-    '<div class="sheet-h"><b>New exercise</b><button class="btn sm" data-act="nx-hide">Close</button></div>' +
+  return '<div class="sheet-bg" data-act="nx-hide"><div class="sheet nxsheet nx-ex" role="dialog" aria-label="' + T + '" data-act="noop">' +
+    '<div class="sheet-h"><b>' + T + '</b><button class="btn sm" data-act="nx-hide">Close</button></div>' +
     '<div class="nxbody" id="nxBody">' +
     (S.newExMsg ? '<div class="notice err" role="alert"><div>' + esc(S.newExMsg) + '</div></div>' : '') +
     '<div class="fld"><span>Exercise name</span><div class="nx-nm"><input id="nx-name" data-nx="name" aria-label="Exercise name" autocomplete="off" autocapitalize="words" value="' + esc(f.name) + '" placeholder="e.g. Cable Crunch">' +
     '<button class="star' + (f.fav ? ' on' : '') + '" data-act="nx-fav" aria-label="Favourite" aria-pressed="' + !!f.fav + '">' + (f.fav ? '★' : '☆') + '</button></div></div><div id="nxSug" class="nxsugbox">' + nxSugHtml() + '</div>' +
-    '<div class="fld"><span>What to record</span><div class="nx-g u">' + [['lbs', 'weight + reps'], ['reps', 'bands + reps'], ['mins', 'min'], ['seconds', 'sec']].map(([v, l]) => '<button class="btn' + (f.unit === v ? ' on' : '') + '" data-act="nx-unit" data-v="' + v + '" aria-pressed="' + (f.unit === v) + '">' + l + '</button>').join('') + '</div></div>' +
+    '<div class="fld"><span>What to record' + (fix ? '<small>(fixed, sets are already logged)</small>' : '') + '</span><div class="nx-g u' + (fix ? ' fix' : '') + '">' + [['lbs', 'weight + reps'], ['reps', 'bands + reps'], ['mins', 'min'], ['seconds', 'sec']].map(([v, l]) => '<button class="btn' + (f.unit === v ? ' on' : '') + '" data-act="nx-unit" data-v="' + v + '" aria-pressed="' + (f.unit === v) + '"' + (fix ? ' disabled' : '') + '>' + l + '</button>').join('') + '</div></div>' +
     '<div class="fld"><span>Body part<small>(optional)</small></span><div class="nx-g m">' + ['Push', 'Pull'].map(m => chip('nx-mv', m, f.mv === m)).join('') + '</div>' +
     '<div class="nx-g">' + NX_PARTS.map(m => chip('nx-part', m, f.parts.includes(m))).join('') + '</div></div>' +
     '<button class="btn nx-rb" data-act="nx-req"' + (busy ? ' disabled' : '') + '>' + (added ? mark(true) + '<span>Animation request added</span>' : 'Request an animation') + '</button>' +
+    (ed ? '<button class="btn nx-rb" data-act="nx-del">Delete exercise</button>' : '') +
     '</div>' +
-    '<div class="nxfoot"><button class="btn primary" data-act="nx-save"' + (busy || !S.mcp ? ' disabled' : '') + '>' + (busy ? 'Adding…' : S.newExToday ? 'Add to today' : 'Add to the list') + '</button></div></div></div>' +
+    '<div class="nxfoot"><button class="btn primary" data-act="nx-save"' + (busy || !(ed ? canSave() : S.mcp) ? ' disabled' : '') + '>' + (ed ? 'Save' : busy ? 'Adding…' : S.newExToday ? 'Add to today' : 'Add to the list') + '</button></div></div></div>' +
     (S.nxReq ? '<div class="sheet-bg nx-pop" data-act="nx-req-x"><div class="sheet nx-card" role="dialog" aria-label="Request an animation" data-act="noop">' +
       '<div class="sheet-h"><b>Request an animation</b><button class="btn sm" data-act="nx-req-x">Close</button></div>' +
       (r.img ? '<div class="fb-pic"><img src="' + r.img + '" alt="Your picture"><button class="btn sm" data-act="nx-pic-x">Remove picture</button></div>'
@@ -7889,6 +7948,12 @@ function addExSheet() {
       (r.msg ? '<p class="hint" role="alert">' + esc(r.msg) + '</p>' : '') +
       '<textarea id="nxReqTxt" maxlength="2000" aria-label="How is it done? A link also works." placeholder="How is it done? A link also works.">' + esc(r.text || '') + '</textarea>' +
       (added ? '<button class="btn" data-act="nx-req-off">Remove request</button>' : '<button class="btn primary" data-act="nx-req-on">Add request</button>') + '</div></div>' : '');
+}
+function nxDelSheet(n) {
+  const pl = nxPlans(n).map(p => p.name).join(', '), log = nxLogged(n) > 0;
+  return '<div class="sheet-bg" data-act="nx-del-no"><div class="sheet delsh" role="alertdialog" aria-label="Delete exercise" data-act="noop"><b class="del-t">' + esc(T_('Delete *?').replace('*', () => n)) + '</b>' +
+    '<p>' + (log ? '<span>The sets you logged stay in your Google Sheet.</span> ' : '') + '<span>' + esc((log ? (pl ? 'The exercise leaves your list, Progress and *.' : 'The exercise leaves your list and Progress.') : pl ? 'The exercise leaves your list and *.' : 'The exercise leaves your list.').replace('*', () => pl)) + '</span></p>' +
+    '<div class="del-acts"><button class="btn danger" data-act="nx-del-yes">Delete exercise</button><button class="btn" data-act="nx-del-no">Keep it</button></div></div></div>';
 }
 /* The animation request leaves after the exercise is saved, the same way as Feedback. It waits on this phone (K_AREQ), is tried right after saving and when the app opens or is online again, 5 times at most, and says nothing */
 const K_AREQ = 'wlite.animreq.v1';
@@ -7931,12 +7996,17 @@ function nxTitle(s) {
   }).join('-')).join(' ');
 }
 function nxNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).map(w => w.replace(/(e?s)$/, '')).join(''); }
-function nxSame(name) { const k = nxNorm(name); return k ? (S.exercises || []).find(e => nxNorm(bareName(e.name)) === k) : null; }
+function nxSame(name) { const k = nxNorm(name), ed = S.newExOpen && S.newEx && S.newEx.edit; return k ? (S.exercises || []).find(e => e.name !== ed && nxNorm(bareName(e.name)) === k) : null; }
 function nxSugHtml() {
   const f = S.newEx; if (!f) return '';
   const q = String(f.name || '').trim(); if (q.length < 2) return '';
   const same = nxSame(q);
   if (same) return '<p class="nxwarn">Already in your list as <b>' + esc(bareName(same.name)) + '</b>.</p>';
+  if (f.edit) { // how much follows a new name
+    if (q === f.edit) return '';
+    const n = nxLogged(f.edit), p = nxPlans(f.edit).length, a = n + ' logged workout' + (n === 1 ? '' : 's'), b = p + ' plan' + (p === 1 ? '' : 's');
+    return n || p ? '<p class="nxwarn">Your ' + (n && p ? a + ' and ' + b : n ? a : b) + ' will use the new name.</p>' : '';
+  }
   const have = new Set((S.exercises || []).map(e => nxNorm(bareName(e.name)))), seen = new Set(), out = [];
   NX_COMMON.forEach(c => { const k = nxNorm(c[0]); if (have.has(k) || seen.has(k) || (k === nxNorm(q) && f.src === c[2]) || !qMatch(q, bothNames(c[0]))) return; seen.add(k); out.push(c); });
   const mine = (S.exercises || []).filter(e => !NOT_EX.test(bareName(e.name)) && qMatch(q, bareName(e.name))).slice(0, 3);
@@ -7946,27 +8016,77 @@ function nxSugHtml() {
 }
 function nxSugUpdate() { const b = document.getElementById('nxSug'); if (b) b.innerHTML = nxSugHtml(); }
 function nxCheck(f) {
-  const name = nxTitle(f.name);
+  const name = f.edit && String(f.name).trim() === f.edit ? f.edit : nxTitle(String(f.name).trim().replace(/^[=+'-]+\s*/, '')); // Google would read a name such as =Press as a formula
   if (!name) return { err: 'Type the exercise name.' };
   if (/^\d+ /.test(name)) return { err: 'Don\'t start the name with a number.' };
   if (NOT_EX.test(name) || /^warm.?up$/i.test(name)) return { err: 'That name is reserved. Choose another name.' };
   const full = name;
-  const clash = S.exercises.find(e => bareName(e.name).toLowerCase() === name.toLowerCase());
+  const clash = S.exercises.find(e => e.name !== f.edit && bareName(e.name).toLowerCase() === name.toLowerCase());
   if (clash) return { err: '"' + bareName(clash.name) + '" is already in the list' + (prefixOf(clash.name) ? ' (as ' + clash.name + ')' : '') + '.' };
   { const sm = nxSame(name); if (sm) return { err: 'This looks like "' + bareName(sm.name) + '", which is already in the list.' }; }
   return { row: ['', nxCat(f), full, f.src || f.parts.join(', '), '', f.unit], full };
 }
+async function editExerciseRemote(from, row) { await gs('api_editExercise', from, row); }
 async function addExerciseRemote(row, full) {
   const res = await withTimeout(gs('api_addExercise', row, full), 60000);
   return res && res.row;
 }
+/* Ver 0.5a.1: an own exercise is changed (row) or deleted (no row): on this phone at once, in the Sheet through the waiting list */
+const K_EXGONE = 'wlite.exgone.v1'; // deleted names that have logged sets: Progress leaves them out
+function exChange(from, row) {
+  if (!outAdd('ex', logSheet(), { from, row })) { toast('Not saved. ' + NO_ROOM); return false; }
+  const to = row ? row[2] : '', unit = unitOf(from), sw = L => to ? L.map(n => n === from ? to : n) : L.filter(n => n !== from);
+  if (!to && nxLogged(from)) store.set(K_EXGONE, [...new Set((store.get(K_EXGONE) || []).concat(from))]);
+  const c = exApply({ ex: S.exercises.map(e => ['', e.cat, e.name, e.muscle, e.notes, e.unit]), ar: S.archive || [] }, { from, row }); setEx(c.ex); S.archive = c.ar; setHistory();
+  if (to !== from) {
+    let ch = false; const day = d => { if (!d || !(d.items || []).includes(from)) return false; d.items = sw(d.items); if (!d.items.length) d.type = 'Rest'; return ch = true; };
+    S.wp.plans.forEach(p => { Object.values(p.days || {}).forEach(d => { if (day(d)) d.updated = p.updated = stampNow(); }); });
+    S.wp.tpls = (S.wp.tpls || []).filter(t => { if (!t.items.includes(from)) return true; t.items = sw(t.items); t.updated = stampNow(); ch = true; return t.items.length > 0; });
+    if (S.wp.favs.has(from)) { S.wp.favs = new Set(sw([...S.wp.favs])); ch = true; }
+    if (ch) savePlans();
+    if (S.wb) (S.wb.days || []).forEach(d => { d.items = sw(d.items || []); });
+    { const mv = JSON.parse(JSON.stringify(wkMoves())); let m = false; Object.keys(mv).forEach(k => { const o = mv[k]; if (o && o.d && (o.d.items || []).includes(from)) { m = true; o.d.items = sw(o.d.items); if (!o.d.items.length) o.d = null; } }); if (m) wkSetMoves(mv); }
+    [K_WU, K_CD].forEach(k => { const p = store.get(k); if (Array.isArray(p) && p[0] === from) { if (to) store.set(k, [to]); else store.del(k); } });
+    { const d = chDef(); if (d.pick === from) { const n = Object.assign({}, d); if (to) n.pick = to; else delete n.pick; store.set(K_CHDEF, n); } }
+    if (to && miles().some(m => m.ex === from)) msSaveList(miles().map(m => m.ex === from ? Object.assign({}, m, { ex: to }) : m));
+    ['pick', 'lxSel'].forEach(k => { if (S[k] === from) S[k] = to; });
+  }
+  if (S.draft) {
+    const D = S.draft; if (!to) D.items = D.items.filter(it => it.name !== from);
+    D.items = D.items.map(it => { if (it.name !== from) return it; it.name = to; (it.old || []).forEach(o => { o.name = to; });
+      return row[5] !== unit && !filledSets(it).length ? Object.assign(newItem(to), { id: it.id }, it.wu ? { wu: true } : {}, it.cool ? { cool: true } : {}) : it; });
+    if (D.planSig) D.planSig = sw(D.planSig.split('|')).join('|');
+    saveDraft(); todayFollowPlan();
+  }
+  return true;
+}
+function saveExEdit() {
+  if (netStop() || !canSave()) return;
+  const f = S.newEx, e = exByName(f.edit), c = e ? nxCheck(f) : {};
+  if (c.err) { S.newExMsg = c.err; render(); return; }
+  if (e) {
+    if (['', e.cat, e.name, e.muscle, '', unitOf(e.name)].join('\n') !== c.row.join('\n') && !exChange(f.edit, c.row)) return;
+    if (!!f.fav !== isFav(c.full)) toggleFav(c.full);
+    animPut(c.full, f.req);
+  }
+  S.newEx = null; S.newExOpen = false; S.newExToday = false; render();
+  if (e) toast(T_('* saved.').replace('*', () => c.full));
+}
+function delExEdit() {
+  if (netStop() || !canSave()) return;
+  const n = S.newEx.edit; if (exByName(n) && !exChange(n, null)) return;
+  S.newEx = null; S.newExOpen = false; S.newExToday = false; if (S.adTab === 'Mine' && !adOwn().some(exOwn)) S.adTab = 'Chest'; render();
+  toast(T_('* deleted.').replace('*', () => n));
+}
 async function addExercise() {
   if (netStop()) return;
-  if (S.newExBusy || !S.mcp) return;
+  if (S.newExBusy || !(S.newEx.edit ? canSave() : S.mcp)) return;
+  if (S.newEx.edit) { saveExEdit(); return; }
   const c = nxCheck(S.newEx);
   if (c.err) { S.newExMsg = c.err; render(); return; }
   S.newExBusy = true; S.newExMsg = ''; render();
   try {
+    if (outList().some(x => x.kind === 'ex')) await outFlush(); // a name given up just before is free only once the Sheet has the change
     let r = 0; try { r = await addExerciseRemote(c.row, c.full); } catch (e) { if (S.newEx.tried !== c.full || !/already in the Exercises tab/.test(e && e.message)) throw e; } // saved by the try before, only its answer was lost
     const starIt = !!S.newEx.fav; animPut(c.full, S.newEx.req);
     S.newEx = null; S.newExOpen = false; S.newExBusy = false;
@@ -7984,7 +8104,8 @@ async function addExercise() {
 // the claude.ai artifact app under the same number. An update only the artifact gets adds a suffix there: 0.4b.18-app.1.
 // CHANGELOG.md in the repo is generated from this list (Settings links to it): regenerate it whenever an entry changes.
 const APP_VERSIONS = [
-  ['0.5', '12222026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update for all devices together. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home shows the names of the most trained body parts, up to four; a tap still opens the summary. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Progress: the labels on the chart no longer overlap, and the newest weight is beside its point. Home: on short phones, Start workout no longer covers the last workout. Home: the food card shows calories and protein with larger numbers and the ring on the right; the cards sit closer together. Color themes: all eight are redrawn, light and dark, each with its own background on every page, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint. Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color themes have new names: Go Blue (Navy + Gold), Stardust (Black + Gold), Ink (Black + Silver), Lucky Clouds (Crimson + Gold), Begonia (Blush), Afterglow (Soft ember) and M.R. Style (Blue + Purple). The picked color theme and light or dark stay as they were. Ink: flat ink and paper tones, also in the exercise pictures. Buttons such as Week, Month and vs before have a thin border. Stardust: a light moves slowly inside the gold on Home and Food. In dark mode, small sparks rise from the gold on Home, and the icons in the bottom bar and the menu wheel have the same gold. Speed: tabs open faster and can be tapped sooner, also after turning the wheel; the Progress chart animation takes much less work; the opening logo animation is shorter. Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light look. Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too. Google Drive: a warning shows when the Sheet is in the trash. Code tidy: code that was no longer used was removed. Warm-up or treadmill: a new first row in Cardio and in Search of Add an exercise, also without a plan. Timed exercises and the warm-up have the same page as the others: one time that can be set or counted by the timer, a Record time button and the square Finished tile. A day with only a warm-up is no longer lost when it was not saved. Long exercise names shrink to fit. The body weight question on pull-ups takes the place of the set card, so Finished stays on the screen. Feedback and animation requests are anonymous: no name or Gmail is sent. New exercise: Deadlift, Stiff-Leg Deadlift and Core Ab Isolator are suggested when the name is typed, in English, Chinese or Arabic, each with a moving picture, muscles and short instructions. Add an exercise: New exercise at the bottom of the left panel, and in Search when nothing matches. The new exercise goes into the list and into the workout of the day. Favorites: a new tab in Add an exercise, Library and Pick exercises with the starred exercises. In Add an exercise and Pick exercises, each picture has a star. My own: a new tab in the same three places with the exercises a person added under a name the app does not know; it shows once there is one. The words in the left panel are closer together. Home chart: thin lines mark the muscle growth sweet spot, from 10 sets a week to the edge; ? opens a short summary with its studies. Presses and push-ups also count for triceps, rows, pulldowns and pull-ups for biceps. The chart always reaches at least 20 sets a week. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface and theme appearance"], ["Bug fixes"]]],
+  ['0.5a.1', '12262026', 'Workout Lite and the full app. Exercises: every exercise on My own has an Edit button, in Library and in Add an exercise, for its name, favorite, body part, Push or Pull, and animation request; what to record can change until sets are logged. A new name is used everywhere: logged workouts in the Google Sheet, week plans, warm-ups, favorites and Progress. Delete exercise takes it out of the list, Progress and the week plans, after a question that names the plans; logged sets stay in the Google Sheet. All of this also works offline. New exercise: typing another name after picking a suggestion no longer keeps the body parts of that suggestion. Removed: nothing.'],
+  ['0.5', '12252026', 'Workout Lite. Offline: the app opens and works without internet. Workouts, food, My foods, body weight, plans and settings are saved on the phone first, and go to your Google Sheets by themselves once the phone is online. Google sign-in: renewed only when the app opens, no longer in the middle of a workout. If Google does not renew it, the app still opens, with a small Sign in at the top. Plans: a change made offline no longer replaces a newer one from another device. Signing out: your latest sets are saved and uploaded first; the app warns you if they could not be. Opening: no more flash of light before dark, and one loading screen instead of two when Google renews the sign-in quickly. Text: names, dates and titles that were cut off now fit, and the missing Chinese and Arabic texts are added. Home: the spider chart keeps its place and size when you switch between Week and Month. Add food: New food and Full list are now at the bottom of the left panel, always in view, also with the keyboard open; before, they were below the food list. Protein, Carbs and Fat have icons. Sheets: Back, Done and Close no longer slip under the status bar at the top of the phone, for example when picking exercises for a week plan day. Week plan: Pick exercises now looks like Add an exercise on Start workout, with the picked ones in a strip at the bottom. Home: the opening animation plays to the end, also when the phone comes back online during it. Patch notes: a short window on Home, once after an update for all devices together. Library: the page fits on one screen and only the exercise cards scroll. Search, New exercise and Full list are now in the left panel, like in Add food; tapping Search opens the search box with matching cards. Push/Pull and the muscles have their own sections. The body figure credit is now at the end of the cards. New exercise: only the name is needed. Body parts (the same as in the Library) and Push/Pull can be skipped; exercises without them are under Other in the Library and are not counted in the body part charts. Body parts have a plus, and what to record is weight + reps, bands + reps, min or sec. Holding a finger on the app no longer selects text; text fields, the share message and error messages still allow it. An animation can be requested there, with a picture or a few words. Last workout on Home shows the names of the most trained body parts, up to four; a tap still opens the summary. Exercise pictures: the words on the Negative Pull-Up drawing are no longer cut off. Progress: the labels on the chart no longer overlap, and the newest weight is beside its point. Home: on short phones, Start workout no longer covers the last workout. Home: the food card shows calories and protein with larger numbers and the ring on the right; the cards sit closer together. Color themes: all eight are redrawn, light and dark, each with its own background on every page, one accent color that goes from pale to deep, and a bottom bar that belongs to the theme, with a thin line on top. Animal Crossing (mint and sky blue) takes the place of Forest + Mint. Style: Studio is now the only style, so there is no Style choice in Settings and setup any more. The color themes have new names: Go Blue (Navy + Gold), Stardust (Black + Gold), Ink (Black + Silver), Lucky Clouds (Crimson + Gold), Begonia (Blush), Afterglow (Soft ember) and M.R. Style (Blue + Purple). The picked color theme and light or dark stay as they were. Ink: flat ink and paper tones, also in the exercise pictures. Buttons such as Week, Month and vs before have a thin border. Stardust: a light moves slowly inside the gold on Home and Food. In dark mode, small sparks rise from the gold on Home, and the icons in the bottom bar and the menu wheel have the same gold. Speed: tabs open faster and can be tapped sooner, also after turning the wheel; the Progress chart animation takes much less work; the opening logo animation is shorter. Food rings and meters have a thin edge in the light look, so the empty part is easier to see. The tab wheel icons are dark in the light look. Planned foods are kept in the Google Sheet with the other settings, and Delete all my data removes them too. Google Drive: a warning shows when the Sheet is in the trash. Code tidy: code that was no longer used was removed. Warm-up or treadmill: a new first row in Cardio and in Search of Add an exercise, also without a plan. Timed exercises and the warm-up have the same page as the others: one time that can be set or counted by the timer, a Record time button and the square Finished tile. A day with only a warm-up is no longer lost when it was not saved. Long exercise names shrink to fit. The body weight question on pull-ups takes the place of the set card, so Finished stays on the screen. Feedback and animation requests are anonymous: no name or Gmail is sent. New exercise: Deadlift, Stiff-Leg Deadlift and Core Ab Isolator are suggested when the name is typed, in English, Chinese or Arabic, each with a moving picture, muscles and short instructions. Add an exercise: New exercise at the bottom of the left panel, and in Search when nothing matches. The new exercise goes into the list and into the workout of the day. Favorites: a new tab in Add an exercise, Library and Pick exercises with the starred exercises. In Add an exercise and Pick exercises, each picture has a star. My own: a new tab in the same three places with the exercises a person added under a name the app does not know; it shows once there is one. The words in the left panel are closer together. Home chart: thin lines mark the muscle growth sweet spot, from 10 sets a week to the edge; ? opens a short summary with its studies. Presses and push-ups also count for triceps, rows, pulldowns and pull-ups for biceps. The chart always reaches at least 20 sets a week. Removed: the sync status at the top; it now shows only when something needs you.', [["Offline use", "Workouts and food can be logged without internet. Entries sync to Google Sheets after reconnecting."], ["Improved interface and theme appearance"], ["Bug fixes"]]],
   ['0.4b.18', '12222026', 'Workout Lite and the full app. Saving: what you add or change while a save is still running stays on Today, ready for the next save; before, it was cleared. Same exercise again on the same day: adding it opens the sets you already saved, and the next save replaces them, so nothing is doubled or dropped. Reps: sets over 30, and a set of 1 or 2 reps followed by another at the same weight, now read back right (35 was read as 3 and 5, and 2 then 1 as 21). The Sheet shows them with a slash, like 35/ or 2/1; everything else looks the same. Entries saved before this version are not changed. Sample data: deleting or adding food, or adding an exercise, while it was on could still run on your own data after Back to my data; now nothing done there does. Privacy: the daily usage note no longer has your Gmail, only the name you set in the app. Offline: the app no longer jumps to Google sign-in when there is no internet. Web only: the feedback button at the top right of every page now says Feedback, so it is easy to find; its form asks for a screenshot first, with short instructions. Code tidy: old unused saving code removed.'],
   ['0.4b.17', '12212026', 'Matches the full app Ver 0.4b.17. Spider chart: Week is now the last 7 days and Month the last 28 days (four full weeks), each against the same number of days before, so an unfinished week or month no longer looks like a drop. Today counts from the moment a workout is saved. Spider chart: vs before is a light blue line without a fill. Home opening animation: the food rings, bars and numbers fill up from 0, the spider chart fills muscle by muscle with the sets counting up, and each change appears when its muscle is done. It plays when the app opens, not each time you come back to Home. Opening: no more light flash in dark mode, and Home no longer draws itself several times; later only the cards with new numbers change. Code tidy: unused code and styles removed.'],
   ['0.4b.15', '12212026', 'Matches the full app Ver 0.4b.15. Food logged page: the Add food button is gone from this page (it is still on the Food page), and the back button at the bottom sits in the right corner again, like on other pages.'],
@@ -10410,7 +10531,7 @@ const ACTIONS = {
   'bw-tog'() { S.showBW = !S.showBW; store.set(K_BW, S.showBW); render(); },
   'nx-open'(b, it, e, act) { if (!S.newExBusy) { S.newEx = nxBlank(); S.nxReq = false; } S.newExOpen = true; S.newExMsg = ''; render(); },
   'nx-hide'(b, it, e, act) {
-    if (!S.newExBusy) { S.newExOpen = false; if (S.newExToday) { S.newExToday = false; S.newEx = null; } render(); }
+    if (!S.newExBusy) { S.newExOpen = false; if (S.newExToday || (S.newEx && S.newEx.edit)) { S.newExToday = false; S.newEx = null; } render(); }
   },
   'tidy-open'(b, it, e, act) { S.tidyOpen = true; S.tidySel = null; render(); },
   'tidy-close'(b, it, e, act) { if (S.tidyBusy) return; S.tidyOpen = false; S.tidySel = null; render(); },
@@ -10419,9 +10540,13 @@ const ACTIONS = {
   'tidy-hide'(b, it, e, act) { const l = tidyList(); store.set(K_TIDYHIDE, [...new Set((store.get(K_TIDYHIDE) || []).concat(l.map(x => x[0])))]); S.tidyOpen = false; S.tidySel = null; render();
     toast('Names kept as they are. Library will not ask again about these.'); },
   'nx-sug'(b, it, e, act) { const c = NX_COMMON.find(x => x[0] === b.dataset.n); if (!c || !S.newEx) return; S.newEx = Object.assign(nxFrom(c), { fav: S.newEx.fav, req: S.newEx.req }); const n = document.getElementById('nx-name'); if (n) n.blur(); render(); },
+  'nx-edit'(b) { const e = exByName(b.dataset.name); if (!e || S.newExBusy) return; S.lxDet = null; S.newEx = nxEditOf(e); S.nxReq = false; S.newExMsg = ''; S.newExOpen = true; S.newExToday = S.tab === 'today'; render(); },
+  'nx-del'() { const f = S.newEx; if (!f) return; if (nxInToday(f.edit)) { S.newExMsg = 'Today has sets of this exercise that are not saved yet. Save or remove them first.'; const b = document.getElementById('nxBody'); if (b) b.scrollTop = 0; } else f.del = true; render(); },
+  'nx-del-no'() { if (S.newEx) S.newEx.del = false; render(); },
+  'nx-del-yes'() { delExEdit(); },
   'nx-fav'() { if (S.newEx) { S.newEx.fav = !S.newEx.fav; render(); } },
-  'nx-mv'(b) { const f = S.newEx; if (!f) return; f.mv = f.mv === b.dataset.v ? '' : b.dataset.v; f.mvBy = true; render(); },
-  'nx-part'(b) { const f = S.newEx, v = b.dataset.v; if (!f) return; f.src = ''; f.parts = NX_PARTS.filter(p => (p === v) !== f.parts.includes(p));
+  'nx-mv'(b) { const f = S.newEx; if (!f) return; f.mv = f.mv === b.dataset.v ? '' : b.dataset.v; f.mvBy = true; f.cat = null; render(); },
+  'nx-part'(b) { const f = S.newEx, v = b.dataset.v; if (!f) return; f.src = ''; f.cat = null; f.parts = NX_PARTS.filter(p => (p === v) !== f.parts.includes(p));
     if (!f.mvBy) f.mv = f.parts.map(p => NX_MV[p]).find(Boolean) || ''; render(); },
   'nx-req'() { S.nxReq = true; render(); },
   'nx-req-x'() { S.nxReq = false; render(); },
@@ -10435,7 +10560,7 @@ const ACTIONS = {
   'cfg-tab'(b, it, e, act) { if (S.setupTest) { toast('Test: nothing is created.'); return; } { const l = S.setupLink || (($('#cfgLink') || {}).value || ''); setupRun('use', () => gs('api_useExisting', l, b.dataset.tab)); return; } },
   'cfg-switch'(b, it, e, act) { if (!S.cfgArmed) { S.cfgArmed = true; render(); setTimeout(() => { if (S.cfgArmed) { S.cfgArmed = false; render(); } }, 4000); return; }
       S.cfgArmed = false;
-      outLeave(['workout', 'plans']).then(ok => ok && gs('api_forget').then(() => { CFG = null; S.mcp = null; store.del(K_CACHE); store.del(K_DRAFT); store.del(K_PLANS); S.draft = null; S.exercises = []; S.history = new Map(); S.loadedAt = null; S.sheetUrl = S.sheetTitle = S.sheetTab = null; S.setupTabs = null; S.setupLink = ''; LOG_TAB = ''; S.wp = { plans: [], favs: new Set(), state: 'wait', err: '' }; S.wpEdit = null; S.wpDay = null; S.tab = 'setup'; setSync('busy', 'Not set up'); render(); }))
+      outLeave(['workout', 'ex', 'plans']).then(ok => ok && gs('api_forget').then(() => { CFG = null; S.mcp = null; store.del(K_CACHE); store.del(K_DRAFT); store.del(K_PLANS); S.draft = null; S.exercises = []; S.history = new Map(); S.loadedAt = null; S.sheetUrl = S.sheetTitle = S.sheetTab = null; S.setupTabs = null; S.setupLink = ''; LOG_TAB = ''; S.wp = { plans: [], favs: new Set(), state: 'wait', err: '' }; S.wpEdit = null; S.wpDay = null; S.tab = 'setup'; setSync('busy', 'Not set up'); render(); }))
         .catch(e => toast(codeText(e).text));
       return; },
   'food-new'(b, it, e, act) { foodSetupRun('new', () => gs('api_foodCreate', (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '')); return; },
@@ -10870,7 +10995,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.ai != null && S.est) { setAmt(+el.dataset.ai, parseFloat(el.value) || 0); render(); } });
 document.addEventListener('change', e => { const el = e.target; if (!el.dataset || !el.dataset.madj || !S.manualAdj) return;
   const v = parseFloat(String(el.value).replace(',', '.').replace('−', '-')); S.manualAdj[el.dataset.madj] = isFinite(v) ? Math.round(v * 10) / 10 : 0; render(); });
-document.addEventListener('input', e => { const el = e.target; if (el.dataset && el.dataset.nx && S.newEx) { S.newEx[el.dataset.nx] = el.value; if (el.dataset.nx === 'name') nxSugUpdate(); } });
+document.addEventListener('input', e => { const el = e.target; if (el.dataset && el.dataset.nx && S.newEx) { S.newEx[el.dataset.nx] = el.value; if (el.dataset.nx === 'name') { if (nxTyped(S.newEx)) render(); nxSugUpdate(); } } });
 document.addEventListener('input', e => {
   const el = e.target; if (!el.dataset || !el.dataset.fa || !S.addFood) return;
   const k = el.dataset.fa;
