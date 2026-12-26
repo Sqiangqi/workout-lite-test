@@ -1785,6 +1785,7 @@ body.home header.top .sync { order: 4; flex: none; align-self: center; margin-to
 .hm-ring svg { width: min(64px, 18vw, 8.5dvh); margin-bottom: 2px; }
 .hm-ring b { font-size: 17px; }
 body.home .mx-card svg { max-width: min(330px, 40dvh); }
+html[lang="ar"] body.home .mx-card svg { max-width: 100%; }   /* longer words: the whole width of the card */
 body.home .mx-card { padding: 10px 10px 6px; gap: 0; margin-top: 0; }
 body.home main .wrap { gap: 12px; }
 body.home .mx-sum { font-size: 13px; } .mx-h .mx-sum { text-align: start; }
@@ -3843,6 +3844,7 @@ const I18N = (() => {
     load(dict, l) { (TAB[l] || TAB.zh).load(dict); },
     set(l) { l = LANGS.includes(l) ? l : 'en'; if (l === lang) return; stop(); lang = l; try { localStorage.setItem(K_LANG, JSON.stringify(lang)); } catch (e) {} apply(); },
     apply,
+    now(el) { if (mo) walk(el); },   /* translate at once, for a measurement in the same step */
     t: s => tr(String(s)),
     zh: s => TAB.zh.tr(String(s)), // Ver 0.3x.1: the Chinese name whatever the app language (search finds both names)
     ar: s => TAB.ar.tr(String(s)),
@@ -9999,7 +10001,7 @@ function giTick(n) {
 }
 function giGo() { if (gi.on || !giOk()) return; if (!gi.d) giInit(); gi.on = true; gi.last = performance.now(); requestAnimationFrame(giTick); }
 function mxFit() { if (S.hmJ || performance.now() < (S.hmBusy || 0)) return; /* Ver 0.4b.17: the labels are shorter while the sets count up; fitted before and after */
-  document.querySelectorAll('.mx-card svg').forEach(svg => { try { const b = svg.getBBox(); if (b.width > 50) svg.setAttribute('viewBox', [b.x - 3, b.y - 3, b.width + 6, b.height + 6].map(x => x.toFixed(1)).join(' ')); } catch (e) {} });
+  document.querySelectorAll('.mx-card svg').forEach(svg => { try { I18N.now(svg); const b = svg.getBBox(); if (b.width > 50) svg.setAttribute('viewBox', [b.x - 3, b.y - 3, b.width + 6, b.height + 6].map(x => x.toFixed(1)).join(' ')); } catch (e) {} });
 }
 function hmFitScreen() {
   if (S.tab !== 'home') return;
