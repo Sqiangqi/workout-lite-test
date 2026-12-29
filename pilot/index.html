@@ -840,8 +840,8 @@ body.food.no-timer main .wrap { padding-bottom: calc(var(--tabbar-h) + 24px); }
 .btn.glowbtn::after { filter: blur(6px); padding: 3px; }
 @media (prefers-reduced-motion: reduce) { .btn.glowbtn::before, .btn.glowbtn::after { animation: none; } }
 .tabbar :focus-visible { outline-color: var(--gold); }
-body.lib.no-timer main .wrap, body.food.no-timer main .wrap { padding-bottom: calc(var(--tabbar-h) + 96px); }
-body.no-timer main .wrap { padding-bottom: calc(var(--tabbar-h) + 24px); }
+/* Ver 0.5c.10：放得下的页面不再空滚动：底部安全区已经在 <html> 的内边距里，这里不重复计算 */
+body.lib.no-timer main .wrap, body.food.no-timer main .wrap, body.no-timer main .wrap { padding-bottom: calc(var(--tabbar-h) + 8px - env(safe-area-inset-bottom, 0px)); }
 .star { flex: none; width: 36px; height: 36px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--lighter); padding: 0; }
 .star.on { color: var(--gold); }
 .wp-badge { font-size: 13px; font-weight: 700; color: var(--gold-ink); background: var(--gold); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
@@ -1364,7 +1364,7 @@ label.sheet-it { display: block; cursor: pointer; }
 .wc-plus { width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); display: grid; place-items: center; font-style: normal; font-size: 17px; line-height: 1; }
 .wc-mk { flex-wrap: wrap; }
 .dock-add { position: absolute; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 0; pointer-events: auto; display: grid; justify-items: center; gap: 1px; min-width: 56px; padding: 0 2px 1px; border: 0; background: none; color: var(--ink); font: inherit; -webkit-tap-highlight-color: transparent; }
-.dock-add .da-c { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--gold-ink); box-shadow: 0 2px 6px rgba(var(--gold-rgb), .35); transition: transform .12s; }
+.dock-add .da-c { width: 30px; height: 30px; /* 0.5c.10：与底栏上边缘留 4px */ border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--gold-ink); box-shadow: 0 2px 6px rgba(var(--gold-rgb), .35); transition: transform .12s; }
 .dock-add .da-t { font-size: 10px; font-weight: 600; letter-spacing: .01em; line-height: 1.2; }
 .dock-add:active .da-c { transform: scale(.92); }
 button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: opacity .18s ease; }
@@ -1512,7 +1512,7 @@ html[lang=ar] .fa-tab.mc { font-size: 12px; }
 #view.today-view:has(> .card.focus) { min-height: 0; padding-top: 8px; padding-bottom: 0; }
 body:not(.home):not(.setup) header.top { display: none; }
 main .wrap { padding-bottom: calc(var(--tabbar-h) + 24px); }
-#view.today-view { min-height: calc(100dvh - var(--hdr-h, 0px) - env(safe-area-inset-top, 0px) - 14px - var(--tabbar-h) - 24px); }
+#view.today-view { min-height: calc(100dvh - var(--hdr-h, 0px) - env(safe-area-inset-top, 0px) - 14px - var(--tabbar-h) - 8px); }
 #view.today-view:has(> .empty.grow) { padding-bottom: 0; min-height: calc(100dvh - var(--hdr-h, 0px) - env(safe-area-inset-top, 0px) - 14px - var(--tabbar-h) - 24px); }
 .dockrow { box-sizing: border-box; pointer-events: auto; }
 body.home header.top { position: static; background: none; border-bottom: 0; color: var(--ink); }
@@ -8782,6 +8782,7 @@ async function addExercise() {
 // 使用相同版本号的 claude.ai 应用中。只有该应用才有的更新在那里加后缀：0.4b.18-app.1。
 // 仓库中的 CHANGELOG.md 由此列表生成（Settings 中有链接）：条目改变时要重新生成。
 const APP_VERSIONS = [
+  ['0.5c.10', '12292026', 'Workout Lite and Pilot. Pages that fit on the screen, such as Start workout, no longer scroll: the space for the home bar of the phone was counted twice. The round Add food button is slightly smaller and no longer touches the top line of the bottom bar. Removed: nothing.'],
   ['0.5c.9', '12292026', 'Workout Lite and Pilot. Settings: the workout Sheet and the food Sheet share one page, Your Sheets, with an Export as CSV button for each; Pilot also exports body readings. The file has every entry and is saved or sent from the share menu of the phone, or downloaded on a computer. No further Google access is needed. Profile: My login info at the bottom has Switch account, Log out and Delete all my data; Google account in Settings and Delete all my data in About moved there. Switch account opens the account choice of Google directly, and closing it keeps the first account signed in. Entries not uploaded yet are uploaded first; if that fails, the app says why and stays signed in. Removed: the separate Settings pages for the workout Sheet, the food Sheet and the Google account.'],
   ['0.5c.8', '12292026', 'Workout Lite and Pilot. Home keeps its size while it opens: the chart no longer gets shorter, and the cards below it no longer move up, when the exercise pictures arrive on the Start workout button. The button shows them from the first moment, from a small copy, instead of a line of text first. Home: the Start workout button looks like glass, with a thin border, and on a day with a planned workout two small lights move around its edge until the workout is done. They stand still with Reduce Motion. The bottom bar is lower on every page, with more room under Start workout. The numbers on the food card no longer touch the line below them. Settings › Appearance: Aura turns the moving lights and sparks off and on. Removed: nothing.'],
   ['0.5c.7', '12282026', 'Workout Lite and Pilot. Menu wheel: the ring no longer shows through the grey tabs. Pilot: one button at the top right of Home, Pilot user, opens a small menu with What\'s new, Feedback and Back to regular. A short tour shows the button once, before New in Pilot. Removed: the separate Regular app button and Feedback icon on Pilot\'s Home; both are in the menu.'],
